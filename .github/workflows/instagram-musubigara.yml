@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # hace falta el historial para saber cuándo cambió cada página (igual que Control SEO)
 
       - name: Preparar Node
         uses: actions/setup-node@v4
