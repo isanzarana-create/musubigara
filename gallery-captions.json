@@ -1,6 +1,6 @@
 {
   "_como_funciona": "Textos escritos a mano para las fotos. Lo que escribas aquí manda siempre sobre el pie que venga de Instagram: el robot nunca lo pisa. La clave es el nombre del fichero de la foto, tal y como aparece en gallery-data.js (ig-AÑO-MES-DÍA-XXXXXX, y ese nombre ya no cambia nunca). Puedes poner solo los campos que quieras cambiar: es, eu, en, place. Y si pones \"oculta\": true, esa foto no sale en la web (pero sigue en tu Instagram).",
-  "ig-2026-10-24-696255": {
+  "ig-2026-10-24-umDjZG": {
     "es": "Unas manos trabajando una pieza con herramienta: la cultura también se hace a mano.",
     "eu": "Esku batzuk pieza bat tresnaz lantzen: kultura ere eskuz egiten da.",
     "en": "Hands shaping a piece with a tool: culture is handmade too."
@@ -8,20 +8,20 @@
   "ig-2026-10-19-224627": {
     "oculta": true
   },
-  "ig-2026-10-12-154744": {
+  "ig-2026-10-12-hHOlA9": {
     "es": "Voluta de violín trazada sobre la proporción áurea: detrás de cada cifra, un proyecto cuidado uno a uno.",
     "eu": "Biolin-kiribila urrezko proportzioaren gainean marraztua: zifra bakoitzaren atzean, banan-banan zaindutako proiektu bat.",
     "en": "A violin scroll drawn on the golden ratio: behind every figure, a project cared for one by one."
   },
-  "ig-2026-10-08-695330": {
+  "ig-2026-10-08-xXuxo5": {
     "oculta": true
   },
-  "ig-2026-10-05-123498": {
+  "ig-2026-10-05-yNuHb1": {
     "es": "Público con polvos de colores en un festival: un cartel y una barra no hacen un festival de autor.",
     "eu": "Jendea kolore-hautsekin jaialdi batean: kartel batek eta barra batek ez dute egile-jaialdi bat egiten.",
     "en": "A crowd in colour powder at a festival: a poster and a bar don’t make a signature festival."
   },
-  "ig-2026-09-28-896851": {
+  "ig-2026-09-28-Fyjt0R": {
     "es": "Teclas de piano en blanco y negro: el talento siempre está; la estructura, no siempre.",
     "eu": "Pianoaren teklak zuri-beltzean: talentua beti dago; egitura, ez beti.",
     "en": "Piano keys in black and white: the talent is always there; the structure is not."

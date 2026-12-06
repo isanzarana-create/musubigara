@@ -614,7 +614,10 @@ async function limpiarHuerfanas(photos) {
   let entradas = [];
   try { entradas = await fs.readdir(dir); } catch { return false; }
   const vivas = new Set();
-  for (const p of photos) { vivas.add(`${p.file}.webp`); vivas.add(`${p.file}-400.webp`); }
+  for (const p of photos) {
+    vivas.add(`${p.file}.webp`); vivas.add(`${p.file}-400.webp`);
+    vivas.add(`${p.file}-limpia.webp`); vivas.add(`${p.file}-limpia-400.webp`);   // retoques a mano
+  }
   let n = 0;
   for (const f of entradas) {
     if (!/^ig-\d{4}-\d{2}-\d{2}-.+\.webp$/.test(f)) continue;   // no es del robot
@@ -704,7 +707,7 @@ async function main() {
       } catch (e) { warn(`Fallo al convertir ${item.rutaRelativa}: ${e.message}`); continue; }
       const auto = parseCaption(item.caption);
       const over = manual[file] || {};
-      if (EXCLUDE.test(item.caption || '')) { log(`Fuera por tema (deporte): ${file}`); continue; }
+      if (!(over.es || over.eu || over.en) && EXCLUDE.test(item.caption || '')) { log(`Fuera por tema (deporte): ${file}`); continue; }
       // "oculta": true en gallery-captions.json deja la foto fuera de la web
       // sin tocar nada en Instagram.
       if (over.oculta) { log(`Oculta por decisión propia: ${file}`); continue; }
@@ -732,7 +735,10 @@ async function main() {
       const over = manual[file] || manual[code] || {};
       // El descarte se decide ANTES de bajar la imagen: así el robot no gasta
       // descarga ni conversión en fotos que nunca van a salir en la web.
-      if (EXCLUDE.test(item.caption || '')) { log(`Fuera por tema (deporte): ${file}`); continue; }
+      // Una foto con pie escrito a mano en gallery-captions.json ya está revisada:
+      // el filtro de deporte (que mira el texto de Instagram) no la descarta.
+      const revisada = !!(over.es || over.eu || over.en);
+      if (!revisada && EXCLUDE.test(item.caption || '')) { log(`Fuera por tema (deporte): ${file}`); continue; }
       if (over.oculta) { log(`Oculta por decisión propia: ${file}`); continue; }
 
       try { await ensurePhoto(file, url); }
