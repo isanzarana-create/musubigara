@@ -44,6 +44,7 @@ jobs:
         env:
           IG_TOKEN:   ${{ secrets.IG_TOKEN }}
           IG_ACCOUNT: musubi.gara
+          IG_USER_ID: '17841422626743905'   # id de @musubi.gara en Meta (no es secreto)
           IG_PROFILE: https://www.instagram.com/musubi.gara/
           SITE_URL:   https://musubigara.org
           IG_LIMIT:   '36'
