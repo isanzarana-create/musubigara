@@ -1,0 +1,5 @@
+{
+  "_como_funciona": "Fotos nuevas de Instagram ya descargadas en /fotos/ que NO salen en la web porque todavía no tienen pie de foto. Para publicar una: copia su clave a gallery-captions.json con los textos es/eu/en. En la siguiente pasada del robot sale en la galería y se borra de esta lista. Este fichero lo escribe el robot: no hace falta tocarlo a mano.",
+  "actualizado": "2026-12-06T12:16:17.374Z",
+  "pendientes": []
+}
