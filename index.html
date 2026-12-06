@@ -862,6 +862,73 @@
       .cta-pill span { display: none; }
       .cta-pill { padding: 13px; }
     }
+  
+    /* =========================================================
+       Ajustes 6 dic 2026 (Ignacio)
+       1) Títulos numerados más contenidos y siempre en una sola
+          línea (titulos.js los encoge si un idioma no cabe).
+       2) El texto dentro de cada sección usa la tipografía de la
+          nota «Cifras agregadas…»: IBM Plex Mono, mismo tamaño,
+          interlineado y gris, pero sin mayúsculas.
+       ========================================================= */
+    :root { --verdana: var(--mono); --fs-text: .74rem; }
+    .sec-title {
+      font-size: clamp(1.9rem, 5vw, 4.4rem); line-height: .92; letter-spacing: -.045em;
+      white-space: nowrap; padding-top: calc(var(--pad) * 1.1); padding-bottom: calc(var(--pad) * .5);
+    }
+    .index-row .sec-title, .index-row--s .sec-title, .sub-title { font-size: clamp(1.9rem, 4.6vw, 4.2rem); }
+    .c-icon { width: clamp(22px, 2.4vw, 38px); }
+    .prose p, .track-items li, .dash-list li, .legal-doc p, .legal-doc li,
+    #contacto .acc-inner, #contacto .contact-item, #contacto .form-note {
+      font-family: var(--mono); font-size: .74rem; line-height: 1.55; letter-spacing: .06em;
+      text-transform: none; color: var(--mute);
+    }
+    .band--ink .prose p, .band--ink .track-items li, .band--ink .dash-list li,
+    .who-card .prose p, .svc-card:hover .prose p { color: var(--mute-d); }
+    .prose strong, .track-items strong { font-weight: 600; }
+    .unit-lead, .thanks-doc .section-lead { font-size: .74rem !important; }
+    .note-text { font: 400 .74rem/1.55 var(--mono); letter-spacing: .06em; color: var(--mute-d); }
+    @media (max-width: 759px) {
+      .sec-title, .index-row .sec-title, .index-row--s .sec-title, .sub-title { font-size: 8.4vw; }
+      .acc-btn .sec-title { grid-column: 1 / -1; }
+      .c-icon { width: 22px; grid-row: 1; }
+    }
+
+    /* ---------- Proyectos (6 dic 2026) ---------- */
+    .proj-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .proj { border-left: 1px solid var(--line); min-width: 0; }
+    .proj:first-child { border-left: 0; }
+    .proj-link { position: relative; isolation: isolate; display: flex; flex-direction: column; height: 100%; padding: var(--pad); color: inherit; text-decoration: none; }
+    .proj-link::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper-2); transform: scaleY(0); transform-origin: bottom; transition: transform .7s var(--ease); }
+    .proj-link:hover::before, .proj-link:focus-visible::before { transform: scaleY(1); }
+    .proj-link:focus-visible { outline: 1px solid var(--brand); outline-offset: -4px; }
+    .proj-media { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--paper-2); }
+    .proj-media img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.03); transform: scale(1.14); transition: transform 1.6s var(--ease), filter .7s; }
+    .proj.is-in .proj-media img, .no-js .proj-media img { transform: scale(1.02); }
+    .proj-link:hover .proj-media img, .proj-link:focus-visible .proj-media img { filter: grayscale(0); transform: scale(1.07); }
+    .proj-num { position: absolute; top: 10px; left: 10px; font: 400 .68rem/1 var(--mono); letter-spacing: .08em; background: var(--paper); color: var(--ink); padding: 6px 8px; }
+    .proj-body { display: flex; flex-direction: column; gap: 12px; flex: 1; padding-top: calc(var(--pad) * 1.1); }
+    .proj-meta { color: var(--mute); }
+    .proj-name { font: 400 clamp(1.6rem, 1rem + 1.6vw, 2.6rem)/1 var(--sans); letter-spacing: -.035em; transition: color .35s; }
+    .proj-link:hover .proj-name, .proj-link:focus-visible .proj-name { color: var(--brand); }
+    .proj-text { font: 400 .74rem/1.55 var(--mono); letter-spacing: .06em; color: var(--mute); max-width: 42ch; }
+    .proj-go { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+    .proj-go svg { width: 16px; height: 16px; transition: transform .5s var(--ease); }
+    .proj-link:hover .proj-go svg, .proj-link:focus-visible .proj-go svg { transform: translate(3px, -3px); }
+    .proj-hint { display: none; }
+    @media (max-width: 1023px) {
+      .proj-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .proj-grid::-webkit-scrollbar { display: none; }
+      .proj { flex: 0 0 min(78vw, 420px); scroll-snap-align: start; }
+      .proj:last-child { border-right: 1px solid var(--line); }
+      .proj-hint { display: block; grid-column: 7 / 9; align-self: end; text-align: right; }
+      #proyectos .acc-note { grid-column: 2 / 7; }
+    }
+    @media (max-width: 759px) {
+      .proj-hint { grid-column: 4 / 5; padding-left: 0; }
+      #proyectos .acc-note { grid-column: 1 / 4; }
+    }
+    @media (prefers-reduced-motion: reduce) { .proj-media img, .proj-link::before { transition: none; transform: none; } }
   </style>
 </head>
 <body data-lang-body="es" data-page="home" data-url-cult="/gestion-cultural/" class="no-js">
@@ -880,9 +947,10 @@
       <a href="#cifras" data-spy="cifras"><span class="idx">03</span>Cifras</a>
       <a href="#colaboraciones" data-spy="colaboraciones"><span class="idx">04</span>Confían en nosotros</a>
       <a href="#trayectoria" data-spy="trayectoria"><span class="idx">05</span>Trayectoria</a>
-      <a href="/galeria/" data-spy="imagenes"><span class="idx">06</span>Imágenes</a>
-      <a href="#equipo" data-spy="equipo"><span class="idx">07</span>Equipo</a>
-      <a href="#contacto" data-spy="contacto"><span class="idx">08</span>Contacto</a>
+      <a href="#proyectos" data-spy="proyectos"><span class="idx">06</span>Proyectos</a>
+      <a href="/galeria/" data-spy="imagenes"><span class="idx">07</span>Imágenes</a>
+      <a href="#equipo" data-spy="equipo"><span class="idx">08</span>Equipo</a>
+      <a href="#contacto" data-spy="contacto"><span class="idx">09</span>Contacto</a>
     </nav>
     <div class="topbar-tools">
       <div class="socials socials--top">
@@ -912,9 +980,10 @@
     <li><a href="#cifras"><span class="menu-num">03</span><span class="menu-title">Cifras</span></a></li>
     <li><a href="#colaboraciones"><span class="menu-num">04</span><span class="menu-title">Confían en nosotros</span></a></li>
     <li><a href="#trayectoria"><span class="menu-num">05</span><span class="menu-title">Trayectoria</span></a></li>
-    <li><a href="/galeria/"><span class="menu-num">06</span><span class="menu-title">Imágenes</span></a></li>
-    <li><a href="#equipo"><span class="menu-num">07</span><span class="menu-title">Equipo</span></a></li>
-    <li><a href="#contacto"><span class="menu-num">08</span><span class="menu-title">Contacto</span></a></li>
+    <li><a href="#proyectos"><span class="menu-num">06</span><span class="menu-title">Proyectos</span></a></li>
+    <li><a href="/galeria/"><span class="menu-num">07</span><span class="menu-title">Imágenes</span></a></li>
+    <li><a href="#equipo"><span class="menu-num">08</span><span class="menu-title">Equipo</span></a></li>
+    <li><a href="#contacto"><span class="menu-num">09</span><span class="menu-title">Contacto</span></a></li>
   </ul>
   <div class="menu-extra">
     <div class="socials"><a aria-label="Instagram" href="https://www.instagram.com/musubi.gara/" rel="noopener" target="_blank" title="Instagram"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" viewbox="0 0 24 24"><rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a>
@@ -1024,7 +1093,7 @@
         <li class="rv"><span class="n" data-count="2">2</span><span class="t">podcasts</span></li>
         <li class="rv" style="--i:1"><span class="n" data-count="2">2</span><span class="t">procesos de asesoramiento cultural</span></li>
         <li class="rv" style="--i:2"><span class="n" data-count="2">2</span><span class="t">mesas sectoriales</span></li>
-        <li class="rv" style="--i:3"><span class="t prose" style="color:var(--paper)"><span style="font:400 1.05rem/1.45 var(--sans)">Detrás de cada cifra, <span class="hl">un proyecto que cuidamos como propio</span>.</span></span></li>
+        <li class="rv" style="--i:3"><span class="t prose" style="color:var(--paper)"><span class="note-text">Detrás de cada cifra, <span class="hl">un proyecto que cuidamos como propio</span>.</span></span></li>
       </ul>
     </div>
       </div>
@@ -1108,11 +1177,56 @@
     </div>
   </section>
 
-  <!-- 06 · IMÁGENES -->
+  <!-- 06 · PROYECTOS -->
+  <section class="band acc sec" id="proyectos" data-spy-target="proyectos">
+    <h2 class="acc-h">
+      <button class="g sec-head acc-btn" type="button" aria-expanded="false" aria-controls="p-proyectos" id="b-proyectos">
+        <span class="cell c-num"><span class="label">[06]</span></span>
+        <span class="sec-title"><span>Proyectos</span></span>
+        <span class="c-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </h2>
+    <div class="acc-panel" id="p-proyectos" role="region" aria-labelledby="b-proyectos">
+      <div class="acc-inner">
+    <div class="g rule"><p class="cell label acc-note">Proyectos que impulsamos y acompañamos, <span class="hl">cada uno hecho a medida</span>.</p><p class="cell label proj-hint" aria-hidden="true">Desliza →</p></div>
+    <ul class="proj-grid rule">
+        <li class="proj rv" style="--i:0"><a class="proj-link" href="https://codefestlive.org/" target="_blank" rel="noopener">
+          <div class="proj-media"><img src="/proyectos/codefest-600.webp" srcset="/proyectos/codefest-600.webp 600w, /proyectos/codefest.webp 1200w" sizes="(max-width:1023px) 78vw, 33vw" width="1200" height="675" style="object-position:50% 50%" loading="lazy" decoding="async" alt="Atardecer sobre los campos de la Sierra de Codés"><span class="proj-num">P/01</span></div>
+          <div class="proj-body">
+            <p class="label proj-meta">Festival · Sierra de Codés · Junio 2027</p>
+            <h3 class="proj-name">Cod.efest</h3>
+            <p class="proj-text">Festival de música en el medio rural: conciertos, DJ, oficios de la tierra y vermut en el Santuario de Codés (Navarra).</p>
+            <span class="label proj-go">Visitar web · codefestlive.org <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span>
+          </div>
+        </a></li>
+        <li class="proj rv" style="--i:1"><a class="proj-link" href="https://kimutxalaparta.org/" target="_blank" rel="noopener">
+          <div class="proj-media"><img src="/proyectos/kimu-txalaparta-600.webp" srcset="/proyectos/kimu-txalaparta-600.webp 600w, /proyectos/kimu-txalaparta.webp 1200w" sizes="(max-width:1023px) 78vw, 33vw" width="1200" height="675" style="object-position:30% 50%" loading="lazy" decoding="async" alt="Dos txalapartaris de Kimu tocando ante el público"><span class="proj-num">P/02</span></div>
+          <div class="proj-body">
+            <p class="label proj-meta">Música · Txalaparta · Contratación</p>
+            <h3 class="proj-name">Kimu Txalaparta</h3>
+            <p class="proj-text">Txalaparta en madera y en piedra: el concierto «Kimu Berriak» e inmersión cultural para instituciones, festivales y asociaciones.</p>
+            <span class="label proj-go">Visitar web · kimutxalaparta.org <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span>
+          </div>
+        </a></li>
+        <li class="proj rv" style="--i:2"><a class="proj-link" href="https://ultratraillarre.org/" target="_blank" rel="noopener">
+          <div class="proj-media"><img src="/proyectos/ultra-trail-larre-600.webp" srcset="/proyectos/ultra-trail-larre-600.webp 600w, /proyectos/ultra-trail-larre.webp 900w" sizes="(max-width:1023px) 78vw, 33vw" width="900" height="900" style="object-position:50% 85%" loading="lazy" decoding="async" alt="Dos corredores subiendo una ladera entre la niebla"><span class="proj-num">P/03</span></div>
+          <div class="proj-body">
+            <p class="label proj-meta">Ultra-trail · Álava · Octubre 2027</p>
+            <h3 class="proj-name">Ultra Trail Larre<span class="reg">®</span></h3>
+            <p class="proj-text">Ultra-trail de autor en autosuficiencia por las sierras de Álava: 227 km, del 29 al 31 de octubre de 2027, individual o por relevos.</p>
+            <span class="label proj-go">Visitar web · ultratraillarre.org <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span>
+          </div>
+        </a></li>
+    </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · IMÁGENES -->
   <section class="band acc band--ink sec" id="imagenes" data-spy-target="imagenes">
     <h2 class="acc-h">
       <button class="g sec-head acc-btn" type="button" aria-expanded="false" aria-controls="p-imagenes" id="b-imagenes">
-        <span class="cell c-num"><span class="label">[06]</span></span>
+        <span class="cell c-num"><span class="label">[07]</span></span>
         <span class="sec-title"><span>Imágenes</span></span>
         <span class="c-icon" aria-hidden="true"><i></i><i></i></span>
       </button>
@@ -1120,10 +1234,12 @@
     <div class="acc-panel" id="p-imagenes" role="region" aria-labelledby="b-imagenes">
       <div class="acc-inner">
     <div class="photo-strip rule">
+<!-- MUSUBI-HOME:ES:START -->
       <a href="/galeria/" class="rv" tabindex="-1" aria-hidden="true"><div class="figure-photo"><img src="/fotos/ig-2026-09-28-896851.webp" srcset="/fotos/ig-2026-09-28-896851-400.webp 400w, /fotos/ig-2026-09-28-896851.webp 900w" sizes="(max-width:759px) 46vw, (max-width:1023px) 46vw, 23vw" width="900" height="900" loading="lazy" decoding="async" alt=""></div></a>
       <a href="/galeria/" class="rv" style="--i:1" tabindex="-1" aria-hidden="true"><div class="figure-photo"><img src="/fotos/ig-2026-10-05-123498.webp" srcset="/fotos/ig-2026-10-05-123498-400.webp 400w, /fotos/ig-2026-10-05-123498.webp 900w" sizes="(max-width:759px) 46vw, (max-width:1023px) 46vw, 23vw" width="900" height="900" loading="lazy" decoding="async" alt=""></div></a>
       <a href="/galeria/" class="rv" style="--i:2" tabindex="-1" aria-hidden="true"><div class="figure-photo"><img src="/fotos/ig-2026-10-12-154744.webp" srcset="/fotos/ig-2026-10-12-154744-400.webp 400w, /fotos/ig-2026-10-12-154744.webp 900w" sizes="(max-width:759px) 46vw, (max-width:1023px) 46vw, 23vw" width="900" height="900" loading="lazy" decoding="async" alt=""></div></a>
       <a href="/galeria/" class="rv" style="--i:3" tabindex="-1" aria-hidden="true"><div class="figure-photo"><img src="/fotos/ig-2026-10-24-696255-limpia.webp" srcset="/fotos/ig-2026-10-24-696255-limpia-400.webp 400w, /fotos/ig-2026-10-24-696255-limpia.webp 900w" sizes="(max-width:759px) 46vw, (max-width:1023px) 46vw, 23vw" width="900" height="900" loading="lazy" decoding="async" alt=""></div></a>
+<!-- MUSUBI-HOME:ES:END -->
     </div>
     <div class="g rule">
       <div class="cell gal-cta">
@@ -1135,11 +1251,11 @@
     </div>
   </section>
 
-  <!-- 07 · EQUIPO -->
+  <!-- 08 · EQUIPO -->
   <section class="band acc sec" id="equipo" data-spy-target="equipo">
     <h2 class="acc-h">
       <button class="g sec-head acc-btn" type="button" aria-expanded="false" aria-controls="p-equipo" id="b-equipo">
-        <span class="cell c-num"><span class="label">[07]</span></span>
+        <span class="cell c-num"><span class="label">[08]</span></span>
         <span class="sec-title"><span>Equipo</span></span>
         <span class="c-icon" aria-hidden="true"><i></i><i></i></span>
       </button>
@@ -1172,11 +1288,11 @@
     </div>
   </section>
 
-  <!-- 08 · CONTACTO -->
+  <!-- 09 · CONTACTO -->
   <section class="band acc sec" id="contacto" data-spy-target="contacto">
     <h2 class="acc-h">
       <button class="g sec-head acc-btn" type="button" aria-expanded="false" aria-controls="p-contacto" id="b-contacto">
-        <span class="cell c-num"><span class="label">[08]</span></span>
+        <span class="cell c-num"><span class="label">[09]</span></span>
         <span class="sec-title"><span>Contacto</span></span>
         <span class="c-icon" aria-hidden="true"><i></i><i></i></span>
       </button>
@@ -1408,5 +1524,6 @@
 })();
 </script>
 
+<script src="/titulos.js" defer></script>
 </body>
 </html>

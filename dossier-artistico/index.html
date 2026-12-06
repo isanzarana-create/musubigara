@@ -766,6 +766,37 @@
       .svc-grid .svc-num { font-size: 3rem; }
       .svc-grid .svc-badge { width: 54px; height: 54px; }
     }
+  
+    /* =========================================================
+       Ajustes 6 dic 2026 (Ignacio)
+       1) Títulos numerados más contenidos y siempre en una sola
+          línea (titulos.js los encoge si un idioma no cabe).
+       2) El texto dentro de cada sección usa la tipografía de la
+          nota «Cifras agregadas…»: IBM Plex Mono, mismo tamaño,
+          interlineado y gris, pero sin mayúsculas.
+       ========================================================= */
+    :root { --verdana: var(--mono); --fs-text: .74rem; }
+    .sec-title {
+      font-size: clamp(1.9rem, 5vw, 4.4rem); line-height: .92; letter-spacing: -.045em;
+      white-space: nowrap; padding-top: calc(var(--pad) * 1.1); padding-bottom: calc(var(--pad) * .5);
+    }
+    .index-row .sec-title, .index-row--s .sec-title, .sub-title { font-size: clamp(1.9rem, 4.6vw, 4.2rem); }
+    .c-icon { width: clamp(22px, 2.4vw, 38px); }
+    .prose p, .track-items li, .dash-list li, .legal-doc p, .legal-doc li,
+    #contacto .acc-inner, #contacto .contact-item, #contacto .form-note {
+      font-family: var(--mono); font-size: .74rem; line-height: 1.55; letter-spacing: .06em;
+      text-transform: none; color: var(--mute);
+    }
+    .band--ink .prose p, .band--ink .track-items li, .band--ink .dash-list li,
+    .who-card .prose p, .svc-card:hover .prose p { color: var(--mute-d); }
+    .prose strong, .track-items strong { font-weight: 600; }
+    .unit-lead, .thanks-doc .section-lead { font-size: .74rem !important; }
+    .note-text { font: 400 .74rem/1.55 var(--mono); letter-spacing: .06em; color: var(--mute-d); }
+    @media (max-width: 759px) {
+      .sec-title, .index-row .sec-title, .index-row--s .sec-title, .sub-title { font-size: 8.4vw; }
+      .acc-btn .sec-title { grid-column: 1 / -1; }
+      .c-icon { width: 22px; grid-row: 1; }
+    }
   </style>
 </head>
 <body data-lang-body="es" data-page="unit" data-url-cult="/" class="no-js">
@@ -784,9 +815,10 @@
       <a href="/#cifras" data-spy="cifras"><span class="idx">03</span>Cifras</a>
       <a href="/#colaboraciones" data-spy="colaboraciones"><span class="idx">04</span>Confían en nosotros</a>
       <a href="/#trayectoria" data-spy="trayectoria"><span class="idx">05</span>Trayectoria</a>
-      <a href="/galeria/" data-spy="imagenes"><span class="idx">06</span>Imágenes</a>
-      <a href="/#equipo" data-spy="equipo"><span class="idx">07</span>Equipo</a>
-      <a href="/#contacto" data-spy="contacto"><span class="idx">08</span>Contacto</a>
+      <a href="/#proyectos" data-spy="proyectos"><span class="idx">06</span>Proyectos</a>
+      <a href="/galeria/" data-spy="imagenes"><span class="idx">07</span>Imágenes</a>
+      <a href="/#equipo" data-spy="equipo"><span class="idx">08</span>Equipo</a>
+      <a href="/#contacto" data-spy="contacto"><span class="idx">09</span>Contacto</a>
     </nav>
     <div class="topbar-tools">
       <div class="socials socials--top">
@@ -812,9 +844,10 @@
     <li><a href="/#cifras"><span class="menu-num">03</span><span class="menu-title">Cifras</span></a></li>
     <li><a href="/#colaboraciones"><span class="menu-num">04</span><span class="menu-title">Confían en nosotros</span></a></li>
     <li><a href="/#trayectoria"><span class="menu-num">05</span><span class="menu-title">Trayectoria</span></a></li>
-    <li><a href="/galeria/"><span class="menu-num">06</span><span class="menu-title">Imágenes</span></a></li>
-    <li><a href="/#equipo"><span class="menu-num">07</span><span class="menu-title">Equipo</span></a></li>
-    <li><a href="/#contacto"><span class="menu-num">08</span><span class="menu-title">Contacto</span></a></li>
+    <li><a href="/#proyectos"><span class="menu-num">06</span><span class="menu-title">Proyectos</span></a></li>
+    <li><a href="/galeria/"><span class="menu-num">07</span><span class="menu-title">Imágenes</span></a></li>
+    <li><a href="/#equipo"><span class="menu-num">08</span><span class="menu-title">Equipo</span></a></li>
+    <li><a href="/#contacto"><span class="menu-num">09</span><span class="menu-title">Contacto</span></a></li>
   </ul>
   <div class="menu-extra">
     <div class="socials"><a aria-label="Instagram" href="https://www.instagram.com/musubi.gara/" rel="noopener" target="_blank" title="Instagram"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" viewbox="0 0 24 24"><rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a>
@@ -1122,5 +1155,6 @@
 })();
 </script>
 
+<script src="/titulos.js" defer></script>
 </body>
 </html>

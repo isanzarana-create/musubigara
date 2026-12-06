@@ -6,12 +6,12 @@ name: Galería de Instagram (Musubigara)
 
 on:
   schedule:
-    # Lunes a las 06:40 UTC (07:40 en Vitoria-Gasteiz en invierno, 08:40 en
-    # verano). Una vez por semana, antes de la revisión de Search Console de
-    # los lunes. Minuto raro a propósito: a las horas en punto GitHub va
-    # saturado y retrasa las tareas. Media hora más tarde que LARRE para no
-    # solapar las dos.
-    - cron: '40 6 * * 1'
+    # Cada 4 días a las 06:40 UTC (07:40 en Vitoria-Gasteiz en invierno,
+    # 08:40 en verano): días 1, 5, 9, 13, 17, 21, 25 y 29 de cada mes.
+    # Regla de Ignacio (6 dic 2026): las fotos de Instagram tienen que
+    # llegar solas a la web, sin que él tenga que hacer nada.
+    # Minuto raro a propósito: a las horas en punto GitHub va saturado.
+    - cron: '40 6 */4 * *'
   workflow_dispatch:        # botón para lanzarlo a mano cuando quieras
 
 concurrency:
@@ -47,7 +47,7 @@ jobs:
           IG_PROFILE: https://www.instagram.com/musubi.gara/
           SITE_URL:   https://musubigara.org
           IG_LIMIT:   '36'
-          IG_APPROVAL: '1'    # las fotos nuevas esperan a tener pie de foto
+          IG_APPROVAL: '0'    # 6 dic 2026: se publican solas; el texto alternativo sale del pie de Instagram (gallery-captions.json sigue mandando si se escribe algo a mano)
           IG_SIZES:   '(max-width: 640px) 50vw, (max-width: 1180px) 32vw, 300px'
         run: if [ -z "$IG_TOKEN" ]; then echo "Sin clave de Instagram - la galeria se queda como esta."; else node scripts/instagram-sync.mjs; fi
 

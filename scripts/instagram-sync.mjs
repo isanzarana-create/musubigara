@@ -420,6 +420,40 @@ async function writeJsonLd(target, photos) {
   return 'written';
 }
 
+/* Tira de 4 fotos de la portada (6 dic 2026): sale sola con las 4 más
+   recientes, igual que la galería. Va entre <!-- MUSUBI-HOME:XX:START/END -->. */
+const HOMES = [
+  { file: 'index.html',    marker: 'ES', gal: '/galeria/' },
+  { file: 'eu/index.html', marker: 'EU', gal: '/eu/galeria/' },
+  { file: 'en/index.html', marker: 'EN', gal: '/en/gallery/' },
+];
+async function writeHome(h, photos) {
+  const file = path.join(CFG.root, h.file);
+  if (!await exists(file)) return 'absent';
+  const html = await fs.readFile(file, 'utf8');
+  const start = `<!-- MUSUBI-HOME:${h.marker}:START -->`;
+  const end = `<!-- MUSUBI-HOME:${h.marker}:END -->`;
+  const i = html.indexOf(start), j = html.indexOf(end);
+  if (i === -1 || j === -1 || j < i) { warn(`${h.file} no tiene las marcas MUSUBI-HOME:${h.marker}.`); return 'missing'; }
+  const base = `/${CFG.fotosDir}/`;
+  // Si existe una versión retocada a mano (-limpia, p. ej. sin rótulos), manda esa.
+  const elegidas = [];
+  for (const p of photos.slice(0, 4)) {
+    const limpia = await exists(path.join(CFG.root, CFG.fotosDir, `${p.file}-limpia.webp`))
+      && await exists(path.join(CFG.root, CFG.fotosDir, `${p.file}-limpia-400.webp`));
+    elegidas.push({ file: limpia ? `${p.file}-limpia` : p.file });
+  }
+  const items = elegidas.map((p, k) =>
+    `      <a href="${h.gal}" class="rv"${k ? ` style="--i:${k}"` : ''} tabindex="-1" aria-hidden="true">`
+    + `<div class="figure-photo"><img src="${base}${p.file}.webp" srcset="${base}${p.file}-400.webp 400w, ${base}${p.file}.webp 900w"`
+    + ` sizes="(max-width:759px) 46vw, (max-width:1023px) 46vw, 23vw" width="900" height="900" loading="lazy" decoding="async" alt=""></div></a>\n`).join('');
+  const next = html.slice(0, i + start.length) + '\n' + items + html.slice(j);
+  if (next === html) return 'nochange';
+  await fs.writeFile(file, next, 'utf8');
+  log(`Portada al día: ${h.file}`);
+  return 'written';
+}
+
 async function writeData(photos) {
   const file = path.join(CFG.root, 'gallery-data.js');
   let prevData = null;
@@ -446,13 +480,15 @@ async function writeData(photos) {
 
 /* Solo se toca el <lastmod> de las tres URL de galería: las demás páginas
    no han cambiado y mentir sobre su fecha perjudica al posicionamiento. */
-async function touchSitemap(changed) {
+async function touchSitemap(changed, homeChanged = false) {
   if (!changed) return false;
   const f = path.join(CFG.root, 'sitemap.xml');
   if (!await exists(f)) return false;
   const today = new Date().toISOString().slice(0, 10);
   const xml = await fs.readFile(f, 'utf8');
-  const patron = /(<loc>[^<]*\/(?:galeria|gallery)\/<\/loc>\s*<lastmod>)\d{4}-\d{2}-\d{2}(<\/lastmod>)/g;
+  // Galerías siempre; portadas (/, /eu/, /en/) solo si cambió su tira de fotos.
+  const ruta = homeChanged ? '(?:eu\\/|en\\/)?(?:galeria\\/|gallery\\/)?' : '(?:[^<]*\\/)?(?:galeria|gallery)\\/';
+  const patron = new RegExp('(<loc>https?:\\/\\/[^/<]+\\/' + ruta + '<\\/loc>\\s*<lastmod>)\\d{4}-\\d{2}-\\d{2}(<\\/lastmod>)', 'g');
   if (!patron.test(xml)) {
     warn('No encontré las tres URL de galería en sitemap.xml para actualizar su fecha.');
     return false;
@@ -740,7 +776,10 @@ async function main() {
     throw new Error('Ninguna página de galería tiene las marcas MUSUBI-GALLERY. '
       + 'Revisa que galeria/index.html lleve <!-- MUSUBI-GALLERY:ES:START --> y su :END.');
   }
-  await touchSitemap(changed);
+  let homeChanged = false;
+  for (const h of HOMES) if (await writeHome(h, photos) === 'written') homeChanged = true;
+  if (homeChanged) changed = true;
+  await touchSitemap(changed, homeChanged);
   if (!changed) log('Nada que publicar: la web ya estaba al día');
   await fs.writeFile(STATE_FILE, JSON.stringify(state, null, 2) + '\n', 'utf8');
 
