@@ -66,7 +66,13 @@ const NOMBRE = {
 };
 const IDIOMA_BCP47 = { es: 'es-ES', eu: 'eu-ES', en: 'en-GB' };
 
-const TOKEN = process.env.IG_TOKEN;
+// Se limpian espacios, saltos de línea y comillas que se cuelan al pegar la clave.
+const TOKEN = (process.env.IG_TOKEN || '').trim().replace(/^["']|["']$/g, '').trim() || undefined;
+if (TOKEN && /^EAA/.test(TOKEN)) {
+  console.error('✗ La clave guardada en IG_TOKEN es de Facebook (empieza por EAA), no de Instagram. '
+    + 'Hay que generarla en Meta → Casos de uso → API de Instagram → «Generar identificador» (empieza por IG).');
+  process.exit(1);
+}
 
 /* musubigara.org es solo gestión cultural: las publicaciones de Instagram cuyo
    texto trate de deporte no se publican en la web (siguen en Instagram).
