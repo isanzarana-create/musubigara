@@ -49,7 +49,13 @@ jobs:
           IG_LIMIT:   '36'
           IG_APPROVAL: '0'    # 6 dic 2026: se publican solas; el texto alternativo sale del pie de Instagram (gallery-captions.json sigue mandando si se escribe algo a mano)
           IG_SIZES:   '(max-width: 640px) 50vw, (max-width: 1180px) 32vw, 300px'
-        run: if [ -z "$IG_TOKEN" ]; then echo "Sin clave de Instagram - la galeria se queda como esta."; else node scripts/instagram-sync.mjs; fi
+        run: |
+          if [ -z "$IG_TOKEN" ]; then
+            # Aviso visible en la pestaña Actions (no rompe la ejecución ni manda correos de fallo).
+            echo "::warning title=Galería SIN conectar a Instagram::Falta el secret IG_TOKEN (clave de Meta de @musubi.gara). Sin ella no entra ninguna foto nueva en la web."
+            exit 0
+          fi
+          node scripts/instagram-sync.mjs
 
       - name: Guardar la clave renovada por Meta
         run: |
