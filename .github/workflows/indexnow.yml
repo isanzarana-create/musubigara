@@ -1,0 +1,47 @@
+name: IndexNow
+
+# Avisa a Bing, Yandex y demás buscadores de IndexNow de las URLs del sitemap
+# que han cambiado en cada despliegue (las que tienen <lastmod> de hoy).
+# Clave pública: /e28fbea4ee6bada658a2f5bec830339c.txt (debe seguir publicada en la raíz de la web).
+# No hace commits: no gasta despliegues de Netlify.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    # Los commits con [skip netlify] no despliegan: no hay nada nuevo que avisar.
+    if: ${{ !contains(github.event.head_commit.message, '[skip netlify]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Esperar a que Netlify publique la clave y el sitemap nuevo
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS "https://musubigara.org/e28fbea4ee6bada658a2f5bec830339c.txt" | grep -q "e28fbea4ee6bada658a2f5bec830339c" && \
+               curl -fsS "https://musubigara.org/sitemap.xml" | cmp -s - sitemap.xml; then
+              echo "Despliegue listo"; exit 0
+            fi
+            sleep 20
+          done
+          echo "::warning::El despliegue no estaba listo tras 10 minutos; se avisa igualmente"
+      - name: Enviar a IndexNow las URLs con lastmod de hoy
+        run: |
+          HOY=$(TZ=Europe/Madrid date +%F)
+          URLS=$(python3 - "$HOY" <<'PY'
+          import re, sys, json
+          hoy = sys.argv[1]
+          s = open('sitemap.xml', encoding='utf8').read()
+          urls = [loc for loc, lm in re.findall(r'<loc>([^<]+)</loc>\s*(?:<[^>]+>\s*)*?<lastmod>([^<]+)</lastmod>', s) if lm.startswith(hoy)]
+          print(json.dumps(urls))
+          PY
+          )
+          echo "URLs: $URLS"
+          if [ "$URLS" = "[]" ]; then echo "Nada que avisar hoy"; exit 0; fi
+          curl -sS -o /dev/null -w "IndexNow: HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"musubigara.org\",\"key\":\"e28fbea4ee6bada658a2f5bec830339c\",\"keyLocation\":\"https://musubigara.org/e28fbea4ee6bada658a2f5bec830339c.txt\",\"urlList\":$URLS}"
