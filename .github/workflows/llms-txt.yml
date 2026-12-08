@@ -37,6 +37,8 @@ jobs:
         run: node scripts/generate-llms.mjs . https://musubigara.org llms.template.txt llms.txt
 
       - name: Publicar si ha cambiado
+        env:
+          HEAD_MSG: ${{ github.event.head_commit.message }}
         run: |
           git config user.name "llms-txt-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -45,6 +47,12 @@ jobs:
             echo "llms.txt ya está al día."
             exit 0
           fi
-          git commit -m "llms.txt: actualizado automáticamente"
+          # Si el commit que lanzó esto no despliega ([skip netlify]), el del robot
+          # tampoco: así una tanda de commits no gasta despliegues extra de Netlify.
+          MSG="llms.txt: actualizado automáticamente"
+          if printf '%s' "${HEAD_MSG}" | grep -qF '[skip netlify]'; then
+            MSG="${MSG} [skip netlify]"
+          fi
+          git commit -m "${MSG}"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
