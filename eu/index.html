@@ -929,6 +929,26 @@
       #proyectos .acc-note { grid-column: 1 / 4; }
     }
     @media (prefers-reduced-motion: reduce) { .proj-media img, .proj-link::before { transition: none; transform: none; } }
+
+    /* ---------- Proyectos · artistas (8 dic 2026) ---------- */
+    @media (min-width: 1024px) {
+      .proj:nth-child(3n+1) { border-left: 0; }
+      .proj:nth-child(n+4) { border-top: 1px solid var(--line); }
+    }
+    .proj-media--type { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 18px; background: var(--ink); color: var(--paper); transition: background-color .7s var(--ease); }
+    .proj-link:hover .proj-media--type, .proj-link:focus-visible .proj-media--type { background: var(--brand); }
+    .pt-word { font: 400 clamp(2.2rem, 1.3rem + 2.4vw, 3.8rem)/.92 var(--sans); letter-spacing: -.045em; transform: translateY(18px); opacity: .2; transition: transform 1.6s var(--ease), opacity 1.2s var(--ease); }
+    .proj.is-in .pt-word, .no-js .pt-word { transform: none; opacity: 1; }
+    .pt-sub { font: 400 .66rem/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute-d); transition: color .7s; }
+    .proj-link:hover .pt-sub, .proj-link:focus-visible .pt-sub { color: var(--paper); }
+    .pt-wave { position: absolute; top: 14px; right: 14px; display: flex; align-items: flex-end; gap: 3px; height: 34px; }
+    .pt-wave i { width: 3px; height: 100%; background: currentColor; opacity: .55; transform-origin: bottom; transform: scaleY(.25); animation: ptWave 1.8s var(--ease) infinite alternate; }
+    .pt-wave i:nth-child(3n) { animation-duration: 1.3s; } .pt-wave i:nth-child(4n+1) { animation-duration: 2.2s; } .pt-wave i:nth-child(5n+2) { animation-delay: -.6s; } .pt-wave i:nth-child(2n) { animation-delay: -1.1s; }
+    @keyframes ptWave { to { transform: scaleY(1); } }
+    .proj--cta .proj-media--type { background: var(--paper-2); color: var(--ink); }
+    .proj--cta .pt-sub { color: var(--mute); }
+    .proj--cta .proj-link:hover .proj-media--type, .proj--cta .proj-link:focus-visible .proj-media--type { background: var(--brand); color: var(--paper); }
+    @media (prefers-reduced-motion: reduce) { .pt-wave i { animation: none; transform: scaleY(.6); } .pt-word { transition: none; transform: none; opacity: 1; } }
   </style>
 </head>
 <body data-lang-body="eu" data-page="home" data-url-cult="/eu/kultur-kudeaketa/" class="no-js">
@@ -1208,13 +1228,40 @@
             <span class="label proj-go">Webgunera joan · kimutxalaparta.org <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span>
           </div>
         </a></li>
-        <li class="proj rv" style="--i:2"><a class="proj-link" href="https://ultratraillarre.org/eu/" target="_blank" rel="noopener">
-          <div class="proj-media"><img src="/proyectos/ultra-trail-larre-600.webp" srcset="/proyectos/ultra-trail-larre-600.webp 600w, /proyectos/ultra-trail-larre.webp 900w" sizes="(max-width:1023px) 78vw, 33vw" width="900" height="900" style="object-position:50% 85%" loading="lazy" decoding="async" alt="Bi korrikalari malda batean gora lainotan"><span class="proj-num">P/03</span></div>
+        <li class="proj rv" style="--i:2"><a class="proj-link" href="https://www.anne-etchegoyen.com/" target="_blank" rel="noopener">
+          <div class="proj-media proj-media--type" role="img" aria-label="Anne Etchegoyen, euskal kantaria: KCANTÀ ikuskizuna"><span class="proj-num">P/03</span><span class="pt-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pt-word" aria-hidden="true">KCANTÀ</span><span class="pt-sub" aria-hidden="true">Kanta · Cantà · Canta · Kantatu</span></div>
+          <div class="proj-body">
+            <p class="label proj-meta">Musika · Euskal kantagintza · Management partekatua</p>
+            <h3 class="proj-name">Anne Etchegoyen</h3>
+            <p class="proj-text">Euskaraz, frantsesez, gaztelaniaz eta gaskoiz kantatzen duen euskal kantaria. Hizkuntzen eta kulturen aniztasuna ardatz duen «KCANTÀ» kontzertua eta «Bidean» proiektua ditu oholtzan.</p>
+            <span class="label proj-go">Webgunera joan · anne-etchegoyen.com <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span>
+          </div>
+        </a></li>
+        <li class="proj rv" style="--i:3"><a class="proj-link" href="https://www.youtube.com/@AmaiaRiouspeyrous" target="_blank" rel="noopener">
+          <div class="proj-media proj-media--type" role="img" aria-label="Amaia Riouspeyrous, euskarazko folk-poparen kantautorea"><span class="proj-num">P/04</span><span class="pt-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pt-word" aria-hidden="true">Euskaraz</span><span class="pt-sub" aria-hidden="true">Kantautorea · Folk-pop · Euskaraz</span></div>
+          <div class="proj-body">
+            <p class="label proj-meta">Musika · Folk-pop euskaraz · Management partekatua</p>
+            <h3 class="proj-name">Amaia Riouspeyrous</h3>
+            <p class="proj-text">Nafarroa Behereko kantautorea. Autoekoizpeneko disko berrian folk-pop akustiko, intimo eta beroa eskaintzen du, abesti guztiak euskaraz.</p>
+            <span class="label proj-go">Bideoak ikusi · YouTube <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span>
+          </div>
+        </a></li>
+        <li class="proj rv" style="--i:4"><a class="proj-link" href="https://ultratraillarre.org/eu/" target="_blank" rel="noopener">
+          <div class="proj-media"><img src="/proyectos/ultra-trail-larre-600.webp" srcset="/proyectos/ultra-trail-larre-600.webp 600w, /proyectos/ultra-trail-larre.webp 900w" sizes="(max-width:1023px) 78vw, 33vw" width="900" height="900" style="object-position:50% 85%" loading="lazy" decoding="async" alt="Bi korrikalari malda batean gora lainotan"><span class="proj-num">P/05</span></div>
           <div class="proj-body">
             <p class="label proj-meta">Ultra-traila · Araba · 2027ko urria</p>
             <h3 class="proj-name">Ultra Trail Larre<span class="reg">®</span></h3>
             <p class="proj-text">Egile-ultratraila autohornikuntzan Arabako mendilerroetan zehar: 227 km, 2027ko urriaren 29tik 31ra, bakarka edo erreleboka.</p>
             <span class="label proj-go">Webgunera joan · ultratraillarre.org <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span>
+          </div>
+        </a></li>
+        <li class="proj proj--cta rv" style="--i:5"><a class="proj-link" href="#contacto">
+          <div class="proj-media proj-media--type" role="img" aria-label="Hitz egin dezagun"><span class="proj-num">P/06</span><span class="pt-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pt-word" aria-hidden="true">Hitz egin dezagun</span><span class="pt-sub" aria-hidden="true">Musubigara® · Kultur kudeaketa</span></div>
+          <div class="proj-body">
+            <p class="label proj-meta">Zure proiektua · Kultur kudeaketa</p>
+            <h3 class="proj-name">Hurrengoa?</h3>
+            <p class="proj-text">Kontzertuak, birak, jaialdiak edo ibilbidea behar duen proiektu artistiko bat. Zurekin batera diseinatzen dugu, neurrira.</p>
+            <span class="label proj-go">Kontaktura joan <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span>
           </div>
         </a></li>
     </ul>
