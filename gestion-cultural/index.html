@@ -866,6 +866,32 @@
       .acc-btn .sec-title { grid-column: 1 / -1; }
       .c-icon { width: 22px; grid-row: 1; }
     }
+  
+    /* =========================================================
+       Móvil 9 dic 2026 (Ignacio)
+       - Titulares en movimiento también en móvil (antes se paraban con
+         «Reducir movimiento» del iPhone o al tocarlos, porque en iOS el
+         :hover se queda «pegado» tras un toque).
+       - Fotos en color en pantallas táctiles (sin ratón no hay :hover que
+         las coloree, así que se veían siempre grises y apagadas).
+       - Títulos numerados 01–09 más pequeños en móvil.
+       ========================================================= */
+    .hero-marquee:hover .hero-marquee-track, .ticker:hover .ticker-track { animation-play-state: running; }
+    @media (hover: hover) and (pointer: fine) {
+      .hero-marquee:hover .hero-marquee-track, .ticker:hover .ticker-track { animation-play-state: paused; }
+    }
+    .hero-marquee-track, .ticker-track { will-change: transform; backface-visibility: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-marquee-track { animation: heroMarquee 22s linear infinite !important; }
+      .ticker-track { animation: ticker 80s linear infinite !important; }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .figure-photo img, .proj-media img { filter: none !important; }
+    }
+    @media (max-width: 759px) {
+      .sec-title, .index-row .sec-title, .index-row--s .sec-title, .sub-title { font-size: 6.4vw; }
+      .sec-title { padding-top: calc(var(--pad) * .7); padding-bottom: calc(var(--pad) * .45); }
+    }
   </style>
 </head>
 <body data-lang-body="es" data-page="unit" data-url-cult="/gestion-cultural/" class="no-js">
@@ -947,7 +973,7 @@
       </div>
       <figure class="cell unit-photo rv" style="--i:2">
         <div class="figure-photo figure-photo--wide">
-          <img src="/fotos/ig-2026-10-05-123498.webp" srcset="/fotos/ig-2026-10-05-123498-400.webp 400w, /fotos/ig-2026-10-05-123498.webp 900w" sizes="(max-width: 759px) 92vw, 48vw" width="900" height="900" decoding="async" fetchpriority="high" alt="Público con los brazos en alto durante un concierto al aire libre.">
+          <img src="/fotos/ig-2026-10-05-yNuHb1.webp" srcset="/fotos/ig-2026-10-05-yNuHb1-400.webp 400w, /fotos/ig-2026-10-05-yNuHb1.webp 900w" sizes="(max-width: 759px) 92vw, 48vw" width="900" height="900" decoding="async" fetchpriority="high" alt="Público con los brazos en alto durante un concierto al aire libre.">
         </div>
       </figure>
     </div>

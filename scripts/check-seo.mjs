@@ -13,6 +13,10 @@
        fecha del último cambio real de su página. Si el sitemap dice que una
        página no ha cambiado, Google no tiene motivo para reprocesarla y
        sigue mostrando avisos ya corregidos.
+    4. Que toda imagen local que usa una página (src, srcset, og:image…)
+       existe de verdad en el repositorio. (Origen: 6 dic 2026, el robot de
+       Instagram borró dos fotos que seguían en la portada y en Gestión
+       Cultural y la web quedó con huecos vacíos en móvil durante días.)
 
   Uso:
     node scripts/check-seo.mjs                 → solo comprueba (sale con error si algo falla)
@@ -90,6 +94,29 @@ for (const f of files) {
     images += (body.match(/"ImageObject"/g) || []).length;
   }
 }
+
+/* 4: imágenes locales que existen de verdad */
+let localImgs = 0;
+for (const f of files) {
+  const rel = path.relative(ROOT, f);
+  const html = await fs.readFile(f, 'utf8');
+  const refs = new Set();
+  for (const [, v] of html.matchAll(/(?:src|srcset|href|content)=["']([^"']+)["']/gi)) {
+    for (const part of v.split(',')) {
+      let u = part.trim().split(/\s+/)[0];
+      if (!u) continue;
+      if (u.startsWith('https://musubigara.org/')) u = u.slice('https://musubigara.org'.length);
+      if (!u.startsWith('/') || u.startsWith('//')) continue;
+      if (!/\.(webp|png|jpe?g|gif|svg|avif)$/i.test(u.split(/[?#]/)[0])) continue;
+      refs.add(decodeURIComponent(u.split(/[?#]/)[0]));
+    }
+  }
+  for (const u of refs) {
+    localImgs++;
+    try { await fs.access(path.join(ROOT, u)); } catch { fail(`${rel}: imagen rota (no existe ${u})`); }
+  }
+}
+console.log(`Comprobadas ${localImgs} referencias a imágenes locales.`);
 
 /* 3: <lastmod> del sitemap al día */
 const sitemapPath = path.join(ROOT, 'sitemap.xml');

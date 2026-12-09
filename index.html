@@ -951,6 +951,32 @@
     .proj--cta .pt-sub { color: var(--mute); }
     .proj--cta .proj-link:hover .proj-media--type, .proj--cta .proj-link:focus-visible .proj-media--type { background: var(--brand); color: var(--paper); }
     @media (prefers-reduced-motion: reduce) { .pt-wave i { animation: none; transform: scaleY(.6); } .pt-word { transition: none; transform: none; opacity: 1; } }
+  
+    /* =========================================================
+       Móvil 9 dic 2026 (Ignacio)
+       - Titulares en movimiento también en móvil (antes se paraban con
+         «Reducir movimiento» del iPhone o al tocarlos, porque en iOS el
+         :hover se queda «pegado» tras un toque).
+       - Fotos en color en pantallas táctiles (sin ratón no hay :hover que
+         las coloree, así que se veían siempre grises y apagadas).
+       - Títulos numerados 01–09 más pequeños en móvil.
+       ========================================================= */
+    .hero-marquee:hover .hero-marquee-track, .ticker:hover .ticker-track { animation-play-state: running; }
+    @media (hover: hover) and (pointer: fine) {
+      .hero-marquee:hover .hero-marquee-track, .ticker:hover .ticker-track { animation-play-state: paused; }
+    }
+    .hero-marquee-track, .ticker-track { will-change: transform; backface-visibility: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-marquee-track { animation: heroMarquee 22s linear infinite !important; }
+      .ticker-track { animation: ticker 80s linear infinite !important; }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .figure-photo img, .proj-media img { filter: none !important; }
+    }
+    @media (max-width: 759px) {
+      .sec-title, .index-row .sec-title, .index-row--s .sec-title, .sub-title { font-size: 6.4vw; }
+      .sec-title { padding-top: calc(var(--pad) * .7); padding-bottom: calc(var(--pad) * .45); }
+    }
   </style>
 </head>
 <body data-lang-body="es" data-page="home" data-url-cult="/gestion-cultural/" class="no-js">
@@ -1069,7 +1095,7 @@
       </div>
       <figure class="cell c-side rv" style="--i:2">
         <div class="figure-photo figure-photo--side">
-          <img src="/fotos/ig-2026-10-24-696255-limpia.webp" srcset="/fotos/ig-2026-10-24-696255-limpia-400.webp 400w, /fotos/ig-2026-10-24-696255-limpia.webp 900w" sizes="(max-width: 1023px) 92vw, 36vw" width="900" height="900" loading="lazy" decoding="async" alt="Unas manos trabajando una pieza con herramienta.">
+          <img src="/fotos/ig-2026-10-24-umDjZG-limpia.webp" srcset="/fotos/ig-2026-10-24-umDjZG-limpia-400.webp 400w, /fotos/ig-2026-10-24-umDjZG-limpia.webp 900w" sizes="(max-width: 1023px) 92vw, 36vw" width="900" height="900" loading="lazy" decoding="async" alt="Unas manos trabajando una pieza con herramienta.">
         </div>
       </figure>
     </div>
@@ -1083,7 +1109,6 @@
     <a class="index-row rule" href="/gestion-cultural/">
       <div class="cell c-num"><span class="label">[02]</span></div>
       <h2 class="sec-title" id="t-gestion"><span>Gestión Cultural</span></h2>
-      <p class="cell c-note">Producción de conciertos y festivales, representación y management musical, consultoría, financiación, asesoría legal e internacionalización cultural.</p>
       <span class="c-icon" aria-hidden="true"><i></i><i></i></span>
     </a>
   </section>

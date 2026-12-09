@@ -618,10 +618,30 @@ async function limpiarHuerfanas(photos) {
     vivas.add(`${p.file}.webp`); vivas.add(`${p.file}-400.webp`);
     vivas.add(`${p.file}-limpia.webp`); vivas.add(`${p.file}-limpia-400.webp`);   // retoques a mano
   }
+  /* Nunca borrar una foto que alguna página sigue usando (portada,
+     Gestión Cultural…): el 6 dic 2026 se borraron dos y la web quedó con
+     huecos. Se busca cada nombre en todos los .html del repositorio. */
+  const usadas = new Set();
+  async function recorrer(d, prof = 0) {
+    if (prof > 6) return;
+    let es = [];
+    try { es = await fs.readdir(d, { withFileTypes: true }); } catch { return; }
+    for (const e of es) {
+      if (e.name.startsWith('.') || e.name === 'node_modules') continue;
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) await recorrer(p, prof + 1);
+      else if (e.name.endsWith('.html')) {
+        const t = await fs.readFile(p, 'utf8').catch(() => '');
+        for (const m of t.matchAll(/ig-\d{4}-\d{2}-\d{2}-[^"'\s,/]+?\.webp/g)) usadas.add(m[0]);
+      }
+    }
+  }
+  await recorrer(CFG.root);
   let n = 0;
   for (const f of entradas) {
     if (!/^ig-\d{4}-\d{2}-\d{2}-.+\.webp$/.test(f)) continue;   // no es del robot
     if (vivas.has(f)) continue;
+    if (usadas.has(f)) { log(`Foto conservada (la usa una página): ${f}`); continue; }
     await fs.rm(path.join(dir, f), { force: true });
     log(`Foto retirada (ya no está en Instagram): ${f}`);
     n++;
