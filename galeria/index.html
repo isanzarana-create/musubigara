@@ -761,7 +761,13 @@
       .figure-photo img, .proj-media img { filter: none !important; }
     }
     @media (max-width: 759px) {
-      .sec-title, .index-row .sec-title, .index-row--s .sec-title, .sub-title { font-size: 6.4vw; }
+      /* 9 dic (2.ª ronda): títulos aún más pequeños, sin retícula gris y
+         portada a pantalla completa (no asoma el «+» de 01) */
+      .sec-title, .index-row .sec-title, .index-row--s .sec-title, .sub-title { font-size: 5.2vw; }
+      .band, .band--ink { background-image: none; }
+      .hero { min-height: calc(100vh - 66px); min-height: calc(100lvh - 66px); }
+      .ticker { height: 66px; box-sizing: border-box; display: flex; align-items: center; }
+      .hero .rv { opacity: 1; transform: none; }
       .sec-title { padding-top: calc(var(--pad) * .7); padding-bottom: calc(var(--pad) * .45); }
     }
   </style>
