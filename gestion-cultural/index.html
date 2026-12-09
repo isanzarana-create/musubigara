@@ -893,10 +893,21 @@
          portada a pantalla completa (no asoma el «+» de 01) */
       .sec-title, .index-row .sec-title, .index-row--s .sec-title, .sub-title { font-size: 5.2vw; }
       .band, .band--ink { background-image: none; }
-      .hero { min-height: calc(100vh - 66px); min-height: calc(100lvh - 66px); }
+      .hero { min-height: calc(100vh - 66px); min-height: calc(100svh - 66px); }
+      /* Safari/Chrome en iPhone esconden sus barras al hacer scroll y la
+         pantalla crece (de svh a lvh): este margen evita que asome 01 */
+      .ticker { margin-bottom: 120px; margin-bottom: calc(100lvh - 100svh + 40px); }
       .ticker { height: 66px; box-sizing: border-box; display: flex; align-items: center; }
       .hero .rv { opacity: 1; transform: none; }
       .sec-title { padding-top: calc(var(--pad) * .7); padding-bottom: calc(var(--pad) * .45); }
+    }
+  
+    /* Móvil en horizontal y tabletas táctiles: la portada también ocupa
+       toda la pantalla y no asoma la sección 01 */
+    @media (pointer: coarse) and (max-width: 1023px), (pointer: coarse) and (max-height: 600px) {
+      .hero { min-height: calc(100vh - 66px); min-height: calc(100svh - 66px); }
+      .ticker { height: 66px; box-sizing: border-box; margin-bottom: 120px; margin-bottom: calc(100lvh - 100svh + 40px); }
+      .hero .rv { opacity: 1; transform: none; }
     }
   </style>
 </head>
