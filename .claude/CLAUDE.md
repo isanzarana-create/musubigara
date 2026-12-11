@@ -45,3 +45,8 @@ Lee esto ANTES de tocar cualquier fichero. Estas reglas existen porque ya hubo f
 - Sin LinkedIn, sin códigos QR, sin iconos de mail, sin Spotify en `sameAs`.
 - La Action de llms.txt hace su propio commit cuando cambian titles o metas: tenlo en cuenta al contar despliegues.
 
+
+## 8. Iconos de la firma de correo (`firma/`)
+- La firma de Gmail (ignacio@musubigara.org e i.sanz.arana@gmail.com) enlaza `https://musubigara.org/firma/*.png`.
+- NUNCA borrar, renombrar ni mover `firma/`: la firma de todos los correos saldría rota. `check-seo.mjs` lo vigila.
+- En la firma los iconos llevan `alt=""` a propósito: si el cliente de correo bloquea imágenes, no aparece texto suelto.

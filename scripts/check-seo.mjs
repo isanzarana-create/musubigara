@@ -144,6 +144,15 @@ if (sitemap) {
   if (FIX && fixed) await fs.writeFile(sitemapPath, sitemap, 'utf8');
 }
 
+/* 4: iconos de la firma de correo (Gmail los enlaza desde musubigara.org/firma/; nunca borrar ni renombrar) */
+for (const icon of ['instagram', 'whatsapp', 'phone', 'web']) {
+  const p = path.join(ROOT, 'firma', `${icon}.png`);
+  try {
+    const buf = await fs.readFile(p);
+    if (buf.length < 200 || buf.toString('latin1', 1, 4) !== 'PNG') fail(`firma/${icon}.png no es un PNG válido (rompe la firma de correo)`);
+  } catch { fail(`Falta firma/${icon}.png: la firma de correo de Gmail lo usa y saldría rota`); }
+}
+
 console.log(`Revisadas ${files.length} páginas y ${images} imágenes en datos estructurados.`);
 if (FIX) console.log(`lastmod actualizados en el sitemap: ${fixed}`);
 if (errors.length) {
