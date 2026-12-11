@@ -16,18 +16,27 @@ English: Musubigara® is an artisan cultural management practice working across 
 - [Gestión cultural en Euskadi y Navarra](https://musubigara.org/gestion-cultural/): Gestión cultural en Euskadi y Navarra: conciertos, festivales, secretaría técnica, management musical y subvenciones para ayuntamientos y artistas.
 - [Imágenes de conciertos y festivales](https://musubigara.org/galeria/): Galería de Musubigara®: fotografías de conciertos, festivales y proyectos culturales, actualizada desde Instagram.
 - [Dossier artístico: cómo prepararlo bien](https://musubigara.org/dossier-artistico/): Qué no puede faltar en un dossier artístico y qué errores lo descartan antes de leerlo. Guía de Musubigara® para grupos y solistas que buscan programación.
+- [Organización de eventos culturales en Euskadi](https://musubigara.org/organizacion-eventos-culturales/): Organizamos eventos culturales en Euskadi y Navarra: conciertos, festivales, ciclos y fiestas, de la idea y la financiación a la producción y el cierre.
+- [Anne Etchegoyen: concierto para programar](https://musubigara.org/artistas/anne-etchegoyen/): Anne Etchegoyen, cantante vasca de Iparralde: KCANTÀ y BIDEAN para teatros, casas de cultura y festivales. Management compartido: Musubigara®.
+- [Amaia Riouspeyrous: concierto en euskera](https://musubigara.org/artistas/amaia-riouspeyrous/): Amaia Riouspeyrous, cantautora de Baja Navarra: folk-pop acústico en euskera para casas de cultura, teatros y festivales. Management: Musubigara®.
 
 ## Euskera
 
 - [Kultur kudeaketa artisaua · Euskadi, Nafarroa](https://musubigara.org/eu/): Kultur kudeaketa artisaua Euskadin, Nafarroan, estatuan eta nazioartean: kontzertuak, jaialdiak, musika-managementa eta finantzaketa.
 - [Kultur kudeaketa Euskadin eta Nafarroan](https://musubigara.org/eu/kultur-kudeaketa/): Kontzertuen eta jaialdien ekoizpena, idazkaritza teknikoa, musika-management-a eta kultura diru-laguntzak Euskadiko eta Nafarroako udalentzat, jaialdientzat eta artistentzat.
 - [Kontzertu eta jaialdien irudiak](https://musubigara.org/eu/galeria/): Musubigara®-ren galeria: kontzertu, jaialdi eta kultur proiektuen argazkiak, Instagrametik eguneratuak.
+- [Kultur ekitaldien antolaketa Euskadin](https://musubigara.org/eu/kultur-ekitaldien-antolaketa/): Kultur ekitaldiak antolatzen ditugu Euskadin eta Nafarroan: kontzertuak, jaialdiak, zikloak eta herri-jaiak, ideiatik eta finantzaketatik ekoizpeneraino.
+- [Anne Etchegoyen kontzertuak programatzeko](https://musubigara.org/eu/artistak/anne-etchegoyen/): Anne Etchegoyen, Iparraldeko euskal kantaria: KCANTÀ eta BIDEAN antzoki, kultur etxe eta jaialdietarako. Management partekatua: Musubigara®.
+- [Amaia Riouspeyrous kontzertuak programatzeko](https://musubigara.org/eu/artistak/amaia-riouspeyrous/): Amaia Riouspeyrous, Nafarroa Behereko kantautorea: folk-pop akustikoa euskaraz, kultur etxe, antzoki eta jaialdietarako. Management partekatua: Musubigara®.
 
 ## English
 
 - [Cultural Management Company · Basque Country](https://musubigara.org/en/): Artisan cultural management company in the Basque Country (Araba, Bizkaia, Gipuzkoa) and Navarre: concerts, festivals, music management and funding.
 - [Cultural management in the Basque Country](https://musubigara.org/en/cultural-management/): Cultural management in the Basque Country and Navarre: concerts, festivals, music booking and management, and cultural grants for councils and artists.
 - [Images of concerts and festivals](https://musubigara.org/en/gallery/): Musubigara® gallery: photographs of concerts, festivals and cultural projects, updated from Instagram.
+- [Cultural Event Organisation · Basque Country](https://musubigara.org/en/cultural-event-organisation/): We organise cultural events in the Basque Country and Navarre: concerts, festivals, seasons and local festivities, from idea and funding to production.
+- [Anne Etchegoyen: Basque singer for booking](https://musubigara.org/en/artists/anne-etchegoyen/): Anne Etchegoyen, Basque singer from Iparralde: KCANTÀ and BIDEAN for theatres, arts centres and festivals. Shared management: Musubigara®.
+- [Amaia Riouspeyrous: Basque-language folk-pop](https://musubigara.org/en/artists/amaia-riouspeyrous/): Amaia Riouspeyrous, singer-songwriter from Lower Navarre: acoustic folk-pop in Basque for arts centres, theatres and festivals. Managed by Musubigara®.
 
 ## Optional
 
