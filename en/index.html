@@ -949,6 +949,30 @@
     .proj--cta .pt-sub { color: var(--mute); }
     .proj--cta .proj-link:hover .proj-media--type, .proj--cta .proj-link:focus-visible .proj-media--type { background: var(--brand); color: var(--paper); }
     @media (prefers-reduced-motion: reduce) { .pt-wave i { animation: none; transform: scaleY(.6); } .pt-word { transition: none; transform: none; opacity: 1; } }
+
+    /* ---------- Proyectos · tarjeta con dos enlaces + «¿El siguiente?» a lo ancho (11 dic 2026) ---------- */
+    .proj-link--duo .proj-go--main::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+    .proj-gos { margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .proj-gos .proj-go { margin-top: 0; padding-top: 0; text-decoration: none; }
+    .proj-gos .proj-go { display: inline; line-height: 1.6; }
+    .proj-gos .nw { white-space: nowrap; }
+    .proj-gos .proj-go svg { display: inline-block; vertical-align: -3px; margin-left: 4px; }
+    .proj-go--ig { position: relative; z-index: 2; color: var(--mute); transition: color .35s; }
+    .proj-go--ig:hover, .proj-go--ig:focus-visible { color: var(--brand); }
+    .proj-go:focus-visible { outline: 1px solid var(--brand); outline-offset: 4px; }
+    .proj-link--duo:focus-within::before { transform: scaleY(1); }
+    .proj-link--duo:focus-within .proj-name { color: var(--brand); }
+    .proj-link--duo:focus-within .proj-media--type { background: var(--brand); }
+    .proj-link--duo:focus-within .pt-sub { color: var(--paper); }
+    .proj-link--duo:hover .proj-go--ig svg { transform: none; }
+    .proj-link--duo .proj-go--ig:hover svg, .proj-link--duo .proj-go--ig:focus-visible svg { transform: translate(3px, -3px); }
+    .pt-word--long { font-size: clamp(2rem, 1.2rem + 2.1vw, 3.3rem); }
+    @media (min-width: 1024px) {
+      .proj--cta { grid-column: 1 / -1; border-left: 0; }
+      .proj--cta .proj-link { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(var(--pad) * 2); }
+      .proj--cta .proj-media { aspect-ratio: auto; min-height: 240px; }
+      .proj--cta .proj-body { grid-column: 2 / -1; padding-top: 0; justify-content: flex-end; }
+    }
   
     /* =========================================================
        Móvil 9 dic 2026 (Ignacio)
@@ -1288,8 +1312,20 @@
             <span class="label proj-go">Booking sheet for programmers <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span>
           </div>
         </a></li>
-        <li class="proj rv" style="--i:4"><a class="proj-link" href="https://ultratraillarre.org/en/" target="_blank" rel="noopener">
-          <div class="proj-media"><img src="/proyectos/ultra-trail-larre-600.webp" srcset="/proyectos/ultra-trail-larre-600.webp 600w, /proyectos/ultra-trail-larre.webp 900w" sizes="(max-width:1023px) 78vw, 33vw" width="900" height="900" style="object-position:50% 85%" loading="lazy" decoding="async" alt="Two runners climbing a slope in the mist"><span class="proj-num">P/05</span></div>
+        <li class="proj rv" style="--i:4"><div class="proj-link proj-link--duo">
+          <div class="proj-media proj-media--type" role="img" aria-label="The Last Hidden Fox, Americana band: «Sunflowers at night» album"><span class="proj-num">P/05</span><span class="pt-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pt-word pt-word--long" aria-hidden="true">Sunflowers at night</span><span class="pt-sub" aria-hidden="true">Rock · Folk · Blues · Country</span></div>
+          <div class="proj-body">
+            <p class="label proj-meta">Music · Americana · Rock, folk and blues</p>
+            <h3 class="proj-name">The Last Hidden Fox</h3>
+            <p class="proj-text">Americana band with shades of rock, folk, blues and country, presenting «Sunflowers at night», their new eight-track album.</p>
+            <p class="proj-gos">
+              <a class="label proj-go proj-go--main" href="https://thelasthiddenfox.eu/" target="_blank" rel="noopener">Visit website · <span class="nw">thelasthiddenfox.eu <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span></a>
+              <a class="label proj-go proj-go--ig" href="https://www.instagram.com/thelasthiddenfox/" target="_blank" rel="noopener" aria-label="The Last Hidden Fox on Instagram (opens in a new tab)">Instagram · <span class="nw">@thelasthiddenfox <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span></a>
+            </p>
+          </div>
+        </div></li>
+        <li class="proj rv" style="--i:5"><a class="proj-link" href="https://ultratraillarre.org/en/" target="_blank" rel="noopener">
+          <div class="proj-media"><img src="/proyectos/ultra-trail-larre-600.webp" srcset="/proyectos/ultra-trail-larre-600.webp 600w, /proyectos/ultra-trail-larre.webp 900w" sizes="(max-width:1023px) 78vw, 33vw" width="900" height="900" style="object-position:50% 85%" loading="lazy" decoding="async" alt="Two runners climbing a slope in the mist"><span class="proj-num">P/06</span></div>
           <div class="proj-body">
             <p class="label proj-meta">Ultra-trail · Álava · October 2027</p>
             <h3 class="proj-name">Ultra Trail Larre<span class="reg">®</span></h3>
@@ -1297,8 +1333,8 @@
             <span class="label proj-go">Visit website · ultratraillarre.org <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span>
           </div>
         </a></li>
-        <li class="proj proj--cta rv" style="--i:5"><a class="proj-link" href="#contacto">
-          <div class="proj-media proj-media--type" role="img" aria-label="Let’s talk"><span class="proj-num">P/06</span><span class="pt-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pt-word" aria-hidden="true">Let’s talk</span><span class="pt-sub" aria-hidden="true">Musubigara® · Cultural management</span></div>
+        <li class="proj proj--cta rv" style="--i:6"><a class="proj-link" href="#contacto">
+          <div class="proj-media proj-media--type" role="img" aria-label="Let’s talk"><span class="proj-num">P/07</span><span class="pt-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pt-word" aria-hidden="true">Let’s talk</span><span class="pt-sub" aria-hidden="true">Musubigara® · Cultural management</span></div>
           <div class="proj-body">
             <p class="label proj-meta">Your project · Cultural management</p>
             <h3 class="proj-name">What’s next?</h3>
