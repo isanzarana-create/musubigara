@@ -109,6 +109,32 @@ for (const site of SITES) {
   }
 }
 
+/* CRM: el registro de cuentas nuevas en su Supabase debe estar cerrado (paso «Seguridad 2/8», 16 dic 2026).
+   La clave pública (anon) va dentro de la propia web del CRM: no es secreta. Solo se lee la configuración. */
+try {
+  const crm = 'https://inaxiocrm.netlify.app';
+  const html = (await get(`${crm}/`)).body;
+  const urls = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+\.js)"/g)].map((m) => crm + m[1]);
+  let base = null, key = null;
+  for (const u of urls) {
+    const js = (await get(u)).body;
+    base ||= (js.match(/https:\/\/[a-z0-9]{20}\.supabase\.co/) || [])[0];
+    key ||= (js.match(/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|sb_publishable_[A-Za-z0-9_-]{10,}/) || [])[0];
+    if (base && key) break;
+  }
+  if (base && key) {
+    const r = await fetch(`${base}/auth/v1/settings`, { headers: { apikey: key }, signal: AbortSignal.timeout(15000) });
+    const s = await r.json();
+    report['inaxiocrm.netlify.app'].supabaseRegistroAbierto = s.disable_signup !== true;
+    if (s.disable_signup !== true) {
+      const m = 'Supabase del CRM: el registro de cuentas nuevas sigue ABIERTO (desactiva «Allow new users to sign up»)';
+      report['inaxiocrm.netlify.app'].warnings.push(m); warnings.push(`inaxiocrm.netlify.app: ${m}`);
+    }
+  } else warnings.push('inaxiocrm.netlify.app: no se pudo localizar la configuración de Supabase en la web del CRM');
+} catch (e) {
+  warnings.push(`inaxiocrm.netlify.app: no se pudo comprobar el registro de Supabase (${e.message})`);
+}
+
 console.log('Vigilancia de seguridad de las webs de Netlify\n');
 for (const [host, r] of Object.entries(report)) {
   console.log(`${r.problems.length ? '✗' : '✓'} ${host}  (certificado: ${r.certDays ?? '?'} días)`);
