@@ -1,9 +1,15 @@
+# Seguridad (12 dic 2026): la web solo ejecuta su propio código. Los <script> en línea van por huella
+# SHA-256 en Content-Security-Policy: si se cambia uno, scripts/check-seo.mjs avisa con la huella nueva
+# que hay que poner aquí. Revisa la tarea programada «Ciberseguridad · webs de Netlify».
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
-  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()
+  Strict-Transport-Security: max-age=63072000
+  Cross-Origin-Opener-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-XfyP+p60GmkSMgi3An+U/4zDIat/EycEC/bMxbahY7M=' 'sha256-S6Hu9aXkvy6cjoeLlpg+60yHKofZf9IGbq1FywN3oVs=' 'sha256-aXV2ED6gjpkTITi8f+Jm/56+beP6fYG+H42Rv059DFg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
 
 # Fotos de Instagram: el nombre incluye fecha e identificador, nunca se reutiliza
 /fotos/*

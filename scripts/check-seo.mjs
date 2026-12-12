@@ -17,6 +17,9 @@
        existe de verdad en el repositorio. (Origen: 6 dic 2026, el robot de
        Instagram borró dos fotos que seguían en la portada y en Gestión
        Cultural y la web quedó con huecos vacíos en móvil durante días.)
+    5. Seguridad: que _headers tiene las cabeceras de seguridad y que cada
+       <script> en línea tiene su huella en la Content-Security-Policy (si no,
+       el navegador lo bloquearía). Ver el bloque 5 más abajo.
 
   Uso:
     node scripts/check-seo.mjs                 → solo comprueba (sale con error si algo falla)
@@ -151,6 +154,44 @@ for (const icon of ['instagram', 'whatsapp', 'phone', 'web']) {
     const buf = await fs.readFile(p);
     if (buf.length < 200 || buf.toString('latin1', 1, 4) !== 'PNG') fail(`firma/${icon}.png no es un PNG válido (rompe la firma de correo)`);
   } catch { fail(`Falta firma/${icon}.png: la firma de correo de Gmail lo usa y saldría rota`); }
+}
+
+/* 5: seguridad (12 dic 2026). La cabecera Content-Security-Policy de _headers solo deja ejecutar los
+   scripts propios (/*.js) y los <script> en línea cuya huella SHA-256 figura en ella. Si alguien cambia
+   un <script> en línea (aunque sea un espacio), su huella cambia y el navegador lo BLOQUEA: la web
+   seguiría viéndose, pero sin animaciones, menú ni galería. Este control lo detecta antes de publicar.
+   Arreglo: copia la huella que indica el error en la línea Content-Security-Policy de _headers
+   (script-src) y quita las que ya no use ninguna página. */
+{
+  const { createHash } = await import('node:crypto');
+  let headers = '';
+  try { headers = await fs.readFile(path.join(ROOT, '_headers'), 'utf8'); } catch { fail('Falta _headers (cabeceras de seguridad)'); }
+  const csp = (headers.match(/^\s*Content-Security-Policy:\s*(.+)$/m) || [])[1] || '';
+  if (headers && !csp) fail('_headers: falta la cabecera Content-Security-Policy');
+  for (const h of ['Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy']) {
+    if (headers && !new RegExp(`^\\s*${h}:`, 'm').test(headers)) fail(`_headers: falta la cabecera de seguridad ${h}`);
+  }
+  const scriptSrc = (csp.match(/script-src([^;]*)/) || [])[1] || '';
+  for (const file of files) {
+    const html = await fs.readFile(file, 'utf8');
+    const rel = path.relative(ROOT, file);
+    for (const m of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+      const [, attrs, body] = m;
+      if (/src=/.test(attrs)) {
+        const src = (attrs.match(/src="([^"]+)"/) || [])[1] || '';
+        if (/^(https?:)?\/\//.test(src) && !scriptSrc.includes(new URL(src, 'https://musubigara.org').origin)) {
+          fail(`${rel}: script externo ${src} no permitido por la CSP (seguridad): no cargues código de otros dominios`);
+        }
+        continue;
+      }
+      if (/application\/(ld\+)?json/.test(attrs)) continue;
+      const hash = `'sha256-${createHash('sha256').update(body, 'utf8').digest('base64')}'`;
+      if (csp && !scriptSrc.includes(hash)) fail(`${rel}: <script> en línea bloqueado por la CSP. Añade ${hash} a script-src en _headers`);
+    }
+    if (/\son[a-z]+\s*=\s*["']/i.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) {
+      fail(`${rel}: atributo on…= (onclick, onload…) en el HTML; la CSP lo bloquea. Usa un fichero .js`);
+    }
+  }
 }
 
 console.log(`Revisadas ${files.length} páginas y ${images} imágenes en datos estructurados.`);
