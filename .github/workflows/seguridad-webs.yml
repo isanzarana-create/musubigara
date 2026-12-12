@@ -1,0 +1,38 @@
+name: Seguridad webs
+
+# Vigilancia diaria de ciberseguridad de las 5 webs de Netlify (musubigara.org, ultratraillarre.org,
+# kimutxalaparta.org, codefestlive.org y el CRM): redirección a HTTPS, cabeceras de seguridad,
+# certificado TLS, ficheros sensibles expuestos y scripts de dominios no autorizados.
+# La tarea programada «Ciberseguridad · webs de Netlify» lee este resultado cada mañana y corrige.
+# No hace commits: no gasta despliegues de Netlify.
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/security-check.mjs'
+      - '.github/workflows/seguridad-webs.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  vigilancia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Comprobar la seguridad de las webs
+        run: node scripts/security-check.mjs --json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Guardar el informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seguridad-informe
+          path: seguridad-informe.json
+          retention-days: 30
