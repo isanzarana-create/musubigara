@@ -28,7 +28,9 @@ jobs:
         with:
           node-version: '20'
       - name: Comprobar la seguridad de las webs
-        run: node scripts/security-check.mjs --json | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          node scripts/security-check.mjs --json | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Guardar el informe
         if: always()
         uses: actions/upload-artifact@v4

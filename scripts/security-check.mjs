@@ -45,8 +45,19 @@ function certDays(host) {
   });
 }
 
-async function get(url, opts = {}) {
-  return fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'SeguridadWebs-Musubigara/1.0' }, ...opts });
+/* Petición con un reintento (un fallo de red puntual no es un problema de seguridad). Devuelve
+   status, cabeceras y cuerpo ya leído: un cuerpo sin leer deja la conexión ocupada y las siguientes
+   peticiones se quedan colgadas. */
+async function get(url) {
+  let last;
+  for (let i = 0; i < 2; i++) {
+    try {
+      const r = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'SeguridadWebs-Musubigara/1.0' } });
+      const body = await r.text();
+      return { status: r.status, headers: r.headers, body };
+    } catch (e) { last = e; await new Promise((ok) => setTimeout(ok, 3000)); }
+  }
+  throw last;
 }
 
 for (const site of SITES) {
@@ -78,13 +89,13 @@ for (const site of SITES) {
     if (server) warn(`expone X-Powered-By: ${server}`);
     r.headers = { hsts, csp: csp.slice(0, 400) };
 
-    const html = await res.text();
+    const html = res.body;
     const ext = [...html.matchAll(/<script[^>]+src="(https?:)?\/\/([^/"]+)/g)].map((m) => m[2]).filter((d) => d !== host);
     for (const d of new Set(ext)) if (!site.scripts.includes(d)) bad(`la portada carga un script de un dominio no autorizado: ${d}`);
 
     for (const p of SENSITIVE) {
       const s = await get(`https://${host}${p}`);
-      const body = s.status === 200 ? await s.text() : '';
+      const body = s.body;
       // Las SPA (CRM) devuelven index.html en cualquier ruta: solo es problema si NO es HTML.
       if (s.status === 200 && !/^\s*<!doctype html|^\s*<html/i.test(body)) bad(`fichero sensible accesible: ${p}`);
     }
