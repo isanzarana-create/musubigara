@@ -141,6 +141,9 @@ for (const [host, r] of Object.entries(report)) {
   for (const p of r.problems) console.log(`   ✗ ${p}`);
   for (const w of r.warnings) console.log(`   · ${w}`);
 }
+const crmInfo = report['inaxiocrm.netlify.app'] || {};
+console.log(`\nRegistro de cuentas nuevas en el Supabase del CRM: ${crmInfo.supabaseRegistroAbierto === undefined ? 'no comprobado' : crmInfo.supabaseRegistroAbierto ? 'ABIERTO (pendiente de cerrar)' : 'cerrado ✓'}`);
+for (const w of warnings.filter((x) => !Object.values(report).some((r) => r.warnings.some((y) => x.endsWith(y))))) console.log(`   · ${w}`);
 if (process.argv.includes('--json')) {
   await fs.writeFile('seguridad-informe.json', JSON.stringify({ fecha: new Date().toISOString(), problemas: problems, avisos: warnings, webs: report }, null, 2));
 }
