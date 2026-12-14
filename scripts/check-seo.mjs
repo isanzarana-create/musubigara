@@ -127,6 +127,20 @@ let sitemap = '';
 try { sitemap = await fs.readFile(sitemapPath, 'utf8'); } catch { fail('No se encuentra sitemap.xml'); }
 let fixed = 0;
 if (sitemap) {
+  /* 3a: estructura. Cada <url> debe llevar exactamente un <loc>: si se pierde un
+     </url><url> al generar o editar a mano, el bloque se traga la URL siguiente y
+     Google deja de descubrirla, pero el resto de comprobaciones no lo ven porque
+     solo miran el primer <loc> de cada bloque. */
+  const aperturas = (sitemap.match(/<url>/g) || []).length;
+  const cierres = (sitemap.match(/<\/url>/g) || []).length;
+  const totalLocs = (sitemap.match(/<loc>/g) || []).length;
+  if (aperturas !== cierres) fail(`sitemap: ${aperturas} <url> y ${cierres} </url> (no cuadran)`);
+  if (totalLocs !== aperturas) fail(`sitemap: ${totalLocs} <loc> para ${aperturas} <url> (algun bloque tiene mas de una URL)`);
+  for (const bloque of sitemap.match(/<url>[\s\S]*?<\/url>/g) || []) {
+    const locs = bloque.match(/<loc>([^<]+)<\/loc>/g) || [];
+    if (locs.length !== 1) fail(`sitemap: un bloque <url> tiene ${locs.length} <loc> (${locs.join(', ') || 'ninguno'})`);
+  }
+
   sitemap = sitemap.replace(/<url>([\s\S]*?)<\/url>/g, (block, inner) => {
     const loc = (inner.match(/<loc>([^<]+)<\/loc>/) || [])[1];
     if (!loc) return block;
