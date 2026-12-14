@@ -50,4 +50,25 @@ User-agent: YandexBot
 Allow: /
 Disallow: /.netlify/
 
+# Robots que solo copian contenido (entrenamiento masivo o reventa de datos) y no traen visitas.
+# Los buscadores y los buscadores con IA siguen permitidos arriba.
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Diffbot
+User-agent: ImagesiftBot
+User-agent: Omgilibot
+User-agent: omgili
+User-agent: Timpibot
+User-agent: magpie-crawler
+User-agent: Scrapy
+User-agent: img2dataset
+User-agent: cohere-training-data-crawler
+User-agent: Kangaroo Bot
+User-agent: FriendlyCrawler
+User-agent: ICC-Crawler
+User-agent: Webzio-Extended
+User-agent: Sidetrade indexer bot
+User-agent: DataForSeoBot
+Disallow: /
+
 Sitemap: https://musubigara.org/sitemap.xml

@@ -1,0 +1,4 @@
+Contact: mailto:ignacio@musubigara.org
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: es, eu, en
+Canonical: https://musubigara.org/.well-known/security.txt
