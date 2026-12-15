@@ -11,7 +11,10 @@
       nosniff, anti-clickjacking, Referrer-Policy, Permissions-Policy);
     - que el certificado TLS caduca dentro de más de 20 días;
     - que no se publican ficheros sensibles (.git, .env, copias, claves…);
-    - que la portada no carga scripts de dominios fuera de la lista permitida.
+    - que la portada no carga scripts de dominios fuera de la lista permitida;
+    - (15 dic 2026, lista de 10 puntos) que TODAS las páginas del sitemap van por HTTPS y no cargan nada por http://,
+      que no se ven ficheros internos del repositorio, que las API privadas rechazan a quien no tiene sesión y que
+      ningún error enseña datos internos (trazas, rutas del servidor, consultas o claves).
 
   Uso: node scripts/security-check.mjs            → informe y sale con error si algo falla
        node scripts/security-check.mjs --json     → además escribe seguridad-informe.json
@@ -28,6 +31,17 @@ const SITES = [
 ];
 const SENSITIVE = ['/.git/config', '/.env', '/.env.local', '/netlify.toml.bak', '/backup.zip', '/.DS_Store', '/id_rsa', '/wp-login.php', '/.netlify/state.json'];
 const MIN_CERT_DAYS = 20;
+/* Punto 10: ficheros de trabajo del repositorio que no deben verse desde la web. */
+const INTERNAL = ['/README.md', '/LEEME.md', '/CLAUDE.md', '/.claude/CLAUDE.md', '/package.json', '/package-lock.json', '/netlify.toml', '/_headers', '/_redirects',
+  '/scripts/security-check.mjs', '/llms.template.txt', '/gallery-pending.json', '/docs/HOJA-CALCULO.md', '/tools/make-netlify.mjs', '/tools/build.py'];
+/* Punto 8: API privadas. Una petición normal SIN sesión tiene que ser rechazada. */
+const PRIVATE_API = {
+  'inaxiocrm.netlify.app': ['/api/copias', '/api/tesoreria', '/api/preferencias', '/api/icloud/diagnostico', '/api/entreno-datos'],
+  'ultratraillarre.org': ['/api/preinscripciones-resumen'],
+};
+/* Punto 9: huellas de un error que enseña lo que no debe. */
+const LEAK = /\bat [\w.<>]+ \(?(?:file:|\/)[^\s)]+:\d+:\d+|\/var\/task|node_modules|Traceback \(most recent|PGRST\d|SQLSTATE|relation "[^"]+" does not exist|SUPABASE_SERVICE_ROLE|sb_secret_/;
+const MAX_PAGES = 120;
 
 const problems = [];
 const warnings = [];
@@ -100,6 +114,35 @@ for (const site of SITES) {
       if (s.status === 200 && !/^\s*<!doctype html|^\s*<html/i.test(body)) bad(`fichero sensible accesible: ${p}`);
     }
 
+    for (const p of INTERNAL) {
+      const s = await get(`https://${host}${p}`);
+      if (s.status === 200 && !/^\s*<!doctype html|^\s*<html/i.test(s.body)) bad(`fichero interno visible desde la web: ${p}`);
+    }
+
+    // Punto 1: todas las páginas del sitemap, por HTTPS y sin cargar nada por http://
+    const sm = await get(`https://${host}/sitemap.xml`);
+    const locs = sm.status === 200 ? [...sm.body.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]).filter((u) => !/\.xml$/.test(u)) : [];
+    for (const u of locs) if (!u.startsWith('https://')) bad(`el sitemap enlaza una página sin https: ${u}`);
+    let pages = 0;
+    for (const u of locs.filter((x) => x.startsWith(`https://${host}/`)).slice(0, MAX_PAGES)) {
+      const pg = await get(u);
+      pages++;
+      if (pg.status !== 200) { warn(`${u} responde ${pg.status}`); continue; }
+      if (!pg.headers.get('strict-transport-security')) bad(`${u} sin HSTS`);
+      const inseguro = pg.body.match(/<(?:script|img|iframe|source|video|audio|form|link(?=[^>]+rel="(?:stylesheet|preload|icon)"))[^>]+(?:src|href|srcset|action)="http:\/\/[^"]+/i);
+      if (inseguro) bad(`${u} carga o envía algo por http:// (${inseguro[0].slice(-80)})`);
+    }
+    r.paginas = pages;
+
+    // Puntos 8 y 9: API privadas cerradas y errores sin datos internos
+    for (const p of PRIVATE_API[host] || []) {
+      const a = await get(`https://${host}${p}`);
+      if (![401, 403, 404, 405].includes(a.status)) bad(`${p} no rechaza una petición sin sesión (responde ${a.status})`);
+      if (LEAK.test(a.body)) bad(`${p} enseña datos internos en el error`);
+    }
+    const nf = await get(`https://${host}/pagina-que-no-existe-seguridad`);
+    if (LEAK.test(nf.body.slice(0, 20000)) && !/^\s*<!doctype html/i.test(nf.body)) bad('la página de error enseña datos internos');
+
     const days = await certDays(host);
     r.certDays = days;
     if (days === null) warn('no se pudo leer el certificado TLS');
@@ -137,7 +180,7 @@ try {
 
 console.log('Vigilancia de seguridad de las webs de Netlify\n');
 for (const [host, r] of Object.entries(report)) {
-  console.log(`${r.problems.length ? '✗' : '✓'} ${host}  (certificado: ${r.certDays ?? '?'} días)`);
+  console.log(`${r.problems.length ? '✗' : '✓'} ${host}  (certificado: ${r.certDays ?? '?'} días; páginas revisadas: ${r.paginas ?? 0})`);
   for (const p of r.problems) console.log(`   ✗ ${p}`);
   for (const w of r.warnings) console.log(`   · ${w}`);
 }
