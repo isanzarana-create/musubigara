@@ -5,3 +5,10 @@
 /eu/kirol-ekitaldiak    /eu/kultur-kudeaketa/    301
 /en/sporting-events/    /en/cultural-management/ 301
 /en/sporting-events     /en/cultural-management/ 301
+
+# Seguridad (15 dic 2026): ficheros de trabajo del repositorio que no deben verse desde la web (404 forzado).
+# Las Actions los usan desde GitHub, no desde la web. Los vigila scripts/security-check.mjs.
+/LEEME.md               /404.html   404!
+/scripts/*              /404.html   404!
+/llms.template.txt      /404.html   404!
+/gallery-pending.json   /404.html   404!
