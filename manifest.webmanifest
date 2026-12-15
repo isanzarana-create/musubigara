@@ -1,0 +1,29 @@
+{
+  "name": "Musubigara®",
+  "short_name": "Musubigara®",
+  "description": "Gestión cultural artesanal · Kultur kudeaketa artisaua · Craft-made cultural management",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#F4EEE1",
+  "theme_color": "#F4EEE1",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

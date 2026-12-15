@@ -19,6 +19,9 @@
   <meta property="og:description" content="Organizamos eventos culturales en Euskadi y Navarra: conciertos, festivales, ciclos y fiestas, de la idea y la financiación a la producción y el cierre.">
   <meta property="og:url" content="https://musubigara.org/organizacion-eventos-culturales/">
   <meta property="og:image" content="https://musubigara.org/musubigara-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="Musubigara®">
   <meta property="og:locale" content="es_ES">
   <meta property="og:locale:alternate" content="eu_ES">
@@ -37,15 +40,38 @@
   <meta name="ICBM" content="42.8467, -2.6716">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F4EEE1'/%3E%3Ctext x='27' y='45' font-family='Arial,Helvetica,sans-serif' font-size='40' font-weight='700' fill='%230F0F0F' text-anchor='middle'%3EM%3C/text%3E%3Ccircle cx='48' cy='40' r='5' fill='%23C21838'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Musubigara®">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "LocalBusiness"
+      ],
+      "@id": "https://musubigara.org/#musubigara",
+      "name": "Musubigara®",
+      "url": "https://musubigara.org/",
+      "telephone": "+34620463558",
+      "email": "ignacio@musubigara.org",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Vitoria-Gasteiz",
+        "postalCode": "01008",
+        "addressRegion": "Araba / Álava",
+        "addressCountry": "ES"
+      },
+      "sameAs": [
+        "https://www.instagram.com/musubi.gara/"
+      ]
+    },
     {
       "@type": "WebPage",
       "@id": "https://musubigara.org/organizacion-eventos-culturales/#webpage",
@@ -53,6 +79,7 @@
       "name": "Organización de eventos culturales en Euskadi",
       "description": "Organizamos eventos culturales en Euskadi y Navarra: conciertos, festivales, ciclos y fiestas, de la idea y la financiación a la producción y el cierre.",
       "inLanguage": "es",
+      "publisher": { "@id": "https://musubigara.org/#musubigara" },
       "isPartOf": {
         "@id": "https://musubigara.org/#website"
       },
@@ -1216,7 +1243,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitAll(); body.classList.add('is-ready'); });
   else body.classList.add('is-ready');
   setTimeout(() => body.classList.add('is-ready'), 900); /* red lenta: no se queda oculto */
-  let rz; window.addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(fitAll); });
+  let rz, rzW = window.innerWidth; window.addEventListener('resize', () => { if (window.innerWidth === rzW) return; rzW = window.innerWidth; cancelAnimationFrame(rz); rz = requestAnimationFrame(fitAll); }); /* iPhone: Safari cambia solo el alto al esconder sus barras; sin cambio de ancho no se recalcula (12 dic 2026) */
 
   /* ---------- Menú (dos rayas) ---------- */
   const toggle = document.getElementById('menuToggle');

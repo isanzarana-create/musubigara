@@ -1,6 +1,6 @@
 name: llms.txt
 
-# Regenera llms.txt a partir de llms.template.txt y del sitemap.
+# Regenera llms.txt (índice) y llms-full.txt (texto completo) a partir de sus plantillas y del sitemap.
 # Se lanza solo cuando cambian las páginas, y además cada día por si el robot de
 # Instagram (que publica con el token del propio repositorio) ha tocado algo.
 # También se puede lanzar a mano desde la pestaña Actions.
@@ -11,7 +11,9 @@ on:
       - '**/*.html'
       - 'sitemap.xml'
       - 'llms.template.txt'
+      - 'llms-full.template.txt'
       - 'scripts/generate-llms.mjs'
+      - 'scripts/generate-llms-full.mjs'
   schedule:
     - cron: '23 6 * * *'
   workflow_dispatch:
@@ -36,21 +38,28 @@ jobs:
       - name: Generar llms.txt
         run: node scripts/generate-llms.mjs . https://musubigara.org llms.template.txt llms.txt
 
+      - name: Generar llms-full.txt (texto completo para buscadores de IA)
+        run: node scripts/generate-llms-full.mjs . https://musubigara.org llms-full.template.txt llms-full.txt
+
       - name: Publicar si ha cambiado
         env:
           HEAD_MSG: ${{ github.event.head_commit.message }}
         run: |
           git config user.name "llms-txt-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add llms.txt
+          git add llms.txt llms-full.txt
           if git diff --cached --quiet; then
-            echo "llms.txt ya está al día."
+            echo "llms.txt y llms-full.txt ya están al día."
             exit 0
           fi
           # Si el commit que lanzó esto no despliega ([skip netlify]), el del robot
           # tampoco: así una tanda de commits no gasta despliegues extra de Netlify.
-          MSG="llms.txt: actualizado automáticamente"
-          if printf '%s' "${HEAD_MSG}" | grep -qF '[skip netlify]'; then
+          MSG="llms.txt y llms-full.txt: actualizados automáticamente"
+          # Si solo cambia llms-full.txt (cambios de texto, no de titles/metas), tampoco se
+          # despliega: sale publicado con el siguiente despliegue normal. Así no se duplican
+          # despliegues ni créditos. (El día de despliegue, conviene regenerarlo y subirlo
+          # en el mismo commit que los HTML.)
+          if printf '%s' "${HEAD_MSG}" | grep -qF '[skip netlify]' || git diff --cached --quiet -- llms.txt; then
             MSG="${MSG} [skip netlify]"
           fi
           git commit -m "${MSG}"

@@ -1,3 +1,13 @@
+/* Fuentes autoalojadas (11 dic 2026; antes Google Fonts): mismas familias y pesos, sin peticiones a terceros. Licencia SIL OFL 1.1. */
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/ibm-plex-mono-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/ibm-plex-mono-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/ibm-plex-mono-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+
 /* Enlace de salto al contenido (WCAG 2.4.1 Evitar bloques) */
 .skip-link{position:absolute;left:-9999px;top:0;z-index:10000;background:#C21838;color:#fff;padding:.6rem 1rem;font:500 .95rem/1.2 Inter,system-ui,sans-serif;text-decoration:none;border-radius:0 0 4px 0}
 .skip-link:focus{left:0}
@@ -7,3 +17,25 @@ main:focus,#contenido:focus{outline:none}
 .socials a.footer-badge{display:inline-flex;align-items:center;width:auto;height:auto;line-height:0;transition:opacity .2s,transform .3s cubic-bezier(.2,.7,.1,1)}
 .footer-badge:hover{opacity:.72;transform:translateY(-2px)}
 .footer-badge img{display:block;height:13px;width:auto}
+
+/* Transiciones suaves entre páginas (13 dic 2026). View Transitions entre documentos del mismo origen:
+   la página nueva entra con un fundido y un leve ascenso; la cabecera se queda quieta.
+   Solo CSS (0 KB de JS). Sin movimiento si el usuario lo pide (prefers-reduced-motion) y,
+   en navegadores sin soporte, la navegación es la de siempre. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .topbar { view-transition-name: mg-topbar; }
+  ::view-transition-group(mg-topbar) { animation: none; }
+  ::view-transition-old(root) { animation: mg-vt-out .2s cubic-bezier(.4,0,1,1) both; }
+  ::view-transition-new(root) { animation: mg-vt-in .42s cubic-bezier(.2,.7,.1,1) both; }
+}
+@keyframes mg-vt-out { to { opacity: 0; } }
+@keyframes mg-vt-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* iPhone SE y móviles de 320–374 px: el topbar no cabe y «MENÚ» se cortaba por la derecha.
+   Solo se compactan los huecos (wordmark, idiomas y zonas de toque de 44 px intactos); el área táctil del menú sigue igual. */
+@media (max-width:374px){
+  html body .topbar-inner{gap:8px}
+  html body .topbar-tools{gap:8px}
+  html body .menu-toggle{gap:7px}
+}

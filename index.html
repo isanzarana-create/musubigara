@@ -19,6 +19,9 @@
   <meta property="og:description" content="Gestión cultural artesanal en Euskadi y Navarra, con proyectos en toda España y a nivel internacional: conciertos, festivales, management musical, financiación y asesoría legal.">
   <meta property="og:url" content="https://musubigara.org/">
   <meta property="og:image" content="https://musubigara.org/musubigara-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="Musubigara®">
   <meta property="og:locale" content="es_ES">
   <meta property="og:locale:alternate" content="eu_ES">
@@ -49,12 +52,31 @@
       "name": "Musubigara®",
       "alternateName": "Musubigara",
       "url": "https://musubigara.org/",
-      "logo": "https://musubigara.org/musubigara-og.png",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://musubigara.org/icon-512.png",
+        "contentUrl": "https://musubigara.org/icon-512.png",
+        "width": 512,
+        "height": 512,
+        "creditText": "Musubigara®",
+        "creator": {"@type": "Organization", "name": "Musubigara®", "url": "https://musubigara.org/"},
+        "copyrightNotice": "© Musubigara®",
+        "license": "https://musubigara.org/aviso-legal/",
+        "acquireLicensePage": "https://musubigara.org/#contacto"
+      },
+      "foundingDate": "2024-01",
       "image": "https://musubigara.org/musubigara-og.png",
       "description": "Gestión cultural artesanal en Euskadi y Navarra, con proyectos en toda España y a nivel internacional: producción de conciertos y festivales, management musical, financiación y asesoría legal.",
       "slogan": "Gestión cultural, con mirada artesanal.",
       "telephone": "+34620463558",
       "email": "ignacio@musubigara.org",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Vitoria-Gasteiz",
+        "postalCode": "01008",
+        "addressRegion": "Araba / Álava",
+        "addressCountry": "ES"
+      },
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+34620463558",
@@ -194,10 +216,12 @@
   </script>
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F4EEE1'/%3E%3Ctext x='27' y='45' font-family='Arial,Helvetica,sans-serif' font-size='40' font-weight='700' fill='%230F0F0F' text-anchor='middle'%3EM%3C/text%3E%3Ccircle cx='48' cy='40' r='5' fill='%23C21838'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Musubigara®">
 
   <style>
     /* =========================================================
@@ -1019,6 +1043,57 @@
       .ticker { height: 66px; box-sizing: border-box; margin-bottom: 120px; margin-bottom: calc(100lvh - 100svh + 40px); }
       .hero .rv { opacity: 1; transform: none; }
     }
+    /* Enlaces a agenda y glosario bajo Proyectos (12 dic 2026) */
+    .proj-extra a { color: var(--ink); border-bottom: 1px solid currentColor; transition: color .2s; }
+    .proj-extra a:hover { color: var(--brand); }
+    /* ¿Quién eres? · accesos por público (13 dic 2026) */
+    .who-row { align-items: start; }
+    .who-row .c-num { grid-column: 1 / 2; padding-top: calc(var(--pad) + 4px); }
+    .who-list { grid-column: 2 / -1; list-style: none; margin: 0; padding: 0; }
+    .who-list li + li { border-top: 1px solid var(--line-d); }
+    .who-link { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: center; min-height: 64px; padding: 14px var(--pad); color: var(--paper); }
+    .who-link::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+    .who-link:hover::before, .who-link:focus-visible::before, .who-link:active::before { transform: scaleX(1); }
+    .who-k { font: 400 clamp(1.1rem, 2.2vw, 2.1rem)/1.02 var(--sans); letter-spacing: -.03em; text-transform: uppercase; }
+    .who-d { grid-column: 1; margin-top: 6px; font: 400 .74rem/1.45 var(--mono); color: var(--mute-d); transition: color .35s; }
+    .who-link:hover .who-d, .who-link:focus-visible .who-d, .who-link:active .who-d { color: var(--paper); }
+    .who-link svg { grid-column: 2; grid-row: 1 / 3; width: 24px; height: 24px; transition: transform .5s var(--ease); }
+    .who-link:hover svg, .who-link:focus-visible svg { transform: translateX(5px); }
+    .who-link:focus-visible { outline: 2px solid var(--paper); outline-offset: -4px; }
+    @media (max-width: 759px) {
+      .who-row .c-num { grid-column: 1 / -1; padding-bottom: 0; }
+      .who-list { grid-column: 1 / -1; }
+      .who-link { min-height: 60px; padding-block: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .who-link::before, .who-link svg, .who-d { transition: none; } }
+
+    /* =========================================================
+       14 dic 2026 · [07] Imágenes en móvil: cinta deslizable
+       Una foto grande cada vez y la siguiente asomando; se pasa con
+       el dedo y encaja sola (scroll-snap). Solo CSS, 0 KB de JS.
+       Escritorio y tableta, sin cambios.
+       ========================================================= */
+    @media (max-width: 759px) {
+      .photo-strip {
+        display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad);
+        padding: calc(var(--pad) * .5) var(--pad) calc(var(--pad) * .75);
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      }
+      .photo-strip::-webkit-scrollbar { display: none; }
+      .photo-strip a { flex: 0 0 78%; padding: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+      .photo-strip a:last-child { scroll-snap-align: end; }
+      .photo-strip a.rv { transform: none; transition: opacity .9s var(--ease); }
+    }
+    @supports (animation-timeline: view()) {
+      @media (max-width: 759px) and (prefers-reduced-motion: no-preference) {
+        .photo-strip .figure-photo {
+          animation: strip-focus linear both; animation-timeline: view(inline);
+          animation-range: entry 0% entry 100%;
+        }
+        @keyframes strip-focus { from { transform: scale(.9); opacity: .45; } to { transform: none; opacity: 1; } }
+      }
+    }
   </style>
 </head>
 <body data-lang-body="es" data-page="home" data-url-cult="/gestion-cultural/" class="no-js">
@@ -1137,7 +1212,7 @@
       </div>
       <figure class="cell c-side rv" style="--i:2">
         <div class="figure-photo figure-photo--side">
-          <img src="/fotos/ig-2026-10-24-umDjZG-limpia.webp" srcset="/fotos/ig-2026-10-24-umDjZG-limpia-400.webp 400w, /fotos/ig-2026-10-24-umDjZG-limpia.webp 900w" sizes="(max-width: 1023px) 92vw, 36vw" width="900" height="900" loading="lazy" decoding="async" alt="Unas manos trabajando una pieza con herramienta.">
+          <img src="/fotos/ig-2026-10-24-umDjZG-limpia.webp" srcset="/fotos/ig-2026-10-24-umDjZG-limpia-400.webp 400w, /fotos/ig-2026-10-24-umDjZG-limpia-700.webp 700w, /fotos/ig-2026-10-24-umDjZG-limpia.webp 900w" sizes="(max-width: 1023px) 92vw, 36vw" width="900" height="900" loading="lazy" decoding="async" alt="Unas manos trabajando una pieza con herramienta.">
         </div>
       </figure>
     </div>
@@ -1154,6 +1229,18 @@
       <span class="c-icon" aria-hidden="true"><i></i><i></i></span>
     </a>
   </section>
+
+  <!-- ¿QUIÉN ERES? · accesos por público (13 dic 2026) -->
+  <nav class="band band--ink who" aria-labelledby="who-t">
+    <div class="g rule who-row">
+      <div class="cell c-num"><p class="label" id="who-t">¿Quién eres?</p></div>
+      <ul class="who-list">
+        <li class="rv"><a class="who-link" href="/gestion-cultural/"><span class="who-k">Ayuntamiento o kultur etxea</span><span class="who-d">Programación cultural y secretaría técnica</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="19" y1="12" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li class="rv" style="--i:1"><a class="who-link" href="/organizacion-eventos-culturales/"><span class="who-k">Festival u organizador</span><span class="who-d">Organización de eventos culturales</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="19" y1="12" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li class="rv" style="--i:2"><a class="who-link" href="/dossier-artistico/"><span class="who-k">Artista o grupo</span><span class="who-d">Tu dossier artístico, listo para programar</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="19" y1="12" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+      </ul>
+    </div>
+  </nav>
 
   <!-- 03 · CIFRAS -->
   <section class="band acc band--ink sec" id="cifras" data-spy-target="cifras">
@@ -1318,11 +1405,12 @@
         <li class="proj rv" style="--i:4"><div class="proj-link proj-link--duo">
           <div class="proj-media"><img src="/proyectos/the-last-hidden-fox.webp" sizes="(max-width:1023px) 78vw, 33vw" width="416" height="520" loading="lazy" decoding="async" alt="Los cinco integrantes de The Last Hidden Fox en un campo de cereal segado"><span class="proj-num">P/05</span></div>
           <div class="proj-body">
-            <p class="label proj-meta">Música · Americana · Rock, folk y blues</p>
+            <p class="label proj-meta">Música · Americana · Management</p>
             <h3 class="proj-name">The Last Hidden Fox</h3>
             <p class="proj-text">Banda de Americana con tintes de rock, folk, blues y country. Presenta «Sunflowers at night», su nuevo álbum de ocho canciones.</p>
             <p class="proj-gos">
-              <a class="label proj-go proj-go--main" href="https://thelasthiddenfox.eu/" target="_blank" rel="noopener">Visitar web · <span class="nw">thelasthiddenfox.eu <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span></a>
+              <a class="label proj-go proj-go--main" href="/artistas/the-last-hidden-fox/">Ficha para programadores <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></a>
+              <a class="label proj-go proj-go--ig" href="https://thelasthiddenfox.eu/" target="_blank" rel="noopener">Web oficial · <span class="nw">thelasthiddenfox.eu <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span></a>
               <a class="label proj-go proj-go--ig" href="https://www.instagram.com/thelasthiddenfox/" target="_blank" rel="noopener" aria-label="The Last Hidden Fox en Instagram (se abre en una pestaña nueva)">Instagram · <span class="nw">@thelasthiddenfox <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span></a>
             </p>
           </div>
@@ -1346,6 +1434,7 @@
           </div>
         </a></li>
     </ul>
+    <div class="g rule"><p class="cell c-wide label aggregate proj-extra">Próximas fechas de nuestros artistas en la <a href="/agenda/">agenda</a> · Las palabras del oficio, en el <a href="/glosario/">glosario de gestión cultural</a> · Datos propios: la <a href="/informes/programacion-cultural-euskadi-2027/">radiografía de la programación cultural en Euskadi 2027</a>.</p></div>
       </div>
     </div>
   </section>
@@ -1363,10 +1452,10 @@
       <div class="acc-inner">
     <div class="photo-strip rule">
 <!-- MUSUBI-HOME:ES:START -->
-      <a href="/galeria/" class="rv" tabindex="-1" aria-hidden="true"><div class="figure-photo"><img src="/fotos/ig-2026-12-03-dlsD6H.webp" srcset="/fotos/ig-2026-12-03-dlsD6H-400.webp 400w, /fotos/ig-2026-12-03-dlsD6H.webp 900w" sizes="(max-width:759px) 46vw, (max-width:1023px) 46vw, 23vw" width="900" height="900" loading="lazy" decoding="async" alt=""></div></a>
-      <a href="/galeria/" class="rv" style="--i:1" tabindex="-1" aria-hidden="true"><div class="figure-photo"><img src="/fotos/ig-2026-11-24-FnIf9P.webp" srcset="/fotos/ig-2026-11-24-FnIf9P-400.webp 400w, /fotos/ig-2026-11-24-FnIf9P.webp 900w" sizes="(max-width:759px) 46vw, (max-width:1023px) 46vw, 23vw" width="900" height="900" loading="lazy" decoding="async" alt=""></div></a>
-      <a href="/galeria/" class="rv" style="--i:2" tabindex="-1" aria-hidden="true"><div class="figure-photo"><img src="/fotos/ig-2026-11-22-U2Oqy-.webp" srcset="/fotos/ig-2026-11-22-U2Oqy--400.webp 400w, /fotos/ig-2026-11-22-U2Oqy-.webp 900w" sizes="(max-width:759px) 46vw, (max-width:1023px) 46vw, 23vw" width="900" height="900" loading="lazy" decoding="async" alt=""></div></a>
-      <a href="/galeria/" class="rv" style="--i:3" tabindex="-1" aria-hidden="true"><div class="figure-photo"><img src="/fotos/ig-2026-11-13-WdgN5u.webp" srcset="/fotos/ig-2026-11-13-WdgN5u-400.webp 400w, /fotos/ig-2026-11-13-WdgN5u.webp 900w" sizes="(max-width:759px) 46vw, (max-width:1023px) 46vw, 23vw" width="900" height="900" loading="lazy" decoding="async" alt=""></div></a>
+      <a href="/galeria/" class="rv" tabindex="-1" aria-hidden="true"><div class="figure-photo"><img src="/fotos/ig-2026-12-03-dlsD6H.webp" srcset="/fotos/ig-2026-12-03-dlsD6H-400.webp 400w, /fotos/ig-2026-12-03-dlsD6H.webp 900w" sizes="(max-width:759px) 78vw, (max-width:1023px) 46vw, 23vw" width="900" height="900" loading="lazy" decoding="async" alt=""></div></a>
+      <a href="/galeria/" class="rv" style="--i:1" tabindex="-1" aria-hidden="true"><div class="figure-photo"><img src="/fotos/ig-2026-11-24-FnIf9P.webp" srcset="/fotos/ig-2026-11-24-FnIf9P-400.webp 400w, /fotos/ig-2026-11-24-FnIf9P.webp 900w" sizes="(max-width:759px) 78vw, (max-width:1023px) 46vw, 23vw" width="900" height="900" loading="lazy" decoding="async" alt=""></div></a>
+      <a href="/galeria/" class="rv" style="--i:2" tabindex="-1" aria-hidden="true"><div class="figure-photo"><img src="/fotos/ig-2026-11-22-U2Oqy-.webp" srcset="/fotos/ig-2026-11-22-U2Oqy--400.webp 400w, /fotos/ig-2026-11-22-U2Oqy-.webp 900w" sizes="(max-width:759px) 78vw, (max-width:1023px) 46vw, 23vw" width="900" height="900" loading="lazy" decoding="async" alt=""></div></a>
+      <a href="/galeria/" class="rv" style="--i:3" tabindex="-1" aria-hidden="true"><div class="figure-photo"><img src="/fotos/ig-2026-11-13-WdgN5u.webp" srcset="/fotos/ig-2026-11-13-WdgN5u-400.webp 400w, /fotos/ig-2026-11-13-WdgN5u.webp 900w" sizes="(max-width:759px) 78vw, (max-width:1023px) 46vw, 23vw" width="900" height="900" loading="lazy" decoding="async" alt=""></div></a>
 <!-- MUSUBI-HOME:ES:END -->
     </div>
     <div class="g rule">
@@ -1541,7 +1630,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitAll(); body.classList.add('is-ready'); });
   else body.classList.add('is-ready');
   setTimeout(() => body.classList.add('is-ready'), 900); /* red lenta: no se queda oculto */
-  let rz; window.addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(fitAll); });
+  let rz, rzW = window.innerWidth; window.addEventListener('resize', () => { if (window.innerWidth === rzW) return; rzW = window.innerWidth; cancelAnimationFrame(rz); rz = requestAnimationFrame(fitAll); }); /* iPhone: Safari cambia solo el alto al esconder sus barras; sin cambio de ancho no se recalcula (12 dic 2026) */
 
   /* ---------- Menú (dos rayas) ---------- */
   const toggle = document.getElementById('menuToggle');

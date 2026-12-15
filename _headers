@@ -9,7 +9,7 @@
   Strict-Transport-Security: max-age=63072000
   Cross-Origin-Opener-Policy: same-origin
   X-Permitted-Cross-Domain-Policies: none
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-XfyP+p60GmkSMgi3An+U/4zDIat/EycEC/bMxbahY7M=' 'sha256-S6Hu9aXkvy6cjoeLlpg+60yHKofZf9IGbq1FywN3oVs=' 'sha256-aXV2ED6gjpkTITi8f+Jm/56+beP6fYG+H42Rv059DFg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-CzLcUdl1I8pKBnU0Bh8E74wqlUfVpx0fhjTHfLtHvwc=' 'sha256-XfyP+p60GmkSMgi3An+U/4zDIat/EycEC/bMxbahY7M=' 'sha256-yW69kuysQvsfIXCTvXwIAXUpVDOPPj18X3+UBp0NKsE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
 
 # Fotos de Instagram: el nombre incluye fecha e identificador, nunca se reutiliza
 /fotos/*
@@ -50,3 +50,18 @@
   X-Robots-Tag: noindex, nofollow
 /gallery-captions.json
   X-Robots-Tag: noindex, nofollow
+
+
+# Icono de pantalla de inicio (iPhone/Android) y manifiesto (11 dic 2026)
+/manifest.webmanifest
+  Cache-Control: public, max-age=86400
+
+# Fuentes autoalojadas (11 dic 2026): el nombre del fichero solo cambia si cambia la fuente
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8

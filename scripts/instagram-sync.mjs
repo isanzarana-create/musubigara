@@ -477,7 +477,7 @@ async function writeHome(h, photos) {
   const items = elegidas.map((p, k) =>
     `      <a href="${h.gal}" class="rv"${k ? ` style="--i:${k}"` : ''} tabindex="-1" aria-hidden="true">`
     + `<div class="figure-photo"><img src="${base}${p.file}.webp" srcset="${base}${p.file}-400.webp 400w, ${base}${p.file}.webp 900w"`
-    + ` sizes="(max-width:759px) 46vw, (max-width:1023px) 46vw, 23vw" width="900" height="900" loading="lazy" decoding="async" alt=""></div></a>\n`).join('');
+    + ` sizes="(max-width:759px) 78vw, (max-width:1023px) 46vw, 23vw" width="900" height="900" loading="lazy" decoding="async" alt=""></div></a>\n`).join('');
   const next = html.slice(0, i + start.length) + '\n' + items + html.slice(j);
   if (next === html) return 'nochange';
   await fs.writeFile(file, next, 'utf8');

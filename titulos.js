@@ -29,6 +29,12 @@
   };
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  let r;
-  window.addEventListener('resize', () => { cancelAnimationFrame(r); r = requestAnimationFrame(fit); });
+  // iPhone: al hacer scroll, Safari esconde sus barras y cambia SOLO el alto de la
+  // ventana. Sin cambio de ancho los títulos no cambian: no se recalculan (12 dic 2026).
+  let r, w = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === w) return;
+    w = window.innerWidth;
+    cancelAnimationFrame(r); r = requestAnimationFrame(fit);
+  });
 })();
