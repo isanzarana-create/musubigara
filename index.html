@@ -995,10 +995,11 @@
     .proj-link--duo .proj-go--ig:hover svg, .proj-link--duo .proj-go--ig:focus-visible svg { transform: translate(3px, -3px); }
     .pt-word--long { font-size: clamp(2rem, 1.2rem + 2.1vw, 3.3rem); }
     @media (min-width: 1024px) {
-      .proj--cta { grid-column: 1 / -1; border-left: 0; }
-      .proj--cta .proj-link { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(var(--pad) * 2); }
+      .proj--cta { grid-column: 2 / -1; }
+      .proj--cta .proj-link { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--pad) * 2); }
       .proj--cta .proj-media { aspect-ratio: auto; min-height: 240px; }
       .proj--cta .proj-body { grid-column: 2 / -1; padding-top: 0; justify-content: flex-end; }
+      .proj--cta .proj-go { margin-top: 0; }
     }
   
     /* =========================================================
@@ -1384,26 +1385,8 @@
             <span class="label proj-go">Visitar web · kimutxalaparta.org <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span>
           </div>
         </a></li>
-        <li class="proj rv" style="--i:2"><a class="proj-link" href="/artistas/anne-etchegoyen/">
-          <div class="proj-media proj-media--type" role="img" aria-label="Anne Etchegoyen, cantante vasca: espectáculo KCANTÀ"><span class="proj-num">P/03</span><span class="pt-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pt-word" aria-hidden="true">KCANTÀ</span><span class="pt-sub" aria-hidden="true">Kanta · Cantà · Canta · Kantatu</span></div>
-          <div class="proj-body">
-            <p class="label proj-meta">Música · Euskal kantua · Management compartido</p>
-            <h3 class="proj-name">Anne Etchegoyen</h3>
-            <p class="proj-text">Cantante vasca que canta en euskera, francés, castellano y gascón. Presenta «KCANTÀ», un concierto que celebra la diversidad de lenguas y culturas, y «Bidean».</p>
-            <span class="label proj-go">Ficha para programadores <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span>
-          </div>
-        </a></li>
-        <li class="proj rv" style="--i:3"><a class="proj-link" href="/artistas/amaia-riouspeyrous/">
-          <div class="proj-media proj-media--type" role="img" aria-label="Amaia Riouspeyrous, cantautora vasca de folk-pop en euskera"><span class="proj-num">P/04</span><span class="pt-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pt-word" aria-hidden="true">Euskaraz</span><span class="pt-sub" aria-hidden="true">Kantautorea · Folk-pop · Euskaraz</span></div>
-          <div class="proj-body">
-            <p class="label proj-meta">Música · Folk-pop en euskera · Management compartido</p>
-            <h3 class="proj-name">Amaia Riouspeyrous</h3>
-            <p class="proj-text">Cantautora de Baja Navarra con nuevo disco autoproducido: folk-pop acústico, íntimo y cálido, con canciones íntegramente en euskera.</p>
-            <span class="label proj-go">Ficha para programadores <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span>
-          </div>
-        </a></li>
-        <li class="proj rv" style="--i:4"><div class="proj-link proj-link--duo">
-          <div class="proj-media"><img src="/proyectos/the-last-hidden-fox.webp" sizes="(max-width:1023px) 78vw, 33vw" width="416" height="520" loading="lazy" decoding="async" alt="Los cinco integrantes de The Last Hidden Fox en un campo de cereal segado"><span class="proj-num">P/05</span></div>
+        <li class="proj rv" style="--i:2"><div class="proj-link proj-link--duo">
+          <div class="proj-media"><img src="/proyectos/the-last-hidden-fox.webp" sizes="(max-width:1023px) 78vw, 33vw" width="416" height="520" loading="lazy" decoding="async" alt="Los cinco integrantes de The Last Hidden Fox en un campo de cereal segado"><span class="proj-num">P/03</span></div>
           <div class="proj-body">
             <p class="label proj-meta">Música · Americana · Management</p>
             <h3 class="proj-name">The Last Hidden Fox</h3>
@@ -1415,8 +1398,8 @@
             </p>
           </div>
         </div></li>
-        <li class="proj rv" style="--i:5"><a class="proj-link" href="https://ultratraillarre.org/" target="_blank" rel="noopener">
-          <div class="proj-media"><img src="/proyectos/ultra-trail-larre-600.webp" srcset="/proyectos/ultra-trail-larre-600.webp 600w, /proyectos/ultra-trail-larre.webp 900w" sizes="(max-width:1023px) 78vw, 33vw" width="900" height="900" style="object-position:50% 85%" loading="lazy" decoding="async" alt="Dos corredores subiendo una ladera entre la niebla"><span class="proj-num">P/06</span></div>
+        <li class="proj rv" style="--i:3"><a class="proj-link" href="https://ultratraillarre.org/" target="_blank" rel="noopener">
+          <div class="proj-media"><img src="/proyectos/ultra-trail-larre-600.webp" srcset="/proyectos/ultra-trail-larre-600.webp 600w, /proyectos/ultra-trail-larre.webp 900w" sizes="(max-width:1023px) 78vw, 33vw" width="900" height="900" style="object-position:50% 85%" loading="lazy" decoding="async" alt="Dos corredores subiendo una ladera entre la niebla"><span class="proj-num">P/04</span></div>
           <div class="proj-body">
             <p class="label proj-meta">Ultra-trail · Álava · Octubre 2027</p>
             <h3 class="proj-name">Ultra Trail Larre<span class="reg">®</span></h3>
@@ -1424,8 +1407,8 @@
             <span class="label proj-go">Visitar web · ultratraillarre.org <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="18" y1="18" y2="6"/><polyline points="9 6 18 6 18 15"/></svg></span>
           </div>
         </a></li>
-        <li class="proj proj--cta rv" style="--i:6"><a class="proj-link" href="#contacto">
-          <div class="proj-media proj-media--type" role="img" aria-label="Hablemos"><span class="proj-num">P/07</span><span class="pt-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pt-word" aria-hidden="true">Hablemos</span><span class="pt-sub" aria-hidden="true">Musubigara® · Gestión cultural</span></div>
+        <li class="proj proj--cta rv" style="--i:4"><a class="proj-link" href="#contacto">
+          <div class="proj-media proj-media--type" role="img" aria-label="Hablemos"><span class="proj-num">P/05</span><span class="pt-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pt-word" aria-hidden="true">Hablemos</span><span class="pt-sub" aria-hidden="true">Musubigara® · Gestión cultural</span></div>
           <div class="proj-body">
             <p class="label proj-meta">Tu proyecto · Gestión cultural</p>
             <h3 class="proj-name">¿El siguiente?</h3>

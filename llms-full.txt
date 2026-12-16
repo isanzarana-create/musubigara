@@ -132,24 +132,6 @@ Visitar web · kimutxalaparta.org
 
 P/03
 
-Música · Euskal kantua · Management compartido
-
-#### Anne Etchegoyen
-
-Cantante vasca que canta en euskera, francés, castellano y gascón. Presenta «KCANTÀ», un concierto que celebra la diversidad de lenguas y culturas, y «Bidean».
-Ficha para programadores
-
-P/04
-
-Música · Folk-pop en euskera · Management compartido
-
-#### Amaia Riouspeyrous
-
-Cantautora de Baja Navarra con nuevo disco autoproducido: folk-pop acústico, íntimo y cálido, con canciones íntegramente en euskera.
-Ficha para programadores
-
-P/05
-
 Música · Americana · Management
 
 #### The Last Hidden Fox
@@ -158,7 +140,7 @@ Banda de Americana con tintes de rock, folk, blues y country. Presenta «Sunflow
 
 Web oficial · thelasthiddenfox.eu
 
-P/06
+P/04
 
 Ultra-trail · Álava · Octubre 2027
 
@@ -167,7 +149,7 @@ Ultra-trail · Álava · Octubre 2027
 Ultra-trail de autor en autosuficiencia por las sierras de Álava: 227 km, del 29 al 31 de octubre de 2027, individual o por relevos.
 Visitar web · ultratraillarre.org
 
-P/07
+P/05
 
 Tu proyecto · Gestión cultural
 
@@ -1671,24 +1653,6 @@ Webgunera joan · kimutxalaparta.org
 
 P/03
 
-Musika · Euskal kantagintza · Management partekatua
-
-#### Anne Etchegoyen
-
-Euskaraz, frantsesez, gaztelaniaz eta gaskoiz kantatzen duen euskal kantaria. Hizkuntzen eta kulturen aniztasuna ardatz duen «KCANTÀ» kontzertua eta «Bidean» proiektua ditu oholtzan.
-Programatzaileentzako fitxa
-
-P/04
-
-Musika · Folk-pop euskaraz · Management partekatua
-
-#### Amaia Riouspeyrous
-
-Nafarroa Behereko kantautorea. Autoekoizpeneko disko berrian folk-pop akustiko, intimo eta beroa eskaintzen du, abesti guztiak euskaraz.
-Programatzaileentzako fitxa
-
-P/05
-
 Musika · Americana · Managementa
 
 #### The Last Hidden Fox
@@ -1697,7 +1661,7 @@ Americana musikako taldea, rock, folk, blues eta country kutsuarekin. Zortzi abe
 
 Webgune ofiziala · thelasthiddenfox.eu
 
-P/06
+P/04
 
 Ultra-traila · Araba · 2027ko urria
 
@@ -1706,7 +1670,7 @@ Ultra-traila · Araba · 2027ko urria
 Egile-ultratraila autohornikuntzan Arabako mendilerroetan zehar: 227 km, 2027ko urriaren 29tik 31ra, bakarka edo erreleboka.
 Webgunera joan · ultratraillarre.org
 
-P/07
+P/05
 
 Zure proiektua · Kultur kudeaketa
 
@@ -3210,24 +3174,6 @@ Visit website · kimutxalaparta.org
 
 P/03
 
-Music · Basque song · Shared management
-
-#### Anne Etchegoyen
-
-Basque singer performing in Basque, French, Spanish and Gascon. On tour with «KCANTÀ», a concert celebrating the diversity of languages and cultures, and «Bidean».
-Booking sheet for programmers
-
-P/04
-
-Music · Basque-language folk-pop · Shared management
-
-#### Amaia Riouspeyrous
-
-Singer-songwriter from Lower Navarre with a new self-produced album: intimate, warm acoustic folk-pop, sung entirely in Basque.
-Booking sheet for programmers
-
-P/05
-
 Music · Americana · Management
 
 #### The Last Hidden Fox
@@ -3236,7 +3182,7 @@ Americana band with shades of rock, folk, blues and country, presenting «Sunflo
 
 Official website · thelasthiddenfox.eu
 
-P/06
+P/04
 
 Ultra-trail · Álava · October 2027
 
@@ -3245,7 +3191,7 @@ Ultra-trail · Álava · October 2027
 A self-supported signature ultra-trail across the ranges of Álava: 227 km, 29–31 October 2027, solo or as a relay.
 Visit website · ultratraillarre.org
 
-P/07
+P/05
 
 Your project · Cultural management
 
