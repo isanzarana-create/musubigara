@@ -18,18 +18,18 @@
   <meta property="og:title" content="Cultural management in the Basque Country | Musubigara®">
   <meta property="og:description" content="Cultural management in the Basque Country and Navarre: we produce concerts and festivals, manage artists and find funding for councils and festivals.">
   <meta property="og:url" content="https://musubigara.org/en/cultural-management/">
-  <meta property="og:image" content="https://musubigara.org/musubigara-og.png">
+  <meta property="og:image" content="https://musubigara.org/og/cultural-management-en.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="Musubigara®">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Cultural Management · Musubigara®">
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:locale:alternate" content="eu_ES">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cultural management in the Basque Country | Musubigara®">
   <meta name="twitter:description" content="Cultural management in the Basque Country and Navarre: we produce concerts and festivals, manage artists and find funding for councils and festivals.">
-  <meta name="twitter:image" content="https://musubigara.org/musubigara-og.png">
+  <meta name="twitter:image" content="https://musubigara.org/og/cultural-management-en.jpg">
 
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Musubigara®">
@@ -930,6 +930,15 @@
       .ticker { height: 66px; box-sizing: border-box; margin-bottom: 120px; margin-bottom: calc(100lvh - 100svh + 40px); }
       .hero .rv { opacity: 1; transform: none; }
     }
+    /* Legibilidad en iPhone (OK de Ignacio, 15 dic 2026): el texto gris de
+       las secciones pasa de 11,8 px a 13 px solo en móvil (mismo tipo
+       IBM Plex Mono, mismo color; algo menos de espaciado). */
+    @media (max-width: 759px) {
+      .prose p, .track-items li, .dash-list li, .legal-doc p, .legal-doc li,
+      #contacto .acc-inner, #contacto .contact-item, #contacto .form-note,
+      .note-text, .proj-text, .rp-kpis li { font-size: .8125rem; letter-spacing: .04em; line-height: 1.6; }
+      .unit-lead, .thanks-doc .section-lead { font-size: .8125rem !important; }
+    }
   </style>
 </head>
 <body data-lang-body="en" data-page="unit" data-url-cult="/en/cultural-management/" class="no-js">
@@ -1002,7 +1011,7 @@
       <div class="cell unit-crumb"><span class="label unit-tag">Business unit · Culture</span></div>
       <div class="cell unit-back"><a class="label" href="/en/">← Home</a></div>
     </div>
-    <p class="hero-giant" id="heroGiant"><span class="en-body"><span class="ln"><span>Cultural Management</span></span></span></p>
+    <p class="hero-giant" id="heroGiant"><span class="en-body"><span class="ln"><span class="ws"><span class="wl"><span class="w" style="--w:0">Cultural</span></span> <span class="wl"><span class="w" style="--w:1">Management</span></span></span></span></span></p>
     <h1 class="sr-only">Cultural management in the Basque Country and Navarre: production, booking and grants</h1>
     <div class="g rule unit-intro">
       <div class="cell unit-intro-text prose es-body">
@@ -1040,7 +1049,7 @@
       <article class="who-card rv" style="--i:1">
         <span class="who-num" aria-hidden="true">01</span>
         <h3 class="who-title">Town councils and public bodies</h3>
-        <div class="prose"><p>We design and produce your municipality's cultural programme in the Basque Country and Navarre: concerts, series and local festivities, including artist booking, technical production, and <span class="hl">cultural grants</span> management and reporting. We know both sides: we have produced for institutions and we have been on stage.</p></div>
+        <div class="prose"><p>We design and produce <a href="/en/cultural-programming-for-councils/"><span class="hl">your municipality's cultural programme</span></a> in the Basque Country and Navarre: concerts, series and local festivities, including <a href="/en/guides/booking-artists-local-festivities/">artist booking</a>, technical production, and <span class="hl">cultural grants</span> management and reporting. We know both sides: we have produced for institutions and we have been on stage.</p></div>
       </article>
       <article class="svc-card rv" style="--i:2">
         <div class="svc-top"><span class="label">02</span><svg class="svc-ico" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="6" width="16" height="28" rx="8"/><path d="M16 28a16 16 0 0 0 32 0M32 44v12M22 56h20"/><path d="M24 16h6M24 22h6"/></svg></div>

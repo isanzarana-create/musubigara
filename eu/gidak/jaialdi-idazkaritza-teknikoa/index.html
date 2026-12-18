@@ -18,11 +18,11 @@
   <meta property="og:title" content="Jaialdien idazkaritza teknikoa Euskadin: gida | Musubigara®">
   <meta property="og:description" content="Zer da jaialdi baten idazkaritza teknikoa eta zer hartzen du barne: deialdiak, kontratazioa, baimenak, ekoizpena eta dirulaguntzen justifikazioa, Euskadin.">
   <meta property="og:url" content="https://musubigara.org/eu/gidak/jaialdi-idazkaritza-teknikoa/">
-  <meta property="og:image" content="https://musubigara.org/musubigara-og.png">
+  <meta property="og:image" content="https://musubigara.org/og/jaialdi-idazkaritza-teknikoa-eu.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="Musubigara®">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Idazkaritza Teknikoa · Musubigara®">
   <meta property="og:locale" content="eu_ES">
   <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:locale:alternate" content="en_GB">
@@ -30,7 +30,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Jaialdien idazkaritza teknikoa Euskadin: gida | Musubigara®">
   <meta name="twitter:description" content="Zer da jaialdi baten idazkaritza teknikoa eta zer hartzen du barne: deialdiak, kontratazioa, baimenak, ekoizpena eta dirulaguntzen justifikazioa, Euskadin.">
-  <meta name="twitter:image" content="https://musubigara.org/musubigara-og.png">
+  <meta name="twitter:image" content="https://musubigara.org/og/jaialdi-idazkaritza-teknikoa-eu.jpg">
 
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Musubigara®">
@@ -948,6 +948,15 @@
       .ticker { height: 66px; box-sizing: border-box; margin-bottom: 120px; margin-bottom: calc(100lvh - 100svh + 40px); }
       .hero .rv { opacity: 1; transform: none; }
     }
+    /* Legibilidad en iPhone (OK de Ignacio, 15 dic 2026): el texto gris de
+       las secciones pasa de 11,8 px a 13 px solo en móvil (mismo tipo
+       IBM Plex Mono, mismo color; algo menos de espaciado). */
+    @media (max-width: 759px) {
+      .prose p, .track-items li, .dash-list li, .legal-doc p, .legal-doc li,
+      #contacto .acc-inner, #contacto .contact-item, #contacto .form-note,
+      .note-text, .proj-text, .rp-kpis li { font-size: .8125rem; letter-spacing: .04em; line-height: 1.6; }
+      .unit-lead, .thanks-doc .section-lead { font-size: .8125rem !important; }
+    }
   </style>
 </head>
 <body data-lang-body="eu" data-page="unit" data-url-cult="/eu/kultur-kudeaketa/" class="no-js">
@@ -1020,7 +1029,7 @@
       <div class="cell unit-back"><a class="label" href="/eu/kultur-kudeaketa/">← Kultur Kudeaketa</a></div>
     </div>
     <h1 class="sr-only" id="t-page">Jaialdi baten idazkaritza teknikoa Euskadin: zer den eta zer hartzen duen barne</h1>
-    <p class="hero-giant page-giant" id="heroGiant"><span class="eu-body"><span class="ln"><span>Idazkaritza Teknikoa</span></span></span></p>
+    <p class="hero-giant page-giant" id="heroGiant"><span class="eu-body"><span class="ln"><span class="ws"><span class="wl"><span class="w" style="--w:0">Idazkaritza</span></span> <span class="wl"><span class="w" style="--w:1">Teknikoa</span></span></span></span></span></p>
     <div class="g rule sec-body">
       <div class="cell c-wide prose eu-body">
         <p class="unit-lead rv"><span class="hl">Jaialdi baten idazkaritza teknikoa</span> publikoak ikusten ez duen guztiari eusten dion bulegoa da: deialdiak, kontratuak, baimenak, ekoizpen-egutegia eta dirulaguntzen justifikazioa. Ondo dabilenean, inork ez du haren berri izaten; huts egiten duenean, jaialdiak unerik txarrenean jakiten du. Gida honek azaltzen du zer hartzen duen barne, nola antolatzen den denboran eta zer berrikusi behar den jaialdia Euskadin egiten bada.</p>
@@ -1078,7 +1087,7 @@
       <article class="svc-card rv" style="--i:1">
         <div class="svc-top"><span class="svc-num" aria-hidden="true">02</span><span class="svc-badge"><svg class="svc-ico" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="8" width="32" height="48" rx="4"/><path d="M24 20h16M24 30h16M24 40h10"/></svg></span></div>
         <h3 class="svc-title">Kontratazioa</h3>
-        <div class="prose"><p>Artistekin eta hornitzaileekin egindako kontratuak, rider teknikoak eta harrera-riderrak, fakturazioa eta, antolatzailea administrazio publiko bat bada, sektore publikoko kontratuen araudiaren araberako izapidetzea.</p></div>
+        <div class="prose"><p><a href="/eu/gidak/herri-jaietarako-artistak-kontratatu/">Artistekin</a> eta hornitzaileekin egindako kontratuak, rider teknikoak eta harrera-riderrak, fakturazioa eta, antolatzailea administrazio publiko bat bada, sektore publikoko kontratuen araudiaren araberako izapidetzea.</p></div>
       </article>
       <article class="svc-card rv" style="--i:2">
         <div class="svc-top"><span class="svc-num" aria-hidden="true">03</span><span class="svc-badge"><svg class="svc-ico" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8l20 8v14c0 12-8 22-20 26-12-4-20-14-20-26V16z"/><path d="M24 32l6 6 10-12"/></svg></span></div>
@@ -1128,6 +1137,16 @@
     <div class="spacer--s"></div>
       </div>
     </div>
+  </section>
+
+  <!-- DESCARGA: lista de comprobación (PDF, sin registro) -->
+  <section class="band sec" aria-label="Egiaztapen-zerrenda">
+    <a class="index-row index-row--s rule" href="/descargas/jaialdi-idazkaritza-teknikoa-egiaztapen-zerrenda.pdf" target="_blank" rel="noopener">
+      <div class="cell c-num"><span class="label">PDF</span></div>
+      <p class="sec-title"><span>Egiaztapen-zerrenda</span></p>
+      <p class="cell c-note">23 puntu, jaialdia antolatzean ezer ez ahazteko. Orrialde bakarra, inprimatzeko edo mugikorrean eramateko. Izena eman beharrik gabe.</p>
+      <div class="c-arrow" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7"><path d="M50 10v76M14 50l36 36 36-36"/></svg></div>
+    </a>
   </section>
 
   <section class="band acc sec" id="errores">

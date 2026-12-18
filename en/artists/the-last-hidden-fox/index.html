@@ -18,16 +18,16 @@
   <meta property="og:title" content="The Last Hidden Fox: Americana from Bilbao | Musubigara®">
   <meta property="og:description" content="The Last Hidden Fox, an Americana band from Bilbao: rock, folk, blues and country live for venues, arts centres and festivals. Management: Musubigara®.">
   <meta property="og:url" content="https://musubigara.org/en/artists/the-last-hidden-fox/">
-  <meta property="og:image" content="https://musubigara.org/musubigara-og.png">
+  <meta property="og:image" content="https://musubigara.org/og/the-last-hidden-fox-en.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="Musubigara®">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="The Last Hidden Fox · Musubigara®">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Last Hidden Fox: Americana from Bilbao | Musubigara®">
   <meta name="twitter:description" content="The Last Hidden Fox, an Americana band from Bilbao: rock, folk, blues and country live for venues, arts centres and festivals. Management: Musubigara®.">
-  <meta name="twitter:image" content="https://musubigara.org/musubigara-og.png">
+  <meta name="twitter:image" content="https://musubigara.org/og/the-last-hidden-fox-en.jpg">
 
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Musubigara®">
@@ -964,6 +964,15 @@
       .ticker { height: 66px; box-sizing: border-box; margin-bottom: 120px; margin-bottom: calc(100lvh - 100svh + 40px); }
       .hero .rv { opacity: 1; transform: none; }
     }
+    /* Legibilidad en iPhone (OK de Ignacio, 15 dic 2026): el texto gris de
+       las secciones pasa de 11,8 px a 13 px solo en móvil (mismo tipo
+       IBM Plex Mono, mismo color; algo menos de espaciado). */
+    @media (max-width: 759px) {
+      .prose p, .track-items li, .dash-list li, .legal-doc p, .legal-doc li,
+      #contacto .acc-inner, #contacto .contact-item, #contacto .form-note,
+      .note-text, .proj-text, .rp-kpis li { font-size: .8125rem; letter-spacing: .04em; line-height: 1.6; }
+      .unit-lead, .thanks-doc .section-lead { font-size: .8125rem !important; }
+    }
   </style>
 </head>
 <body data-lang-body="en" data-page="unit" data-url-cult="/en/" class="no-js">
@@ -1036,7 +1045,7 @@
       <div class="cell unit-back"><a class="label" href="/en/#proyectos">← Projects</a></div>
     </div>
     <h1 class="sr-only" id="t-page">The Last Hidden Fox, Americana band from Bilbao: booking sheet for their concerts</h1>
-    <p class="hero-giant page-giant" id="heroGiant"><span class="en-body"><span class="ln"><span>The Last Hidden Fox</span></span></span></p>
+    <p class="hero-giant page-giant" id="heroGiant"><span class="en-body"><span class="ln"><span class="ws"><span class="wl"><span class="w" style="--w:0">The</span> <span class="w" style="--w:1">Last</span></span> <span class="wl"><span class="w" style="--w:2">Hidden</span> <span class="w" style="--w:3">Fox</span></span></span></span></span></p>
     <div class="g rule sec-body">
       <div class="cell c-wide prose en-body">
         <p class="unit-lead rv"><span class="hl">The Last Hidden Fox</span> is a band from Bilbao rooted in American roots music: rock, folk, blues and country under the Americana umbrella. They are touring their album <em>Sunflowers at night</em> (2024).</p>

@@ -108,9 +108,37 @@
         "https://musicbrainz.org/artist/e6c4f337-36bb-4d84-b6e2-e2c82e6d9c54",
         "https://www.youtube.com/channel/UC-ReAgg02JzfpuzNntQBLoA"
       ],
-      "subjectOf": {
-        "@id": "https://musubigara.org/en/artists/anne-etchegoyen/#webpage"
-      },
+      "subjectOf": [
+        {
+          "@id": "https://musubigara.org/en/artists/anne-etchegoyen/#webpage"
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "Badakit zeinen garrantzitsua den txikitatik euskaraz ikastea",
+          "url": "https://www.naiz.eus/en/hemeroteca/gara/editions/2026-12-03/hemeroteca_articles/badakit-zeinen-garrantzitsua-den-txikitatik-euskaraz-ikastea",
+          "datePublished": "2026-12-03",
+          "inLanguage": "eu",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Gara"
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Iker Gurrutxaga"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "Anne Etchegoyen: 'KCantà' da zentralizazioari ematen diogun erantzun musikala; identitate komuna asmatu dugu",
+          "url": "https://www.eitb.eus/eu/telebista/programak/biba-zuek/bideoak/osoa/10078056/anne-etchegoyen-kcanta-da-zentralizazioari-ematen-diogun-erantzun-musikala-identitate-komuna-asmatu-dugu/",
+          "datePublished": "2025-09-15",
+          "inLanguage": "eu",
+          "publisher": {
+            "@type": "Organization",
+            "name": "EITB"
+          }
+        }
+      ],
       "genre": "Basque song"
     },
     {
@@ -933,6 +961,15 @@
       .ticker { height: 66px; box-sizing: border-box; margin-bottom: 120px; margin-bottom: calc(100lvh - 100svh + 40px); }
       .hero .rv { opacity: 1; transform: none; }
     }
+    /* Legibilidad en iPhone (OK de Ignacio, 15 dic 2026): el texto gris de
+       las secciones pasa de 11,8 px a 13 px solo en móvil (mismo tipo
+       IBM Plex Mono, mismo color; algo menos de espaciado). */
+    @media (max-width: 759px) {
+      .prose p, .track-items li, .dash-list li, .legal-doc p, .legal-doc li,
+      #contacto .acc-inner, #contacto .contact-item, #contacto .form-note,
+      .note-text, .proj-text, .rp-kpis li { font-size: .8125rem; letter-spacing: .04em; line-height: 1.6; }
+      .unit-lead, .thanks-doc .section-lead { font-size: .8125rem !important; }
+    }
   </style>
 </head>
 <body data-lang-body="en" data-page="unit" data-url-cult="/en/" class="no-js">
@@ -1005,7 +1042,7 @@
       <div class="cell unit-back"><a class="label" href="/en/#proyectos">← Projects</a></div>
     </div>
     <h1 class="sr-only" id="t-page">Anne Etchegoyen, Basque singer: booking sheet for KCANTÀ and BIDEAN</h1>
-    <p class="hero-giant page-giant" id="heroGiant"><span class="en-body"><span class="ln"><span>Anne Etchegoyen</span></span></span></p>
+    <p class="hero-giant page-giant" id="heroGiant"><span class="en-body"><span class="ln"><span class="ws"><span class="wl"><span class="w" style="--w:0">Anne</span></span> <span class="wl"><span class="w" style="--w:1">Etchegoyen</span></span></span></span></span></p>
     <div class="g rule sec-body">
       <div class="cell c-wide prose en-body">
         <p class="unit-lead rv"><span class="hl">Anne Etchegoyen</span> is a Basque singer from the Northern Basque Country (Iparralde) who sings in Basque, French, Spanish and Gascon. This sheet for programmers gathers her shows, formats and how to book her.</p>
@@ -1036,7 +1073,8 @@
       <div class="cell c-wide prose en-body">
         <p class="rv" style="--i:1">A singer from the French Basque Country who brings Basque song together with other languages and cultures on stage.</p>
         <p class="rv" style="--i:2">Discography: <em>Les voix basques</em> (2013 and 2014, with a male voice choir), <em>Emazte</em> (2020), <em>Festa</em> (2023) and <em>KCANTÀ</em> (2026, Universal Music).</p>
-        <p class="rv" style="--i:3"><em>KCANTÀ</em> is an album and tour championing minority and non-hegemonic languages: it brings together artists from different regions, each singing in their own language. Guests on the album include Patxi Garat, the Aizkoa choir, Itziar Ituño and Francis Cabrel.</p>
+        <p class="rv" style="--i:3"><em>KCANTÀ</em> is an album and tour championing minority and non-hegemonic languages: it brings together artists from different regions, each singing in their own language. Guests on the album include Patxi Garat, the Aizkoa choir, Itziar Ituño, Leire Martínez, Xoel López and Francis Cabrel.</p>
+        <p class="rv" style="--i:4">In the press (in Basque): <a href="https://www.naiz.eus/en/hemeroteca/gara/editions/2026-12-03/hemeroteca_articles/badakit-zeinen-garrantzitsua-den-txikitatik-euskaraz-ikastea" lang="eu" hreflang="eu" rel="noopener" target="_blank">«Badakit zeinen garrantzitsua den txikitatik euskaraz ikastea»</a> (Gara, 3 December 2026; interview by Iker Gurrutxaga) and <a href="https://www.eitb.eus/eu/telebista/programak/biba-zuek/bideoak/osoa/10078056/anne-etchegoyen-kcanta-da-zentralizazioari-ematen-diogun-erantzun-musikala-identitate-komuna-asmatu-dugu/" lang="eu" hreflang="eu" rel="noopener" target="_blank">«‘KCantà’ da zentralizazioari ematen diogun erantzun musikala»</a> (EITB, <em>Biba zuek</em>, 15 September 2025).</p>
       </div>
     </div>
     <div class="spacer--s"></div>

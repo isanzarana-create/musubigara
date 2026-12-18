@@ -18,18 +18,18 @@
   <meta property="og:title" content="Musubigara® — Empresa de gestión cultural en Euskadi y Navarra">
   <meta property="og:description" content="Gestión cultural artesanal en Euskadi y Navarra, con proyectos en toda España y a nivel internacional: conciertos, festivales, management musical, financiación y asesoría legal.">
   <meta property="og:url" content="https://musubigara.org/">
-  <meta property="og:image" content="https://musubigara.org/musubigara-og.png">
+  <meta property="og:image" content="https://musubigara.org/og/home-es.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="Musubigara®">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Musubigara® · Gestión Cultural Artesanal">
   <meta property="og:locale" content="es_ES">
   <meta property="og:locale:alternate" content="eu_ES">
   <meta property="og:locale:alternate" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Musubigara® — Empresa de gestión cultural en Euskadi y Navarra">
   <meta name="twitter:description" content="Gestión cultural artesanal en Euskadi y Navarra, con proyectos en toda España y a nivel internacional: conciertos, festivales, management musical, financiación y asesoría legal.">
-  <meta name="twitter:image" content="https://musubigara.org/musubigara-og.png">
+  <meta name="twitter:image" content="https://musubigara.org/og/home-es.jpg">
 
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Musubigara®">
@@ -1095,6 +1095,15 @@
         @keyframes strip-focus { from { transform: scale(.9); opacity: .45; } to { transform: none; opacity: 1; } }
       }
     }
+    /* Legibilidad en iPhone (OK de Ignacio, 15 dic 2026): el texto gris de
+       las secciones pasa de 11,8 px a 13 px solo en móvil (mismo tipo
+       IBM Plex Mono, mismo color; algo menos de espaciado). */
+    @media (max-width: 759px) {
+      .prose p, .track-items li, .dash-list li, .legal-doc p, .legal-doc li,
+      #contacto .acc-inner, #contacto .contact-item, #contacto .form-note,
+      .note-text, .proj-text, .rp-kpis li { font-size: .8125rem; letter-spacing: .04em; line-height: 1.6; }
+      .unit-lead, .thanks-doc .section-lead { font-size: .8125rem !important; }
+    }
   </style>
 </head>
 <body data-lang-body="es" data-page="home" data-url-cult="/gestion-cultural/" class="no-js">
@@ -1236,7 +1245,7 @@
     <div class="g rule who-row">
       <div class="cell c-num"><p class="label" id="who-t">¿Quién eres?</p></div>
       <ul class="who-list">
-        <li class="rv"><a class="who-link" href="/gestion-cultural/"><span class="who-k">Ayuntamiento o kultur etxea</span><span class="who-d">Programación cultural y secretaría técnica</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="19" y1="12" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        <li class="rv"><a class="who-link" href="/programacion-cultural-ayuntamientos/"><span class="who-k">Ayuntamiento o kultur etxea</span><span class="who-d">Programación cultural para ayuntamientos</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="19" y1="12" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
         <li class="rv" style="--i:1"><a class="who-link" href="/organizacion-eventos-culturales/"><span class="who-k">Festival u organizador</span><span class="who-d">Organización de eventos culturales</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="19" y1="12" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
         <li class="rv" style="--i:2"><a class="who-link" href="/dossier-artistico/"><span class="who-k">Artista o grupo</span><span class="who-d">Tu dossier artístico, listo para programar</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="19" y1="12" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
       </ul>

@@ -103,13 +103,37 @@
         "https://www.basquemusic.eus/artists/amaia-riouspeyrous/ar-126/",
         "https://www.instagram.com/amaia.riouspeyrous/"
       ],
-      "subjectOf": {
-        "@id": "https://musubigara.org/eu/artistak/amaia-riouspeyrous/#webpage"
-      },
-      "birthPlace": {
-        "@type": "Place",
-        "name": "Donapaleu"
-      },
+      "subjectOf": [
+        {
+          "@id": "https://musubigara.org/eu/artistak/amaia-riouspeyrous/#webpage"
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "Kantu baten bidez erran nahi nien maite ditudala, nahiz eta ez dudan aski erraten",
+          "url": "https://www.naiz.eus/en/hemeroteca/gara/editions/2026-09-23/hemeroteca_articles/kantu-baten-bidez-erran-nahi-nien-maite-ditudala-nahiz-eta-ez-dudan-aski-erraten",
+          "datePublished": "2026-09-23",
+          "inLanguage": "eu",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Gara"
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Oihana Daguerre"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "'Kabi goxo bat' albuma aurkeztuko du Izpuran Amaia Riouspeyrousek",
+          "url": "https://euskalirratiak.eus/aktualitatea/kabi-goxo-bat-albuma-aurkeztuko-du-izpuran-amaia-riouspeyrousek",
+          "datePublished": "2026-09-16",
+          "inLanguage": "eu",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Euskal Irratiak"
+          }
+        }
+      ],
       "birthDate": "1984",
       "genre": "Folk-pop"
     },
@@ -933,6 +957,15 @@
       .ticker { height: 66px; box-sizing: border-box; margin-bottom: 120px; margin-bottom: calc(100lvh - 100svh + 40px); }
       .hero .rv { opacity: 1; transform: none; }
     }
+    /* Legibilidad en iPhone (OK de Ignacio, 15 dic 2026): el texto gris de
+       las secciones pasa de 11,8 px a 13 px solo en móvil (mismo tipo
+       IBM Plex Mono, mismo color; algo menos de espaciado). */
+    @media (max-width: 759px) {
+      .prose p, .track-items li, .dash-list li, .legal-doc p, .legal-doc li,
+      #contacto .acc-inner, #contacto .contact-item, #contacto .form-note,
+      .note-text, .proj-text, .rp-kpis li { font-size: .8125rem; letter-spacing: .04em; line-height: 1.6; }
+      .unit-lead, .thanks-doc .section-lead { font-size: .8125rem !important; }
+    }
   </style>
 </head>
 <body data-lang-body="eu" data-page="unit" data-url-cult="/eu/" class="no-js">
@@ -1005,10 +1038,10 @@
       <div class="cell unit-back"><a class="label" href="/eu/#proyectos">← Proiektuak</a></div>
     </div>
     <h1 class="sr-only" id="t-page">Amaia Riouspeyrous, Nafarroa Behereko kantautorea: euskarazko folk-pop kontzertuak programatzeko fitxa</h1>
-    <p class="hero-giant page-giant" id="heroGiant"><span class="eu-body"><span class="ln"><span>Amaia Riouspeyrous</span></span></span></p>
+    <p class="hero-giant page-giant" id="heroGiant"><span class="eu-body"><span class="ln"><span class="ws"><span class="wl"><span class="w" style="--w:0">Amaia</span></span> <span class="wl"><span class="w" style="--w:1">Riouspeyrous</span></span></span></span></span></p>
     <div class="g rule sec-body">
       <div class="cell c-wide prose eu-body">
-        <p class="unit-lead rv"><span class="hl">Amaia Riouspeyrous</span> Nafarroa Behereko kantautorea da (Donapaleu, 1984). <em>Kabi goxo bat</em> (2026) hirugarren diskoan folk-pop akustiko eta hurbila egiten du, kantu guztiak euskaraz.</p>
+        <p class="unit-lead rv"><span class="hl">Amaia Riouspeyrous</span> Nafarroa Behereko kantautorea da, 1984an jaioa. <em>Kabi goxo bat</em> (2026) hirugarren diskoan folk-pop akustiko eta hurbila egiten du, kantu guztiak euskaraz.</p>
       </div>
     </div>
     <div class="spacer--s"></div>
@@ -1037,6 +1070,7 @@
         <p class="rv" style="--i:1">Haurtatik ari da kantuan, eta 2008an irabazi zuen Tremplin lehiaketa, France Bleu irratiak, Agorila diskoetxeak eta Baionako Luna Negra kabaretak artista berrientzat antolatutakoa.</p>
         <p class="rv" style="--i:2">Diskografia: <em>Har ezazu</em> (2009, Agorila), <em>Milaka</em> (2013, Agorila) eta <em>Kabi goxo bat</em> (2026, autoekoizpena). Azken lan honetako hitz gehienak Maddi Sarasua Laskarairenak dira.</p>
         <p class="rv" style="--i:3">Aurreko diskoetako pop-rocketik soinu akustiko eta intimoagora igaro da. Bakarkako ibilbidetik aldendurik egon den urteetan, musikan jarraitu du talde-esperientzietan, besteak beste Gurashow familientzako ikuskizunean.</p>
+        <p class="rv" style="--i:4">Prentsan: <a href="https://www.naiz.eus/en/hemeroteca/gara/editions/2026-09-23/hemeroteca_articles/kantu-baten-bidez-erran-nahi-nien-maite-ditudala-nahiz-eta-ez-dudan-aski-erraten" lang="eu" hreflang="eu" rel="noopener" target="_blank">«Kantu baten bidez erran nahi nien maite ditudala, nahiz eta ez dudan aski erraten»</a> (Gara, 2026ko irailaren 23a; Oihana Daguerreren elkarrizketa) eta <a href="https://euskalirratiak.eus/aktualitatea/kabi-goxo-bat-albuma-aurkeztuko-du-izpuran-amaia-riouspeyrousek" lang="eu" hreflang="eu" rel="noopener" target="_blank">«‘Kabi goxo bat’ albuma aurkeztuko du Izpuran Amaia Riouspeyrousek»</a> (Euskal Irratiak, 2026ko irailaren 16a).</p>
       </div>
     </div>
     <div class="spacer--s"></div>
@@ -1088,7 +1122,7 @@
     <div class="g rule sec-body">
       <div class="cell c-wide prose eu-body">
         <p class="rv" style="--i:1">Kultur etxeetan, udal antzokietan, euskara-zerbitzuen programazioetan eta jaialdietan egokitzen da, bereziki zuzeneko musika euskaraz eta formatu hurbilean bilatzen denean.</p>
-        <p class="rv" style="--i:2">Azken emanaldietako bat: Izpuran, Faustin Bentaberry aretoan (Herriko Etxea), 2026ko irailaren 26an.</p>
+        <p class="rv" style="--i:2">Azken emanaldiak (2026): Izpurako Faustin Bentaberry aretoan (irailaren 26an) eta Senpereko Larreko kultur gunean (azaroaren 14an).</p>
         <p class="rv" style="--i:3">Entzuteko: <a href="https://www.youtube.com/@AmaiaRiouspeyrous" rel="noopener" target="_blank">YouTubeko kanala</a> eta <a href="https://www.basquemusic.eus/artists/amaia-riouspeyrous/ar-126/" rel="noopener" target="_blank">Basque Music-eko fitxa</a>.</p>
         <p class="rv" style="--i:4">Hurrengo datak: <a href="/eu/agenda/#amaia-riouspeyrous">Musubigara®-ren agenda</a>.</p>
       </div>

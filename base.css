@@ -39,3 +39,18 @@ main:focus,#contenido:focus{outline:none}
   html body .topbar-tools{gap:8px}
   html body .menu-toggle{gap:7px}
 }
+
+/* Titulares gigantes de las páginas interiores: se componen palabra a palabra (16 dic 2026).
+   Solo CSS (0 KB de JS): el texto está entero en el HTML. En móvil cada línea (.wl) ocupa su
+   renglón, así el titular casi dobla su tamaño; el ajuste de ancho sigue siendo el de cada página.
+   Los selectores llevan «html body» para ganar al <style> de la página. Una página sin
+   .ws/.wl/.w se ve como antes. */
+html body .hero-giant .ln > .ws{transform:none;transition:none}
+html body .hero-giant .wl{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .06em .06em 0;margin:-.14em -.06em -.06em 0}
+html body .hero-giant .w{display:inline-block;transform:translateY(125%);transition:transform .95s cubic-bezier(.2,.7,.1,1) calc(var(--w,0)*.13s)}
+html body.is-ready .hero-giant .w,html body.no-js .hero-giant .w{transform:none}
+@media (max-width:759px){
+  html body .hero-giant .wl{display:block}
+  html body .hero-giant .wl + .wl{margin-top:-.02em}
+}
+@media (prefers-reduced-motion:reduce){html body .hero-giant .w{transform:none;transition:none}}

@@ -18,18 +18,18 @@
   <meta property="og:title" content="Kultur ekitaldien antolaketa Euskadin | Musubigara®">
   <meta property="og:description" content="Kultur ekitaldiak antolatzen ditugu Euskadin eta Nafarroan: kontzertuak, jaialdiak, zikloak eta herri-jaiak, ideiatik eta finantzaketatik ekoizpeneraino.">
   <meta property="og:url" content="https://musubigara.org/eu/kultur-ekitaldien-antolaketa/">
-  <meta property="og:image" content="https://musubigara.org/musubigara-og.png">
+  <meta property="og:image" content="https://musubigara.org/og/kultur-ekitaldien-antolaketa-eu.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="Musubigara®">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Kultur Ekitaldiak · Musubigara®">
   <meta property="og:locale" content="eu_ES">
   <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:locale:alternate" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kultur ekitaldien antolaketa Euskadin | Musubigara®">
   <meta name="twitter:description" content="Kultur ekitaldiak antolatzen ditugu Euskadin eta Nafarroan: kontzertuak, jaialdiak, zikloak eta herri-jaiak, ideiatik eta finantzaketatik ekoizpeneraino.">
-  <meta name="twitter:image" content="https://musubigara.org/musubigara-og.png">
+  <meta name="twitter:image" content="https://musubigara.org/og/kultur-ekitaldien-antolaketa-eu.jpg">
 
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Musubigara®">
@@ -957,6 +957,15 @@
       .ticker { height: 66px; box-sizing: border-box; margin-bottom: 120px; margin-bottom: calc(100lvh - 100svh + 40px); }
       .hero .rv { opacity: 1; transform: none; }
     }
+    /* Legibilidad en iPhone (OK de Ignacio, 15 dic 2026): el texto gris de
+       las secciones pasa de 11,8 px a 13 px solo en móvil (mismo tipo
+       IBM Plex Mono, mismo color; algo menos de espaciado). */
+    @media (max-width: 759px) {
+      .prose p, .track-items li, .dash-list li, .legal-doc p, .legal-doc li,
+      #contacto .acc-inner, #contacto .contact-item, #contacto .form-note,
+      .note-text, .proj-text, .rp-kpis li { font-size: .8125rem; letter-spacing: .04em; line-height: 1.6; }
+      .unit-lead, .thanks-doc .section-lead { font-size: .8125rem !important; }
+    }
   </style>
 </head>
 <body data-lang-body="eu" data-page="unit" data-url-cult="/" class="no-js">
@@ -1029,7 +1038,7 @@
       <div class="cell unit-back"><a class="label" href="/eu/kultur-kudeaketa/">← Kultur Kudeaketa</a></div>
     </div>
     <h1 class="sr-only" id="t-page">Kultur ekitaldien antolaketa Euskadin</h1>
-    <p class="hero-giant page-giant" id="heroGiant"><span class="es-body"><span class="ln"><span>Kultur Ekitaldiak</span></span></span></p>
+    <p class="hero-giant page-giant" id="heroGiant"><span class="es-body"><span class="ln"><span class="ws"><span class="wl"><span class="w" style="--w:0">Kultur</span></span> <span class="wl"><span class="w" style="--w:1">Ekitaldiak</span></span></span></span></span></p>
     <div class="g rule sec-body">
       <div class="cell c-wide prose eu-body">
         <p class="unit-lead rv">Kultur ekitaldi bat antolatzea agertoki bat kontratatzea baino askoz gehiago da: ideia bat publiko, aurrekontu, baimen eta egutegi jakin batzuekin uztartzea da. Musubigara®-n <span class="hl">kultur ekitaldien antolaketaz</span> arduratzen gara Euskadin eta Nafarroan —kontzertuak, jaialdiak, zikloak, herri-jaiak eta topaketak—, lehen elkarrizketatik azken egiaztagiriraino.</p>
@@ -1072,7 +1081,7 @@
       <article class="svc-card rv" style="--i:2">
         <div class="svc-top"><span class="svc-num" aria-hidden="true">03</span><span class="svc-badge"><svg class="svc-ico" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="12" width="44" height="40" rx="3"/><path d="M10 24h44M22 6v12M42 6v12"/><path d="M20 34h6M30 34h6M40 34h6M20 42h6M30 42h6"/></svg></span></div>
         <h3 class="svc-title">Zikloak eta denboraldiak</h3>
-        <div class="prose"><p>Programazio egonkorra udalentzat, kultur etxeentzat eta elkarteentzat, hasieratik amaierara arte ildo artistiko koherenteari eutsiz.</p></div>
+        <div class="prose"><p><a href="/eu/kultur-programazioa-udalentzat/">Programazio egonkorra udalentzat</a>, kultur etxeentzat eta elkarteentzat, hasieratik amaierara arte ildo artistiko koherenteari eutsiz.</p></div>
       </article>
       <article class="svc-card rv" style="--i:3">
         <div class="svc-top"><span class="svc-num" aria-hidden="true">04</span><span class="svc-badge"><svg class="svc-ico" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z"/><path d="M20 56h24"/></svg></span></div>
@@ -1143,6 +1152,16 @@
     <div class="spacer--s"></div>
       </div>
     </div>
+  </section>
+
+  <!-- DESCARGA: lista de comprobación (PDF, sin registro) -->
+  <section class="band sec" aria-label="Egiaztapen-zerrenda">
+    <a class="index-row index-row--s rule" href="/descargas/jaialdi-idazkaritza-teknikoa-egiaztapen-zerrenda.pdf" target="_blank" rel="noopener">
+      <div class="cell c-num"><span class="label">PDF</span></div>
+      <p class="sec-title"><span>Egiaztapen-zerrenda</span></p>
+      <p class="cell c-note">23 puntu, jaialdia antolatzean ezer ez ahazteko. Orrialde bakarra, inprimatzeko edo mugikorrean eramateko. Izena eman beharrik gabe.</p>
+      <div class="c-arrow" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7"><path d="M50 10v76M14 50l36 36 36-36"/></svg></div>
+    </a>
   </section>
 
   <section class="band band--ink sec" aria-label="Kontaktua">

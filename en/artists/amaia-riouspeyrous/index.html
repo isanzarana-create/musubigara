@@ -103,13 +103,37 @@
         "https://www.basquemusic.eus/artists/amaia-riouspeyrous/ar-126/",
         "https://www.instagram.com/amaia.riouspeyrous/"
       ],
-      "subjectOf": {
-        "@id": "https://musubigara.org/en/artists/amaia-riouspeyrous/#webpage"
-      },
-      "birthPlace": {
-        "@type": "Place",
-        "name": "Saint-Palais (Donapaleu)"
-      },
+      "subjectOf": [
+        {
+          "@id": "https://musubigara.org/en/artists/amaia-riouspeyrous/#webpage"
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "Kantu baten bidez erran nahi nien maite ditudala, nahiz eta ez dudan aski erraten",
+          "url": "https://www.naiz.eus/en/hemeroteca/gara/editions/2026-09-23/hemeroteca_articles/kantu-baten-bidez-erran-nahi-nien-maite-ditudala-nahiz-eta-ez-dudan-aski-erraten",
+          "datePublished": "2026-09-23",
+          "inLanguage": "eu",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Gara"
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Oihana Daguerre"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "'Kabi goxo bat' albuma aurkeztuko du Izpuran Amaia Riouspeyrousek",
+          "url": "https://euskalirratiak.eus/aktualitatea/kabi-goxo-bat-albuma-aurkeztuko-du-izpuran-amaia-riouspeyrousek",
+          "datePublished": "2026-09-16",
+          "inLanguage": "eu",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Euskal Irratiak"
+          }
+        }
+      ],
       "birthDate": "1984",
       "genre": "Folk-pop"
     },
@@ -933,6 +957,15 @@
       .ticker { height: 66px; box-sizing: border-box; margin-bottom: 120px; margin-bottom: calc(100lvh - 100svh + 40px); }
       .hero .rv { opacity: 1; transform: none; }
     }
+    /* Legibilidad en iPhone (OK de Ignacio, 15 dic 2026): el texto gris de
+       las secciones pasa de 11,8 px a 13 px solo en móvil (mismo tipo
+       IBM Plex Mono, mismo color; algo menos de espaciado). */
+    @media (max-width: 759px) {
+      .prose p, .track-items li, .dash-list li, .legal-doc p, .legal-doc li,
+      #contacto .acc-inner, #contacto .contact-item, #contacto .form-note,
+      .note-text, .proj-text, .rp-kpis li { font-size: .8125rem; letter-spacing: .04em; line-height: 1.6; }
+      .unit-lead, .thanks-doc .section-lead { font-size: .8125rem !important; }
+    }
   </style>
 </head>
 <body data-lang-body="en" data-page="unit" data-url-cult="/en/" class="no-js">
@@ -1005,10 +1038,10 @@
       <div class="cell unit-back"><a class="label" href="/en/#proyectos">← Projects</a></div>
     </div>
     <h1 class="sr-only" id="t-page">Amaia Riouspeyrous, singer-songwriter from Lower Navarre: booking sheet for her Basque-language folk-pop concerts</h1>
-    <p class="hero-giant page-giant" id="heroGiant"><span class="en-body"><span class="ln"><span>Amaia Riouspeyrous</span></span></span></p>
+    <p class="hero-giant page-giant" id="heroGiant"><span class="en-body"><span class="ln"><span class="ws"><span class="wl"><span class="w" style="--w:0">Amaia</span></span> <span class="wl"><span class="w" style="--w:1">Riouspeyrous</span></span></span></span></span></p>
     <div class="g rule sec-body">
       <div class="cell c-wide prose en-body">
-        <p class="unit-lead rv"><span class="hl">Amaia Riouspeyrous</span> is a singer-songwriter from Lower Navarre (Saint-Palais, 1984). On her third album, <em>Kabi goxo bat</em> (2026), she turns to intimate acoustic folk-pop, sung entirely in Basque.</p>
+        <p class="unit-lead rv"><span class="hl">Amaia Riouspeyrous</span> is a singer-songwriter from Lower Navarre, born in 1984. On her third album, <em>Kabi goxo bat</em> (2026), she turns to intimate acoustic folk-pop, sung entirely in Basque.</p>
       </div>
     </div>
     <div class="spacer--s"></div>
@@ -1037,6 +1070,7 @@
         <p class="rv" style="--i:1">She has sung since childhood and in 2008 won the Tremplin contest for new artists, run by France Bleu radio, the Agorila label and the Luna Negra cabaret in Bayonne.</p>
         <p class="rv" style="--i:2">Discography: <em>Har ezazu</em> (2009, Agorila), <em>Milaka</em> (2013, Agorila) and <em>Kabi goxo bat</em> (2026, self-produced). Most of the lyrics on the latest album are by Maddi Sarasua Laskarai.</p>
         <p class="rv" style="--i:3">After the pop-rock of her earlier albums she has moved to a more acoustic, intimate sound. During her years away from solo work she kept making music in collective projects, including the family show Gurashow.</p>
+        <p class="rv" style="--i:4">In the press (in Basque): <a href="https://www.naiz.eus/en/hemeroteca/gara/editions/2026-09-23/hemeroteca_articles/kantu-baten-bidez-erran-nahi-nien-maite-ditudala-nahiz-eta-ez-dudan-aski-erraten" lang="eu" hreflang="eu" rel="noopener" target="_blank">«Kantu baten bidez erran nahi nien maite ditudala, nahiz eta ez dudan aski erraten»</a> (Gara, 23 September 2026; interview by Oihana Daguerre) and <a href="https://euskalirratiak.eus/aktualitatea/kabi-goxo-bat-albuma-aurkeztuko-du-izpuran-amaia-riouspeyrousek" lang="eu" hreflang="eu" rel="noopener" target="_blank">«‘Kabi goxo bat’ albuma aurkeztuko du Izpuran Amaia Riouspeyrousek»</a> (Euskal Irratiak, 16 September 2026).</p>
       </div>
     </div>
     <div class="spacer--s"></div>
@@ -1088,7 +1122,7 @@
     <div class="g rule sec-body">
       <div class="cell c-wide prose en-body">
         <p class="rv" style="--i:1">Suited to arts centres, municipal theatres, Basque-language service programmes and festivals, especially when the brief is live music in Basque in an intimate format.</p>
-        <p class="rv" style="--i:2">A recent performance: Faustin Bentaberry hall (Town Hall), Ispoure/Izpura, 26 September 2026.</p>
+        <p class="rv" style="--i:2">Recent performances (2026): Faustin Bentaberry hall, Ispoure/Izpura (26 September) and Larreko arts centre, Saint-Pée-sur-Nivelle/Senpere (14 November).</p>
         <p class="rv" style="--i:3">Listen: <a href="https://www.youtube.com/@AmaiaRiouspeyrous" rel="noopener" target="_blank">YouTube channel</a> and <a href="https://www.basquemusic.eus/artists/amaia-riouspeyrous/ar-126/" rel="noopener" target="_blank">Basque Music profile</a>.</p>
         <p class="rv" style="--i:4">Upcoming dates: <a href="/en/agenda/#amaia-riouspeyrous">Musubigara® agenda</a>.</p>
       </div>

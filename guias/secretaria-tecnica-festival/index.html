@@ -18,11 +18,11 @@
   <meta property="og:title" content="Secretaría técnica de festivales: guía Euskadi | Musubigara®">
   <meta property="og:description" content="Qué es la secretaría técnica de un festival y qué incluye: convocatorias, contratación, permisos, producción y justificación de ayudas, en Euskadi.">
   <meta property="og:url" content="https://musubigara.org/guias/secretaria-tecnica-festival/">
-  <meta property="og:image" content="https://musubigara.org/musubigara-og.png">
+  <meta property="og:image" content="https://musubigara.org/og/secretaria-tecnica-festival-es.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="Musubigara®">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Secretaría Técnica · Musubigara®">
   <meta property="og:locale" content="es_ES">
   <meta property="og:locale:alternate" content="eu_ES">
   <meta property="og:locale:alternate" content="en_GB">
@@ -30,7 +30,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Secretaría técnica de festivales: guía Euskadi | Musubigara®">
   <meta name="twitter:description" content="Qué es la secretaría técnica de un festival y qué incluye: convocatorias, contratación, permisos, producción y justificación de ayudas, en Euskadi.">
-  <meta name="twitter:image" content="https://musubigara.org/musubigara-og.png">
+  <meta name="twitter:image" content="https://musubigara.org/og/secretaria-tecnica-festival-es.jpg">
 
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Musubigara®">
@@ -948,6 +948,15 @@
       .ticker { height: 66px; box-sizing: border-box; margin-bottom: 120px; margin-bottom: calc(100lvh - 100svh + 40px); }
       .hero .rv { opacity: 1; transform: none; }
     }
+    /* Legibilidad en iPhone (OK de Ignacio, 15 dic 2026): el texto gris de
+       las secciones pasa de 11,8 px a 13 px solo en móvil (mismo tipo
+       IBM Plex Mono, mismo color; algo menos de espaciado). */
+    @media (max-width: 759px) {
+      .prose p, .track-items li, .dash-list li, .legal-doc p, .legal-doc li,
+      #contacto .acc-inner, #contacto .contact-item, #contacto .form-note,
+      .note-text, .proj-text, .rp-kpis li { font-size: .8125rem; letter-spacing: .04em; line-height: 1.6; }
+      .unit-lead, .thanks-doc .section-lead { font-size: .8125rem !important; }
+    }
   </style>
 </head>
 <body data-lang-body="es" data-page="unit" data-url-cult="/gestion-cultural/" class="no-js">
@@ -1020,7 +1029,7 @@
       <div class="cell unit-back"><a class="label" href="/gestion-cultural/">← Gestión Cultural</a></div>
     </div>
     <h1 class="sr-only" id="t-page">Secretaría técnica de un festival en Euskadi: qué es y qué incluye</h1>
-    <p class="hero-giant page-giant" id="heroGiant"><span class="es-body"><span class="ln"><span>Secretaría Técnica</span></span></span></p>
+    <p class="hero-giant page-giant" id="heroGiant"><span class="es-body"><span class="ln"><span class="ws"><span class="wl"><span class="w" style="--w:0">Secretaría</span></span> <span class="wl"><span class="w" style="--w:1">Técnica</span></span></span></span></span></p>
     <div class="g rule sec-body">
       <div class="cell c-wide prose es-body">
         <p class="unit-lead rv">La <span class="hl">secretaría técnica de un festival</span> es la oficina que sostiene todo lo que el público no ve: convocatorias, contratos, permisos, calendario de producción y justificación de las ayudas. Cuando funciona, nadie habla de ella; cuando falla, el festival se entera en el peor momento. Esta guía explica qué incluye, cómo se organiza en el tiempo y qué conviene revisar si el festival se celebra en Euskadi.</p>
@@ -1078,7 +1087,7 @@
       <article class="svc-card rv" style="--i:1">
         <div class="svc-top"><span class="svc-num" aria-hidden="true">02</span><span class="svc-badge"><svg class="svc-ico" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="8" width="32" height="48" rx="4"/><path d="M24 20h16M24 30h16M24 40h10"/></svg></span></div>
         <h3 class="svc-title">Contratación</h3>
-        <div class="prose"><p>Contratos con artistas y proveedores, riders técnicos y de hospitalidad, facturación y, si organiza una administración pública, la tramitación conforme a la normativa de contratos del sector público.</p></div>
+        <div class="prose"><p><a href="/guias/contratar-artistas-fiestas-municipio/">Contratos con artistas</a> y proveedores, riders técnicos y de hospitalidad, facturación y, si organiza una administración pública, la tramitación conforme a la normativa de contratos del sector público.</p></div>
       </article>
       <article class="svc-card rv" style="--i:2">
         <div class="svc-top"><span class="svc-num" aria-hidden="true">03</span><span class="svc-badge"><svg class="svc-ico" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8l20 8v14c0 12-8 22-20 26-12-4-20-14-20-26V16z"/><path d="M24 32l6 6 10-12"/></svg></span></div>
@@ -1128,6 +1137,16 @@
     <div class="spacer--s"></div>
       </div>
     </div>
+  </section>
+
+  <!-- DESCARGA: lista de comprobación (PDF, sin registro) -->
+  <section class="band sec" aria-label="Lista de comprobación">
+    <a class="index-row index-row--s rule" href="/descargas/lista-comprobacion-secretaria-tecnica-festival.pdf" target="_blank" rel="noopener">
+      <div class="cell c-num"><span class="label">PDF</span></div>
+      <p class="sec-title"><span>Lista de comprobación</span></p>
+      <p class="cell c-note">23 puntos para organizar un festival sin olvidos. Una página, para imprimir o llevar en el móvil. Sin registro.</p>
+      <div class="c-arrow" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7"><path d="M50 10v76M14 50l36 36 36-36"/></svg></div>
+    </a>
   </section>
 
   <section class="band acc sec" id="errores">

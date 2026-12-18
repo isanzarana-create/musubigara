@@ -108,9 +108,37 @@
         "https://musicbrainz.org/artist/e6c4f337-36bb-4d84-b6e2-e2c82e6d9c54",
         "https://www.youtube.com/channel/UC-ReAgg02JzfpuzNntQBLoA"
       ],
-      "subjectOf": {
-        "@id": "https://musubigara.org/eu/artistak/anne-etchegoyen/#webpage"
-      },
+      "subjectOf": [
+        {
+          "@id": "https://musubigara.org/eu/artistak/anne-etchegoyen/#webpage"
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "Badakit zeinen garrantzitsua den txikitatik euskaraz ikastea",
+          "url": "https://www.naiz.eus/en/hemeroteca/gara/editions/2026-12-03/hemeroteca_articles/badakit-zeinen-garrantzitsua-den-txikitatik-euskaraz-ikastea",
+          "datePublished": "2026-12-03",
+          "inLanguage": "eu",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Gara"
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Iker Gurrutxaga"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "Anne Etchegoyen: 'KCantà' da zentralizazioari ematen diogun erantzun musikala; identitate komuna asmatu dugu",
+          "url": "https://www.eitb.eus/eu/telebista/programak/biba-zuek/bideoak/osoa/10078056/anne-etchegoyen-kcanta-da-zentralizazioari-ematen-diogun-erantzun-musikala-identitate-komuna-asmatu-dugu/",
+          "datePublished": "2025-09-15",
+          "inLanguage": "eu",
+          "publisher": {
+            "@type": "Organization",
+            "name": "EITB"
+          }
+        }
+      ],
       "genre": "Euskal kantua"
     },
     {
@@ -933,6 +961,15 @@
       .ticker { height: 66px; box-sizing: border-box; margin-bottom: 120px; margin-bottom: calc(100lvh - 100svh + 40px); }
       .hero .rv { opacity: 1; transform: none; }
     }
+    /* Legibilidad en iPhone (OK de Ignacio, 15 dic 2026): el texto gris de
+       las secciones pasa de 11,8 px a 13 px solo en móvil (mismo tipo
+       IBM Plex Mono, mismo color; algo menos de espaciado). */
+    @media (max-width: 759px) {
+      .prose p, .track-items li, .dash-list li, .legal-doc p, .legal-doc li,
+      #contacto .acc-inner, #contacto .contact-item, #contacto .form-note,
+      .note-text, .proj-text, .rp-kpis li { font-size: .8125rem; letter-spacing: .04em; line-height: 1.6; }
+      .unit-lead, .thanks-doc .section-lead { font-size: .8125rem !important; }
+    }
   </style>
 </head>
 <body data-lang-body="eu" data-page="unit" data-url-cult="/eu/" class="no-js">
@@ -1005,7 +1042,7 @@
       <div class="cell unit-back"><a class="label" href="/eu/#proyectos">← Proiektuak</a></div>
     </div>
     <h1 class="sr-only" id="t-page">Anne Etchegoyen, Iparraldeko euskal kantaria: KCANTÀ eta BIDEAN programatzeko fitxa</h1>
-    <p class="hero-giant page-giant" id="heroGiant"><span class="eu-body"><span class="ln"><span>Anne Etchegoyen</span></span></span></p>
+    <p class="hero-giant page-giant" id="heroGiant"><span class="eu-body"><span class="ln"><span class="ws"><span class="wl"><span class="w" style="--w:0">Anne</span></span> <span class="wl"><span class="w" style="--w:1">Etchegoyen</span></span></span></span></span></p>
     <div class="g rule sec-body">
       <div class="cell c-wide prose eu-body">
         <p class="unit-lead rv"><span class="hl">Anne Etchegoyen</span> Iparraldeko euskal kantaria da, eta euskaraz, frantsesez, gaztelaniaz eta gaskoiz kantatzen du. Kultur programatzaileentzako fitxa honetan bildu ditugu haren ikuskizunak, formatuak eta kontratazio-bidea.</p>
@@ -1036,7 +1073,8 @@
       <div class="cell c-wide prose eu-body">
         <p class="rv" style="--i:1">Ipar Euskal Herriko kantaria da, eta euskal kantua beste hizkuntza eta kultura batzuekin uztartzen du bere zuzenekoetan.</p>
         <p class="rv" style="--i:2">Diskografia: <em>Les voix basques</em> (2013 eta 2014, gizonezko ahotsen abesbatza batekin), <em>Emazte</em> (2020), <em>Festa</em> (2023) eta <em>KCANTÀ</em> (2026, Universal Music).</p>
-        <p class="rv" style="--i:3"><em>KCANTÀ</em> hizkuntza gutxituen eta ez-hegemonikoen aldeko diskoa eta bira da: hainbat lurraldetako artistak biltzen ditu, bakoitza bere hizkuntzan kantari. Diskoan parte hartu dute, besteak beste, Patxi Garatek, Aizkoa abesbatzak, Itziar Ituñok eta Francis Cabrelek.</p>
+        <p class="rv" style="--i:3"><em>KCANTÀ</em> hizkuntza gutxituen eta ez-hegemonikoen aldeko diskoa eta bira da: hainbat lurraldetako artistak biltzen ditu, bakoitza bere hizkuntzan kantari. Diskoan parte hartu dute, besteak beste, Patxi Garatek, Aizkoa abesbatzak, Itziar Ituñok, Leire Martínezek, Xoel Lópezek eta Francis Cabrelek.</p>
+        <p class="rv" style="--i:4">Prentsan: <a href="https://www.naiz.eus/en/hemeroteca/gara/editions/2026-12-03/hemeroteca_articles/badakit-zeinen-garrantzitsua-den-txikitatik-euskaraz-ikastea" lang="eu" hreflang="eu" rel="noopener" target="_blank">«Badakit zeinen garrantzitsua den txikitatik euskaraz ikastea»</a> (Gara, 2026ko abenduaren 3a; Iker Gurrutxagaren elkarrizketa) eta <a href="https://www.eitb.eus/eu/telebista/programak/biba-zuek/bideoak/osoa/10078056/anne-etchegoyen-kcanta-da-zentralizazioari-ematen-diogun-erantzun-musikala-identitate-komuna-asmatu-dugu/" lang="eu" hreflang="eu" rel="noopener" target="_blank">«‘KCantà’ da zentralizazioari ematen diogun erantzun musikala»</a> (EITB, <em>Biba zuek</em>, 2025eko irailaren 15a).</p>
       </div>
     </div>
     <div class="spacer--s"></div>

@@ -65,3 +65,11 @@
 
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
+
+# Descargables (16 dic 2026): los buscadores deben enseñar la guía, no el PDF suelto
+/descargas/lista-comprobacion-secretaria-tecnica-festival.pdf
+  Link: <https://musubigara.org/guias/secretaria-tecnica-festival/>; rel="canonical"
+/descargas/jaialdi-idazkaritza-teknikoa-egiaztapen-zerrenda.pdf
+  Link: <https://musubigara.org/eu/gidak/jaialdi-idazkaritza-teknikoa/>; rel="canonical"
+/descargas/festival-technical-secretariat-checklist.pdf
+  Link: <https://musubigara.org/en/guides/festival-technical-secretariat/>; rel="canonical"

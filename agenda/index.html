@@ -18,16 +18,16 @@
   <meta property="og:title" content="Agenda de conciertos de nuestros artistas | Musubigara®">
   <meta property="og:description" content="Próximas fechas de Anne Etchegoyen, Amaia Riouspeyrous, The Last Hidden Fox y Kimu Txalaparta, verificadas en fuentes oficiales. Contratación: Musubigara®.">
   <meta property="og:url" content="https://musubigara.org/agenda/">
-  <meta property="og:image" content="https://musubigara.org/musubigara-og.png">
+  <meta property="og:image" content="https://musubigara.org/og/agenda-es.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="Musubigara®">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Agenda · Musubigara®">
   <meta property="og:locale" content="es_ES">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Agenda de conciertos de nuestros artistas | Musubigara®">
   <meta name="twitter:description" content="Próximas fechas de Anne Etchegoyen, Amaia Riouspeyrous, The Last Hidden Fox y Kimu Txalaparta, verificadas en fuentes oficiales. Contratación: Musubigara®.">
-  <meta name="twitter:image" content="https://musubigara.org/musubigara-og.png">
+  <meta name="twitter:image" content="https://musubigara.org/og/agenda-es.jpg">
 
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Musubigara®">
@@ -88,9 +88,7 @@
           "@id": "https://musubigara.org/artistas/amaia-riouspeyrous/#artista"
         },
         {
-          "@type": "MusicGroup",
-          "name": "The Last Hidden Fox",
-          "url": "https://thelasthiddenfox.eu/"
+          "@id": "https://musubigara.org/artistas/the-last-hidden-fox/#grupo"
         },
         {
           "@type": "MusicGroup",
@@ -101,7 +99,7 @@
       "publisher": {
         "@id": "https://musubigara.org/#musubigara"
       },
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-17",
       "breadcrumb": {
         "@id": "https://musubigara.org/agenda/#breadcrumb"
       }
@@ -889,12 +887,22 @@
     .ag-rel { display: block; margin-bottom: 8px; }
     .prose .ag-prep { color: var(--ink); }
     .ag-list { list-style: none; }
+    .ag-artist .ag-list { margin: 14px 0 10px; }
     .ag-list li { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 4px 18px; padding: 12px 0; border-top: 1px solid var(--line); font: 400 .82rem/1.6 var(--mono); color: var(--mute); }
     .ag-list time { color: var(--ink); }
     .ag-list strong { color: var(--ink); font-weight: 600; }
     .ag-list a { border-bottom: 1px solid currentColor; }
     .ag-list a:hover { color: var(--brand); }
     @media (max-width: 759px) { .ag-list li { grid-template-columns: 1fr; } }
+    /* Legibilidad en iPhone (OK de Ignacio, 15 dic 2026): el texto gris de
+       las secciones pasa de 11,8 px a 13 px solo en móvil (mismo tipo
+       IBM Plex Mono, mismo color; algo menos de espaciado). */
+    @media (max-width: 759px) {
+      .prose p, .track-items li, .dash-list li, .legal-doc p, .legal-doc li,
+      #contacto .acc-inner, #contacto .contact-item, #contacto .form-note,
+      .note-text, .proj-text, .rp-kpis li { font-size: .8125rem; letter-spacing: .04em; line-height: 1.6; }
+      .unit-lead, .thanks-doc .section-lead { font-size: .8125rem !important; }
+    }
   </style>
 </head>
 <body data-lang-body="es" data-page="unit" data-url-cult="/" class="no-js">
@@ -967,7 +975,7 @@
       <div class="cell unit-back"><a class="label" href="/">← Inicio</a></div>
     </div>
     <h1 class="sr-only" id="t-page">Agenda de conciertos de los artistas de Musubigara®: próximas fechas verificadas</h1>
-    <p class="hero-giant page-giant" id="heroGiant"><span class="es-body"><span class="ln"><span>Agenda</span></span></span></p>
+    <p class="hero-giant page-giant" id="heroGiant"><span class="es-body"><span class="ln"><span class="ws"><span class="wl"><span class="w" style="--w:0">Agenda</span></span></span></span></span></p>
     <div class="g rule sec-body">
       <div class="cell c-wide prose es-body">
         <p class="unit-lead rv">Las fechas de <span class="hl">los artistas con los que trabajamos</span>. Solo publicamos fechas comprobadas en fuentes oficiales: la web del artista o del recinto, la ticketera oficial o la agenda pública.</p>
@@ -999,7 +1007,10 @@
           <h3 class="ag-name">Amaia Riouspeyrous</h3>
           <span class="label ag-rel">Management compartido · Musubigara®</span>
           <p>Cantautora de Baja Navarra; folk-pop en euskera, disco Kabi goxo bat (2026).</p>
-          <p class="ag-prep">Próximas fechas en preparación · contrata en <a href="/#contacto">contacto</a>.</p>
+          <ul class="ag-list">
+            <li><time datetime="2027-01-31T17:00+01:00">31 de enero de 2027, 17:00 (hora local)</time><span><strong>Kabi goxo bat</strong> · con Haurrock de teloneros · Salle Municipale, Larressore / Larresoro (Lapurdi) (FR) · Organizan: Ote Lore y Haurrock · Entradas: sin enlace oficial publicado todavía · Fuente: <a href="https://www.eke.eus/fr/agenda/amaia-riouspeyrous-haurrock" rel="noopener" target="_blank">EKE, Instituto Cultural Vasco</a></span></li>
+          </ul>
+          <p>¿Quieres programarla? Escríbenos en <a href="/#contacto">contacto</a>.</p>
           <p><a href="/artistas/amaia-riouspeyrous/">Ficha para programadores</a></p>
         </div>
         <div class="ag-artist" id="the-last-hidden-fox">
@@ -1027,6 +1038,7 @@
       <div class="cell c-wide prose es-body">
         <h2 class="gl-h ag-name" id="h-recientes">Fechas recientes</h2>
         <ul class="ag-list">
+          <li><time datetime="2026-12-08">8 de diciembre de 2026</time><span><strong>Amaia Riouspeyrous</strong> · Kabi goxo bat · Durangoko Azoka, Ahotsenea Musika (Plateruena), Durango (ES) · Fuente: <a href="https://www.ahotsenea.eus/" rel="noopener" target="_blank">Ahotsenea</a></span></li>
           <li><time datetime="2026-12-04">4 de diciembre de 2026</time><span><strong>Anne Etchegoyen</strong> · KCANTÀ · Église Saint-Martin, Sara (Lapurdi) (FR) · Fuente: <a href="https://www.tourisme64.com/animation/sare/FMAAQU064V5CI6MR-concert-kcanta-la-diversite-des-langues-et-des-cultures/" rel="noopener" target="_blank">Tourisme 64</a></span></li>
           <li><time datetime="2026-12-03">3 de diciembre de 2026</time><span><strong>Anne Etchegoyen</strong> · KCANTÀ · Teatro Campos Elíseos, Bilbao (ES) · Fuente: <a href="https://www.teatrocampos.com/espectaculo/kcanta/" rel="noopener" target="_blank">Teatro Campos Elíseos</a></span></li>
           <li><time datetime="2026-11-28">28 de noviembre de 2026</time><span><strong>Anne Etchegoyen</strong> · Bidean · Eliza Zaharra, Azpeitia (ES) · Fuente: <a href="https://www.anne-etchegoyen.com/la-tournee-kcanta/" rel="noopener" target="_blank">anne-etchegoyen.com</a></span></li>
@@ -1046,7 +1058,7 @@
       <div class="cell c-num"><span class="label">[C]</span></div>
       <div class="cell c-wide prose es-body">
         <h2 class="gl-h ag-name" id="h-metodo">Cómo elaboramos esta agenda</h2>
-        <p>Revisamos las fuentes oficiales dos veces por semana. Cada fecha indica de dónde sale el dato; si una fecha no se puede comprobar, no se publica. Las fechas pasadas se mueven a «Fechas recientes». Última revisión: 12 de diciembre de 2026.</p>
+        <p>Revisamos las fuentes oficiales dos veces por semana. Cada fecha indica de dónde sale el dato; si una fecha no se puede comprobar, no se publica. Las fechas pasadas se mueven a «Fechas recientes». Última revisión: 17 de diciembre de 2026.</p>
         <p>¿Qué es un rider técnico o un caché? Consulta el <a href="/glosario/">glosario de gestión cultural</a>.</p>
       </div>
     </div>
