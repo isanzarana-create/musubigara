@@ -178,6 +178,21 @@ try {
   warnings.push(`inaxiocrm.netlify.app: no se pudo comprobar el registro de Supabase (${e.message})`);
 }
 
+/* Larre: los datos sensibles de voluntarios y preinscripción se cifran con DATOS_CLAVE (20 dic 2026).
+   /api/preinscripcion solo dice sí/no; sin la clave esos datos no se guardan en el almacén (aviso, no fallo). */
+try {
+  const r = await fetch('https://ultratraillarre.org/api/preinscripcion', { signal: AbortSignal.timeout(15000) });
+  const j = await r.json();
+  const larre = report['ultratraillarre.org'] || (report['ultratraillarre.org'] = { problems: [], warnings: [] });
+  larre.cifradoDatos = j.cifrado === true;
+  if (j.cifrado === false) {
+    const m = 'falta DATOS_CLAVE en Netlify: los datos sensibles de voluntarios y preinscripción no se cifran';
+    larre.warnings.push(m); warnings.push(`ultratraillarre.org: ${m}`);
+  }
+} catch (e) {
+  warnings.push(`ultratraillarre.org: no se pudo comprobar el cifrado de datos (${e.message})`);
+}
+
 console.log('Vigilancia de seguridad de las webs de Netlify\n');
 for (const [host, r] of Object.entries(report)) {
   console.log(`${r.problems.length ? '✗' : '✓'} ${host}  (certificado: ${r.certDays ?? '?'} días; páginas revisadas: ${r.paginas ?? 0})`);
@@ -185,6 +200,7 @@ for (const [host, r] of Object.entries(report)) {
   for (const w of r.warnings) console.log(`   · ${w}`);
 }
 const crmInfo = report['inaxiocrm.netlify.app'] || {};
+console.log(`\nCifrado de datos de Larre (DATOS_CLAVE): ${(report['ultratraillarre.org'] || {}).cifradoDatos === undefined ? 'no comprobado' : report['ultratraillarre.org'].cifradoDatos ? 'activo ✓' : 'SIN CLAVE (pendiente)'}`);
 console.log(`\nRegistro de cuentas nuevas en el Supabase del CRM: ${crmInfo.supabaseRegistroAbierto === undefined ? 'no comprobado' : crmInfo.supabaseRegistroAbierto ? 'ABIERTO (pendiente de cerrar)' : 'cerrado ✓'}`);
 for (const w of warnings.filter((x) => !Object.values(report).some((r) => r.warnings.some((y) => x.endsWith(y))))) console.log(`   · ${w}`);
 if (process.argv.includes('--json')) {
