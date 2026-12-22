@@ -30,8 +30,6 @@
 URL: https://musubigara.org/
 Idioma: es
 
-Musubigara®
-
 ### [01] Presentación
 
 Musubigara® es gestión cultural artesanal. Trabajamos en Euskadi y Navarra, en el resto de España y en proyectos culturales internacionales. Conocemos la creación desde dentro, y también la gestión que la hace posible.
@@ -40,9 +38,15 @@ Crear es solo el principio. Después hay que producir, financiar, contratar o bu
 
 Trabajamos con mimo, detalle y cercanía, de forma artesanal: sin fórmulas cerradas. Cuidamos cada proceso para que tu proyecto tenga recorrido.
 
-[02]
+### [02] Gestión Cultural
 
-### Gestión Cultural
+- 02.1 Ayuntamiento Programación cultural para ayuntamientos y casas de cultura
+
+- 02.2 Festival Organización de eventos culturales
+
+- 02.3 Artista Tu dossier artístico, listo para programar
+
+- Todo sobre gestión cultural
 
 ### [03] Cifras
 
@@ -77,30 +81,6 @@ Ayuntamiento de Vitoria-Gasteiz, Eusko Jaurlaritza – Gobierno Vasco, Euskadi B
 Más allá de los nombres, lo que más valoramos son los vínculos que se construyen cuando distintas personas trabajan para que la cultura llegue más lejos.
 
 ### [05] Trayectoria
-
-Una trayectoria que habla mejor que cualquier presentación.
-
-2023 · 2024 · 2025 · 2026
-
-- Semana de Música Antigua de Álava: producción.
-
-- Festival de Poetas en Mayo®: secretaría técnica y producción.
-
-Conciertos · promoción y organización
-
-- Ismael Serrano
-
-- Pedro Guerra
-
-- Rosana
-
-- Mikel Urdangarin
-
-- Y otros artistas.
-
-Coordinación · como parte de un equipo más amplio
-
-- Coordinación de artistas en el Zinemaldi de Donostia.
 
 - +1 M€ +1 millón de € en financiación obtenida
 
@@ -281,7 +261,7 @@ Programación estable, búsqueda de subvenciones y ayudas culturales en Euskadi,
 
 Protegemos lo creado, ocupándonos de la contratación, los derechos y la propiedad intelectual, y de la internacionalización de artistas y proyectos culturales.
 
-[08]
+[09]
 
 Cuéntanos tu proyecto
 
@@ -298,7 +278,7 @@ Arriba
 URL: https://musubigara.org/galeria/
 Idioma: es
 
-[06]
+[07]
 
 En directo desde Instagram
 
@@ -1946,8 +1926,6 @@ Arriba
 URL: https://musubigara.org/eu/
 Idioma: eu
 
-Musubigara®
-
 ### [01] Aurkezpena
 
 Musubigara® kultur kudeaketa artisaua da. Euskadin eta Nafarroan lan egiten dugu, baita Espainia osoan eta nazioarteko proiektuetan ere. Sorkuntza barrutik ezagutzen dugu, baita hura posible egiten duen kudeaketa ere.
@@ -1956,9 +1934,15 @@ Sortzea hasiera baino ez da. Ondoren ekoitzi, finantzatu, kontratatu edo agertok
 
 Lan egiten dugu arretaz, xehetasunez eta hurbiltasunez, modu artisauan: formula itxirik gabe. Prozesu bakoitza zaintzen dugu, zure proiektuak ibilbidea izan dezan.
 
-[02]
+### [02] Kultur Kudeaketa
 
-### Kultur Kudeaketa
+- 02.1 Udala Kultur programazioa udalentzat eta kultur etxeentzat
+
+- 02.2 Jaialdia Kultur ekitaldien antolaketa
+
+- 02.3 Artista Zure dosier artistikoa, programatzeko prest
+
+- Kultur kudeaketari buruzko guztia
 
 ### [03] Zenbakiak
 
@@ -1993,30 +1977,6 @@ Vitoria-Gasteizko Udala, Eusko Jaurlaritza, Euskadi Basque Country, Arabako Foru
 Izenetatik haratago, gehien baloratzen ditugunak sortzen diren loturak dira, pertsona desberdinek kultura urrutiago irits dadin lan egiten dutenean.
 
 ### [05] Ibilbidea
-
-Edozein aurkezpen baino hobeto hitz egiten duen ibilbidea.
-
-2023 · 2024 · 2025 · 2026
-
-- Arabako Antzinako Musikaren Astea: ekoizpena.
-
-- Poetas en Mayo® jaialdia: idazkaritza teknikoa eta ekoizpena.
-
-Kontzertuak · sustapena eta antolakuntza
-
-- Ismael Serrano
-
-- Pedro Guerra
-
-- Rosana
-
-- Mikel Urdangarin
-
-- Eta beste artista batzuk.
-
-Koordinazioa · talde zabalago baten parte gisa
-
-- Donostiako Zinemaldia: artisten koordinazioa.
 
 - +1 M€ +1 milioi euro lortutako finantzaketan
 
@@ -2197,7 +2157,7 @@ Programazio egonkorra, Euskadiko kultura diru-laguntzen bilaketa eta aholkularit
 
 Sortutakoa babesten dugu, kontratazioaz, eskubideez eta jabetza intelektualaz, eta artisten eta kultur proiektuen nazioartekotzeaz arduratuz.
 
-[08]
+[09]
 
 Kontatu zure proiektua
 
@@ -2214,7 +2174,7 @@ Gora
 URL: https://musubigara.org/eu/galeria/
 Idioma: eu
 
-[06]
+[07]
 
 Zuzenean Instagrametik
 
@@ -3862,8 +3822,6 @@ Gora
 URL: https://musubigara.org/en/
 Idioma: en
 
-Musubigara®
-
 ### [01] Introduction
 
 Musubigara® is artisan cultural management. We work across the Basque Country and Navarre, throughout Spain and on international projects. We know creation from the inside, and the management that makes it possible.
@@ -3872,9 +3830,15 @@ Creating is only the beginning. Then you have to produce, fund, contract or find
 
 We work with care, attention to detail and closeness, in a craft-made way: no rigid formulas. We look after every process so that your project has a future.
 
-[02]
+### [02] Cultural Management
 
-### Cultural Management
+- 02.1 Town council Cultural programming for councils and cultural centres
+
+- 02.2 Festival Cultural event organisation
+
+- 02.3 Artist Concerts, management and funding
+
+- All about cultural management
 
 ### [03] Figures
 
@@ -3909,30 +3873,6 @@ Vitoria-Gasteiz City Council, Eusko Jaurlaritza – Basque Government, Euskadi B
 Beyond the names, what we value most are the bonds that form when different people work to take culture further.
 
 ### [05] Track record
-
-A track record that speaks better than any presentation.
-
-2023 · 2024 · 2025 · 2026
-
-- Álava Early Music Week: production.
-
-- Poetas en Mayo® Festival: technical secretariat and production.
-
-Concerts · promotion and organisation
-
-- Ismael Serrano
-
-- Pedro Guerra
-
-- Rosana
-
-- Mikel Urdangarin
-
-- And other artists.
-
-Coordination · as part of a wider team
-
-- Artist coordination at Donostia's Zinemaldi (San Sebastián Film Festival).
 
 - +1 M€ +1 million euros in funding secured
 
@@ -4113,7 +4053,7 @@ Regular programming, cultural grants applications in the Basque Country, and leg
 
 We protect what is created, handling contracts, rights and intellectual property, and the internationalisation of artists and cultural projects.
 
-[08]
+[09]
 
 Tell us about your project
 
@@ -4130,7 +4070,7 @@ Back to top
 URL: https://musubigara.org/en/gallery/
 Idioma: en
 
-[06]
+[07]
 
 Live from Instagram
 

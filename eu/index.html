@@ -217,6 +217,7 @@
   <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/portada.css">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Musubigara®">
@@ -1115,15 +1116,9 @@
       <span class="logo-wordmark">MUSUBIGARA<span class="reg">®</span></span>
     </a>
     <nav class="nav" aria-label="Atalak">
-      <a href="#presentacion" data-spy="presentacion"><span class="idx">01</span>Aurkezpena</a>
-      <a href="/eu/kultur-kudeaketa/" data-spy="gestion"><span class="idx">02</span>Kultur Kudeaketa</a>
-      <a href="#cifras" data-spy="cifras"><span class="idx">03</span>Zenbakiak</a>
-      <a href="#colaboraciones" data-spy="colaboraciones"><span class="idx">04</span>Gugan konfiantza dutenak</a>
-      <a href="#trayectoria" data-spy="trayectoria"><span class="idx">05</span>Ibilbidea</a>
-      <a href="#proyectos" data-spy="proyectos"><span class="idx">06</span>Proiektuak</a>
-      <a href="/eu/galeria/" data-spy="imagenes"><span class="idx">07</span>Irudiak</a>
-      <a href="#equipo" data-spy="equipo"><span class="idx">08</span>Taldea</a>
-      <a href="#contacto" data-spy="contacto"><span class="idx">09</span>Kontaktua</a>
+      <span class="nav-group"><a href="/eu/kultur-kudeaketa/" data-spy="gestion">Kultur Kudeaketa</a><span class="nav-sub"><a href="/eu/kultur-programazioa-udalentzat/">Udala</a><a href="/eu/kultur-ekitaldien-antolaketa/">Jaialdia</a><a href="/eu/dosier-artistikoa/">Artista</a></span></span>
+      <a href="#proyectos" data-spy="proyectos">Proiektuak</a>
+      <a href="#contacto" data-spy="contacto">Kontaktua</a>
     </nav>
     <div class="topbar-tools">
       <div class="socials socials--top">
@@ -1149,7 +1144,12 @@
 <nav aria-hidden="true" aria-label="Aurkibidea" class="menu-panel" id="menuPanel">
   <ul class="menu-list">
     <li><a href="#presentacion"><span class="menu-num">01</span><span class="menu-title">Aurkezpena</span></a></li>
-    <li><a class="menu-unit menu-unit--cultura" href="/eu/kultur-kudeaketa/"><span class="menu-num">02</span><span class="menu-title">Kultur Kudeaketa</span></a></li>
+    <li><a class="menu-unit menu-unit--cultura" href="/eu/kultur-kudeaketa/"><span class="menu-num">02</span><span class="menu-title">Kultur Kudeaketa</span></a>
+      <ul class="menu-sub">
+        <li><a href="/eu/kultur-programazioa-udalentzat/"><span class="menu-title">Udala</span></a></li>
+        <li><a href="/eu/kultur-ekitaldien-antolaketa/"><span class="menu-title">Jaialdia</span></a></li>
+        <li><a href="/eu/dosier-artistikoa/"><span class="menu-title">Artista</span></a></li>
+      </ul></li>
     <li><a href="#cifras"><span class="menu-num">03</span><span class="menu-title">Zenbakiak</span></a></li>
     <li><a href="#colaboraciones"><span class="menu-num">04</span><span class="menu-title">Gugan konfiantza dutenak</span></a></li>
     <li><a href="#trayectoria"><span class="menu-num">05</span><span class="menu-title">Ibilbidea</span></a></li>
@@ -1167,18 +1167,14 @@
 
 <main id="top" tabindex="-1">
 
-  <!-- 00 · HERO -->
+  <!-- 00 · PORTADA «Cartel» (22 dic 2026): el nombre en filas que se cruzan. Estilos en portada.css, lógica en portada.js -->
+  <div id="film">
   <section class="band hero" id="inicio" aria-label="Hasiera">
     <div class="g rule hero-meta">
       <div class="cell c-coords"><span class="label" aria-hidden="true">42.8467° I · 2.6716° M</span></div>
     </div>
     <div class="hero-center" id="heroGiant">
-      <div class="hero-marquee">
-        <div class="hero-marquee-track">
-          <p class="hero-giant"><span class="eu-body">Musubigara<span class="reg">®</span></span></p>
-          <p class="hero-giant" aria-hidden="true"><span class="eu-body">Musubigara<span class="reg">®</span></span></p>
-        </div>
-      </div>
+      <div class="ct" aria-hidden="true"><p class="ct-r"><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span></p><p class="ct-r"><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span></p><p class="ct-r"><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span></p><p class="ct-r is-solid"><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span></p><p class="ct-r"><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span></p><p class="ct-r"><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span></p><p class="ct-r"><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span><span>Musubigara<sup>®</sup></span></p></div>
       <h1 class="sr-only">Kultur Kudeaketa Artisaua Euskadin eta Nafarroan, arretaz, xehetasunez eta begirada artisauaz</h1>
     </div>
     <div class="g rule hero-foot">
@@ -1190,9 +1186,10 @@
       </div>
     </div>
   </section>
+  </div>
 
   <!-- CINTA -->
-  <div class="band ticker" aria-hidden="true">
+  <div class="band ticker" id="indice" aria-hidden="true">
     <div class="ticker-track">
       <span class="ticker-item">Kultur kudeaketa <i>_</i> artisaua <i>_</i> </span>
       <span class="ticker-item">Kultur kudeaketa <i>_</i> artisaua <i>_</i> </span>
@@ -1229,29 +1226,36 @@
     </div>
   </section>
 
-  <!-- 02 · GESTIÓN CULTURAL (enlace a su página) -->
-  <section class="band band--ink sec" aria-labelledby="t-gestion" data-spy-target="gestion">
-    <a class="index-row rule" href="/eu/kultur-kudeaketa/">
-      <div class="cell c-num"><span class="label">[02]</span></div>
-      <h2 class="sec-title" id="t-gestion"><span>Kultur Kudeaketa</span></h2>
-      <div class="c-arrow" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7"><path d="M10 50h76M50 14l36 36-36 36"/></svg></div>
-    </a>
+  <!-- 02 · GESTIÓN CULTURAL: desplegable con sus tres subapartados (22 dic 2026). -->
+  <section class="band acc sec" id="gestion" data-spy-target="gestion">
+    <h2 class="acc-h">
+      <button class="g sec-head acc-btn" type="button" aria-expanded="false" aria-controls="p-gestion" id="b-gestion">
+        <span class="cell c-num"><span class="label">[02]</span></span>
+        <span class="sec-title"><span>Kultur Kudeaketa</span></span>
+        <span class="c-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </h2>
+    <div class="acc-panel" id="p-gestion" role="region" aria-labelledby="b-gestion">
+      <div class="acc-inner">
+      <div class="g rule sub-row">
+        <ul class="who-list">
+          <li><a class="who-link" href="/eu/kultur-programazioa-udalentzat/"><span class="who-n label">02.1</span><span class="who-k">Udala</span><span class="who-d">Kultur programazioa udalentzat eta kultur etxeentzat</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="19" y1="12" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+          <li><a class="who-link" href="/eu/kultur-ekitaldien-antolaketa/"><span class="who-n label">02.2</span><span class="who-k">Jaialdia</span><span class="who-d">Kultur ekitaldien antolaketa</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="19" y1="12" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+          <li><a class="who-link" href="/eu/dosier-artistikoa/"><span class="who-n label">02.3</span><span class="who-k">Artista</span><span class="who-d">Zure dosier artistikoa, programatzeko prest</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="19" y1="12" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+          <li class="who-all"><a class="mono" href="/eu/kultur-kudeaketa/">Kultur kudeaketari buruzko guztia <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="19" y1="12" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
+        </ul>
+        <div class="sub-photo" aria-hidden="true">
+          <img class="is-on" src="/fotos/ig-2026-10-29-K6u1CG.webp" width="900" height="900" loading="lazy" decoding="async" alt="">
+          <img src="/fotos/ig-2026-10-05-yNuHb1.webp" width="900" height="900" loading="lazy" decoding="async" alt="">
+          <img src="/proyectos/the-last-hidden-fox.webp" width="416" height="520" loading="lazy" decoding="async" alt="">
+        </div>
+      </div>
+      </div>
+    </div>
   </section>
 
-  <!-- ¿QUIÉN ERES? · accesos por público (13 dic 2026) -->
-  <nav class="band band--ink who" aria-labelledby="who-t">
-    <div class="g rule who-row">
-      <div class="cell c-num"><p class="label" id="who-t">Nor zara?</p></div>
-      <ul class="who-list">
-        <li class="rv"><a class="who-link" href="/eu/kultur-programazioa-udalentzat/"><span class="who-k">Udala edo kultur etxea</span><span class="who-d">Kultur programazioa udalentzat</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="19" y1="12" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
-        <li class="rv" style="--i:1"><a class="who-link" href="/eu/kultur-ekitaldien-antolaketa/"><span class="who-k">Jaialdia edo antolatzailea</span><span class="who-d">Kultur ekitaldien antolaketa</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="19" y1="12" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
-        <li class="rv" style="--i:2"><a class="who-link" href="/eu/dosier-artistikoa/"><span class="who-k">Artista edo taldea</span><span class="who-d">Zure dosier artistikoa, programatzeko prest</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="19" y1="12" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></li>
-      </ul>
-    </div>
-  </nav>
-
   <!-- 03 · CIFRAS -->
-  <section class="band acc band--ink sec" id="cifras" data-spy-target="cifras">
+  <section class="band acc sec" id="cifras" data-spy-target="cifras">
     <h2 class="acc-h">
       <button class="g sec-head acc-btn" type="button" aria-expanded="false" aria-controls="p-cifras" id="b-cifras">
         <span class="cell c-num"><span class="label">[03]</span></span>
@@ -1326,31 +1330,7 @@
     </h2>
     <div class="acc-panel" id="p-trayectoria" role="region" aria-labelledby="b-trayectoria">
       <div class="acc-inner">
-    <div class="g rule"><p class="cell label acc-note"><span class="hl">Edozein aurkezpen baino hobeto hitz egiten duen</span> ibilbidea.</p></div>
-    <div class="eu-body">
-      <div class="g rule track-row">
-        <p class="cell c-k label track-years">2023 · 2024 · 2025 · 2026</p>
-        <ul class="cell c-v track-items rv">
-          <li><span><strong><a href="https://ama-sma.kulturaraba.eus/es/" rel="noopener" target="_blank">Arabako Antzinako Musikaren Astea</a></strong>: ekoizpena.</span></li>
-          <li><span><strong><a href="https://poetasenmayo.com/es/" rel="noopener" target="_blank">Poetas en Mayo® jaialdia</a></strong>: idazkaritza teknikoa eta ekoizpena.</span></li>
-        </ul>
-      </div>
-      <div class="g rule track-row">
-        <p class="cell c-k label track-years">Kontzertuak · sustapena eta antolakuntza</p>
-        <ul class="cell c-v track-items rv">
-          <li><strong>Ismael Serrano</strong></li>
-          <li><strong>Pedro Guerra</strong></li>
-          <li><strong>Rosana</strong></li>
-          <li><strong>Mikel Urdangarin</strong></li>
-          <li>Eta beste artista batzuk.</li>
-        </ul>
-      </div>
-      <div class="g rule track-row">
-        <p class="cell c-k label track-years">Koordinazioa · talde zabalago baten parte gisa</p>
-        <ul class="cell c-v track-items rv">
-          <li><span><strong><a href="https://www.sansebastianfestival.com/es/" rel="noopener" target="_blank">Donostiako Zinemaldia</a></strong>: artisten koordinazioa.</span></li>
-        </ul>
-      </div>
+    <div class="es-body">
       <ul class="track-figs rule">
         <li class="rv"><span class="n"><span data-count="1" data-prefix="+">+1</span><small> M€</small></span><span class="t">+1 milioi euro lortutako finantzaketan</span></li>
         <li class="rv" style="--i:1"><span class="n" data-count="14000" data-prefix="+">+14.000</span><span class="t">ikusle</span></li>
@@ -1430,7 +1410,7 @@
   </section>
 
   <!-- 07 · IMÁGENES -->
-  <section class="band acc band--ink sec" id="imagenes" data-spy-target="imagenes">
+  <section class="band acc sec" id="imagenes" data-spy-target="imagenes">
     <h2 class="acc-h">
       <button class="g sec-head acc-btn" type="button" aria-expanded="false" aria-controls="p-imagenes" id="b-imagenes">
         <span class="cell c-num"><span class="label">[07]</span></span>
@@ -1440,6 +1420,7 @@
     </h2>
     <div class="acc-panel" id="p-imagenes" role="region" aria-labelledby="b-imagenes">
       <div class="acc-inner">
+    <div class="sheet rule" data-hint="Arrastatu argazkiak edozein norabidetan" aria-hidden="true" hidden></div>
     <div class="photo-strip rule">
 <!-- MUSUBI-HOME:EU:START -->
       <a href="/eu/galeria/" class="rv" tabindex="-1" aria-hidden="true"><div class="figure-photo"><img src="/fotos/ig-2026-12-03-dlsD6H.webp" srcset="/fotos/ig-2026-12-03-dlsD6H-400.webp 400w, /fotos/ig-2026-12-03-dlsD6H.webp 900w" sizes="(max-width:759px) 78vw, (max-width:1023px) 46vw, 23vw" width="900" height="900" loading="lazy" decoding="async" alt=""></div></a>
@@ -1732,5 +1713,6 @@
 </script>
 
 <script src="/titulos.js" defer></script>
+<script src="/portada.js" defer></script>
 </body>
 </html>

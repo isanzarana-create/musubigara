@@ -54,3 +54,88 @@ html body.is-ready .hero-giant .w,html body.no-js .hero-giant .w{transform:none}
   html body .hero-giant .wl + .wl{margin-top:-.02em}
 }
 @media (prefers-reduced-motion:reduce){html body .hero-giant .w{transform:none;transition:none}}
+
+/* =========================================================
+   02 Gestión Cultural agrupa Ayuntamiento, Festival y Artista (22 dic 2026)
+   Escritorio (≥1366 px): desplegable al pasar el ratón o al llegar con el
+   teclado; Escape lo cierra (titulos.js). Móvil y tableta: los tres van
+   sangrados dentro de 02 en el menú. Funciona sin JavaScript.
+   ========================================================= */
+html body .nav-group{position:relative;display:inline-flex}
+html body .nav-sub{position:absolute;top:100%;left:-14px;min-width:210px;padding-top:15px;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .35s cubic-bezier(.2,.7,.1,1),visibility 0s linear .35s}
+html body .nav-group:hover .nav-sub,html body .nav-group:focus-within .nav-sub{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .35s cubic-bezier(.2,.7,.1,1),visibility 0s}
+html body .nav-group.is-shut .nav-sub{visibility:hidden;opacity:0}
+html body .nav-sub a{display:block;padding:13px 14px;background:#F4EEE1;color:#15120F;border:1px solid #15120F;transition:background .2s}
+html body .nav-sub a + a{border-top:0}
+html body .nav-sub a::after{content:none}
+html body .nav-sub a:hover,html body .nav-sub a:focus-visible,html body .nav-sub a[aria-current]{background:#C21838;color:#F4EEE1}
+html body .nav-sub a:focus-visible{outline:2px solid #F4EEE1;outline-offset:-4px}
+html body .menu-panel{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}
+html body .menu-sub{list-style:none;margin:0 0 4px calc(14px + .64rem*1.6 + 12px);padding:0;border-left:1px solid #000}
+html body .menu-sub a{padding:7px 14px;min-height:0}
+html body .menu-sub a[aria-current]{color:#C21838}
+html body .menu-sub a[aria-current]:hover{color:#fff}
+@media (pointer:coarse),(max-width:1023px){html body .menu-sub a{padding-block:12px}}
+
+/* Pie: el contorno de MUSUBIGARA® ya no enseña los trazos internos de las letras */
+html body .footer-giant{color:#15120F;-webkit-text-stroke-width:2px;paint-order:stroke fill}
+@media (prefers-reduced-motion:reduce){html body .nav-sub{transition:none;transform:none}}
+
+/* Barra de escritorio con tres accesos (22 dic 2026): Gestión Cultural, Proyectos y Contacto.
+   Los nueve apartados están en el índice de la portada y en el menú de móvil. */
+html body .nav{gap:clamp(26px,2.6vw,44px)}
+
+/* Sin cuadrícula (22 dic 2026, Ignacio): fuera las líneas grises verticales de toda la web,
+   también las que separaban tarjetas. Quedan las horizontales que separan apartados. */
+html body .band,html body .band--ink{background-image:none}
+html body .svc-card,html body .who-card,html body .proj,html body .proj:last-child,html body .track-figs li{border-left:0;border-right:0}
+html body .hero-meta.rule,html body .hero-foot.rule{border-top:0}
+
+/* =========================================================
+   Índice compacto y fondo único (22 dic 2026, Ignacio)
+   Todos los títulos con el fondo arena de [01]; el negro queda solo en el pie.
+   Una línea por apartado: número, título y «+» a la misma altura, para que los
+   nueve quepan en una pantalla (64 px en escritorio, 54 px en móvil).
+   ========================================================= */
+html body .acc:not(.acc--faq) .acc-btn{align-items:center;min-height:64px}
+html body .acc:not(.acc--faq) .acc-btn .c-num{align-self:center;padding-block:0;grid-row:1}
+html body .acc:not(.acc--faq) .acc-btn .sec-title{font-size:clamp(1.6rem,2.7vw,2.5rem);line-height:1.1;padding-block:8px;grid-row:1}
+html body .acc:not(.acc--faq) .c-icon{width:22px;grid-row:1}
+html body .acc:not(.acc--faq) .c-icon i{height:2px;margin-top:-1px}
+@media (max-width:759px){
+  html body .acc:not(.acc--faq) .acc-btn{display:grid;grid-template-columns:58px minmax(0,1fr) 54px;min-height:54px}
+  html body .acc:not(.acc--faq) .acc-btn .c-num{grid-column:1;padding-right:0}
+  html body .acc:not(.acc--faq) .acc-btn .sec-title{grid-column:2;font-size:1.3rem;padding:6px 0}
+  html body .acc:not(.acc--faq) .c-icon{grid-column:3;width:18px}
+}
+html body .acc:not(.acc--faq) .acc-btn .sec-title > span{transform:none}   /* títulos siempre visibles, sin esperar al scroll */
+@media (min-width:760px) and (max-height:800px){html body .acc:not(.acc--faq) .acc-btn{min-height:60px}}
+/* Tarjetas «Para quién» y cifras, sin negro ni líneas verticales */
+html body .who-card{background:#EDE5D4;color:#15120F}
+html body .who-card .label,html body .who-card .prose p{color:var(--mute)}
+html body .who-card .prose a:hover{color:var(--brand)}
+html body .who-num{-webkit-text-stroke-color:rgba(21,18,15,.45)}
+html body .who-card:hover .who-num{-webkit-text-stroke-color:var(--brand);color:var(--brand)}
+html body .track-figs li:last-child{border-left:0}
+/* Franjas con flecha: mismo fondo y misma altura que el resto de títulos */
+html body .index-row .sec-title{font-size:clamp(1.6rem,2.7vw,2.5rem);line-height:1.1;padding-block:8px}
+html body .index-row{align-items:center}
+html body .index-row .c-num{padding-block:0;align-self:center}
+html body .index-row .c-arrow{background:none;color:inherit;min-height:64px}
+html body .index-row .c-arrow svg{width:30px}
+html body .index-row:hover{color:#F4EEE1}
+/* Títulos de sección que no se despliegan: igual que los demás */
+html body h2.sec-head,html body div.sec-head{align-items:center;min-height:64px}
+html body h2.sec-head .c-num,html body div.sec-head .c-num{align-self:center;padding-block:0}
+html body h2.sec-head .sec-title,html body div.sec-head .sec-title{font-size:clamp(1.6rem,2.7vw,2.5rem);line-height:1.1;padding-block:8px}
+@media (max-width:759px){
+  html body .ticker{margin-bottom:0}
+  html body .index-row,html body h2.sec-head,html body div.sec-head{display:grid;grid-template-columns:58px minmax(0,1fr) 54px;min-height:54px}
+  html body .index-row .c-num,html body h2.sec-head .c-num,html body div.sec-head .c-num{grid-column:1;grid-row:1;padding:0 0 0 var(--pad)}
+  html body .index-row .sec-title,html body h2.sec-head .sec-title,html body div.sec-head .sec-title{grid-column:2;grid-row:1;font-size:1.3rem;padding:6px 0}
+  html body .index-row .c-arrow{grid-column:3;grid-row:1;min-height:54px}
+  html body .index-row .c-arrow svg{width:22px}
+  html body .index-row .c-note{grid-column:2 / -1;grid-row:2;padding:0 var(--pad) 14px 0}
+}
+/* Con tres accesos la barra cabe también en portátiles pequeños; en tableta táctil sigue el menú */
+@media (min-width:1024px) and (max-width:1365px) and (hover:hover) and (pointer:fine){html body .nav{display:flex}html body .menu-toggle{display:none}html body .topbar-tools{margin-left:0}}

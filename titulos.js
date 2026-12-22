@@ -38,3 +38,12 @@
     cancelAnimationFrame(r); r = requestAnimationFrame(fit);
   });
 })();
+/* Desplegable de 02 en la cabecera (22 dic 2026): Escape lo cierra sin mover
+   el foco; vuelve a estar disponible al salir. */
+(() => {
+  const g = document.querySelector('.nav-group');
+  if (!g) return;
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') g.classList.add('is-shut'); });
+  g.addEventListener('pointerleave', () => g.classList.remove('is-shut'));
+  g.addEventListener('focusout', (e) => { if (!g.contains(e.relatedTarget)) g.classList.remove('is-shut'); });
+})();

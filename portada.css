@@ -1,0 +1,88 @@
+/* =========================================================
+   MUSUBIGARA® · Portada en movimiento (22 dic 2026)
+   1) Portada «Cartel»   2) Subapartados de [02]
+   3) Lámina de fotos [07] 4) Detalles del índice
+   Los selectores llevan «html body» para ganar al <style> de la página.
+   ========================================================= */
+
+/* ---------- 1) Portada «Cartel» ----------
+   El nombre en filas que se cruzan. --s es el tamaño de letra: portada.js lo
+   ajusta para que quepa un número impar y exacto de filas entre la línea de
+   arriba y el lema de abajo, sin ninguna cortada. */
+html body #film .hero { position: relative; min-height: 0; height: 100vh; height: 100svh; }
+html body #film .hero-center { position: relative; padding: 0; overflow: hidden; }
+html body #film .hero .rv { opacity: 1; transform: none; }   /* visible desde la carga */
+#indice { scroll-margin-top: var(--hd); }
+.ct { --s: 15.5vw; position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; user-select: none; -webkit-user-select: none; }
+.ct-r { flex: none; display: flex; width: max-content; will-change: transform; white-space: nowrap;
+  font: 500 var(--s)/.86 var(--sans); letter-spacing: -.05em; text-transform: uppercase;
+  color: var(--paper); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+.ct-r.is-solid { color: var(--ink); -webkit-text-stroke: 0; }
+.ct-r span { padding-right: .22em; }
+.ct-r sup { color: var(--ink); -webkit-text-stroke: 0; font-size: .3em; vertical-align: 1.35em; line-height: 0; letter-spacing: 0; }
+.ct-r:nth-child(even) { transform: translateX(-30vw); }
+@media (max-width: 759px) { .ct { --s: 26vw; } .ct-r { -webkit-text-stroke-width: 1.5px; } }
+/* la portada llena la pantalla: ya no hace falta el hueco que evitaba que asomase [01] */
+@media (max-width: 759px), (pointer: coarse) and (max-width: 1023px), (pointer: coarse) and (max-height: 600px) {
+  html body .ticker { margin-bottom: 0; }
+}
+
+/* ---------- 2) Subapartados de [02] ---------- */
+.sub-row { align-items: stretch; }
+html body .sub-row .who-list { grid-column: 2 / 6; display: flex; flex-direction: column; }
+html body .sub-row .who-link { grid-template-columns: 4.6em minmax(0, 1fr) auto; min-height: 84px; }
+.who-n { grid-column: 1; grid-row: 1 / 3; align-self: center; transition: color .35s; }
+html body .sub-row .who-k { grid-column: 2; font-size: clamp(1.45rem, 2.7vw, 2.6rem); }
+html body .sub-row .who-d { grid-column: 2; }
+html body .sub-row .who-link svg { grid-column: 3; }
+html body .sub-row .who-link:hover .who-n, html body .sub-row .who-link:focus-visible .who-n, html body .sub-row .who-link:active .who-n { color: var(--paper); }
+.who-all { margin-top: auto; }
+.who-all a { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding-inline: var(--pad); transition: color .25s; }
+.who-all a:hover { color: var(--brand); }
+.who-all svg { width: 18px; height: 18px; transition: transform .5s var(--ease); }
+.who-all a:hover svg { transform: translateX(5px); }
+.sub-photo { grid-column: 6 / -1; position: relative; overflow: hidden; min-height: 340px; }
+.sub-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); transform: scale(1.1); z-index: 1; }
+.sub-photo img.was-on { clip-path: none; transform: none; z-index: 0; }
+.sub-photo img.is-on { clip-path: inset(0); transform: none; z-index: 2; transition: clip-path .7s var(--ease), transform 1.1s var(--ease); }
+@media (max-width: 1023px) { html body .sub-row .who-list { grid-column: 2 / -1; } .sub-photo { display: none; } }
+@media (max-width: 759px) {
+  html body .sub-row .who-list { grid-column: 1 / -1; }
+  html body .sub-row .who-link { grid-template-columns: 3.4em minmax(0, 1fr) auto; min-height: 72px; }
+  html body .sub-row .who-k { font-size: 1.06rem; letter-spacing: -.02em; }
+  html body .sub-row .who-d { font-size: .8125rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sub-photo img.is-on { transition: none; } }
+
+/* sobre fondo arena */
+html body .who-link { color: var(--ink); }
+html body .who-link .who-d { color: var(--mute); }
+html body .who-list li + li, html body .fig-grid li { border-top-color: var(--line); }
+html body .fig-grid .t { color: var(--mute); }
+html body .who-link:hover, html body .who-link:focus-visible, html body .who-link:active,
+html body .who-link:hover .who-d, html body .who-link:focus-visible .who-d, html body .who-link:active .who-d { color: var(--paper); }
+
+/* ---------- 3) Lámina de fotos [07] ---------- */
+.sheet { position: relative; height: clamp(460px, 74vh, 760px); overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.sheet.is-drag { cursor: grabbing; }
+.sheet-t { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--ink-2); will-change: transform; }
+.sheet-t img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform .8s var(--ease); }
+.sheet-t:hover img { transform: scale(1.05); }
+.sheet-hint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 12px 16px; background: var(--brand); color: var(--paper); pointer-events: none; white-space: nowrap; transition: opacity .4s; }
+.sheet.is-used .sheet-hint { opacity: 0; }
+.sheet[hidden] { display: none; }
+.sheet:not([hidden]) + .photo-strip { display: none; }
+
+/* ---------- 4) Índice: el título avanza un paso al apuntarlo ---------- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html body .acc-btn .sec-title > span { transition: transform .7s var(--ease); }
+  html body .acc-btn.is-in:hover .sec-title > span { transform: translateX(.16em); }
+}
+@media (hover: hover) { html body .acc-btn:hover .c-num .label { color: var(--brand); } }
+
+/* ---------- 5) Ajustes de alto ---------- */
+html body .track-figs li { min-height: 0; padding-block: calc(var(--pad) * 1.2); gap: 14px; justify-content: flex-start; }
+html body .fig-grid li { min-height: 0; gap: 10px; justify-content: flex-start; }
+/* En la portada sobra el botón flotante: tapaba textos o los «+», y [09] Contacto está siempre a un toque */
+html body .float-cta { display: none; }
+html body .hero-cta .btn-block{white-space:nowrap;width:max-content;margin-left:auto}
