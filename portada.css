@@ -22,6 +22,12 @@ html body #film .hero .rv { opacity: 1; transform: none; }   /* visible desde la
 .ct-r sup { color: var(--ink); -webkit-text-stroke: 0; font-size: .3em; vertical-align: 1.35em; line-height: 0; letter-spacing: 0; }
 .ct-r:nth-child(even) { transform: translateX(-30vw); }
 @media (max-width: 759px) { .ct { --s: 26vw; } .ct-r { -webkit-text-stroke-width: 1.5px; } }
+/* Móvil táctil: la portada llega hasta el borde de abajo, también por detrás de la barra
+   flotante de Safari (iOS 26), que 100svh descuenta y 100lvh no siempre cubre: de ahí los
+   60 px de más. El lema se queda por encima de la barra; la cinta y [01] quedan fuera. */
+@media (pointer: coarse) and (max-width: 759px), (pointer: coarse) and (max-height: 600px) {
+  html body #film .hero { height: calc(100lvh + 60px); padding-bottom: calc(100lvh - 100svh + 60px); }
+}
 /* la portada llena la pantalla: ya no hace falta el hueco que evitaba que asomase [01] */
 @media (max-width: 759px), (pointer: coarse) and (max-width: 1023px), (pointer: coarse) and (max-height: 600px) {
   html body .ticker { margin-bottom: 0; }

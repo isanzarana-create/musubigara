@@ -57,6 +57,37 @@
     new IntersectionObserver(([e]) => rows.forEach((a) => (e.isIntersecting ? a.play() : a.pause()))).observe(film);
   }
 
+  /* ---------- Cifras: cuentan desde cero cada vez que se abre su apartado ----------
+     El contador de la página cuenta una sola vez y, en Safari, podía gastarse con el
+     apartado aún cerrado. Aquí arranca al abrir y cuando la cifra está a la vista.
+     También con «reducir movimiento»: cambia el número, no se desplaza nada. */
+  const lang = document.documentElement.lang === 'en' ? 'en-GB' : 'es-ES';   /* en euskera, punto de millar como en castellano */
+  document.querySelectorAll('.acc').forEach((sec) => {
+    const nums = [...sec.querySelectorAll('[data-count]')];
+    if (!nums.length) return;
+    let open = false, turn = 0;
+    nums.forEach((n) => { n.dataset.counted = '1'; });   /* desactiva el contador de la página */
+    const show = (n, v) => { n.textContent = (n.dataset.prefix || '') + v.toLocaleString(lang, { useGrouping: 'always' }); };
+    const run = (n, wait) => {
+      const to = +n.dataset.count, mine = turn, dur = to > 100 ? 1700 : 1200, t0 = performance.now() + wait;
+      const step = (now) => {
+        if (mine !== turn) return;
+        const t = Math.min(1, Math.max(0, (now - t0) / dur));
+        show(n, Math.round(to * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting && open).forEach((e, i) => { io.unobserve(e.target); run(e.target, i * 90); }));
+    new MutationObserver(() => {
+      const now = sec.classList.contains('is-open');
+      if (now === open) return;
+      open = now; turn++; io.disconnect();
+      nums.forEach((n) => show(n, open ? 0 : +n.dataset.count));
+      if (open) { const mine = turn; setTimeout(() => { if (mine === turn) nums.forEach((n) => io.observe(n)); }, 380); }
+    }).observe(sec, { attributes: true, attributeFilter: ['class'] });
+  });
+
   /* ---------- 2) [02]: la foto cambia con el subapartado apuntado ---------- */
   const shots = [...document.querySelectorAll('.sub-photo img')];
   document.querySelectorAll('.sub-row .who-link').forEach((a, i) => {
