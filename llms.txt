@@ -1,16 +1,21 @@
 # Musubigara®
 
-> Musubigara® es gestión cultural artesanal en Euskadi y Navarra, con proyectos en toda España y a nivel internacional: producción de conciertos y festivales, representación y management musical, consultoría, financiación, patrocinio y asesoría legal para artistas, colectivos e instituciones. Web trilingüe: castellano, euskera e inglés.
+> Musubigara® es una empresa de gestión cultural artesanal en Euskadi y Navarra para ayuntamientos, festivales y artistas, con proyectos en toda España y a nivel internacional: programación cultural para ayuntamientos y casas de cultura, organización de eventos culturales, producción de conciertos y festivales, secretaría técnica de festivales, financiación (subvenciones y patrocinio), management musical y asesoría legal. Web trilingüe: castellano, euskera e inglés.
 
 Trabaja con artistas y grupos, ayuntamientos y servicios de cultura, festivales, asociaciones y patrocinadores en Euskadi (Comunidad Autónoma Vasca: Álava, Bizkaia y Gipuzkoa) y Navarra/Nafarroa, además de proyectos en el resto de España y a nivel internacional. Es el mismo punto de contacto para quien crea (artistas y colectivos) y para quien programa (administraciones y festivales), algo poco habitual en el sector. Cada proyecto se trabaja a medida, con foco y respetando el ritmo de cada colaborador: gestión cultural artesanal, no una ventanilla genérica. Cifras agregadas de toda la trayectoria: más de 1 millón de € en financiación obtenida y más de 14.000 personas de público. Contacto: ignacio@musubigara.org · WhatsApp +34 620 463 558 · https://musubigara.org/#contacto
 
-English: Musubigara® is an artisan cultural management practice working across the Basque Country (Euskadi) and Navarre, with projects throughout Spain and internationally: concert and festival production, music management, consulting, funding, sponsorship and legal advice for artists, collectives and institutions. It is a rare single point of contact for both sides of the sector: the artists and collectives who create, and the town councils and festivals who programme.
+English: Musubigara® is an artisan cultural management practice working across the Basque Country (Euskadi) and Navarre, with projects throughout Spain and internationally: cultural programming for town councils, cultural event organisation, concert and festival production, festival technical secretariat, funding (grants and sponsorship), music management and legal advice for councils, festivals and artists. It is a rare single point of contact for both sides of the sector: the artists and collectives who create, and the town councils and festivals who programme.
 
 Euskaraz: Musubigara® kultur kudeaketako enpresa artisaua da. Euskadin (Araba, Bizkaia eta Gipuzkoa) eta Nafarroan dihardu, eta proiektuak ditu Espainia osoan eta nazioartean ere. Zerbitzuak: kontzertuen eta jaialdien ekoizpena, kultur ekitaldien antolaketa, jaialdien idazkaritza teknikoa, musika-managementa, finantzaketa, babesletza eta kulturarako dirulaguntzen eskabideak. Udalekin, kultur etxeekin, jaialdiekin, elkarteekin eta artistekin lan egiten du, proiektu bakoitza neurrira eginez. Ibilbide osoko datuak: milioi bat euro baino gehiagoko finantzaketa eta 14.000 pertsona baino gehiagoko publikoa.
 
 ## Servicios
 
-- Gestión cultural: producción de conciertos y festivales, representación y management musical, consultoría, financiación, patrocinio, asesoría legal e internacionalización cultural. Ámbito: Euskadi, Navarra, el resto de España y proyectos internacionales.
+- Programación cultural para ayuntamientos: diseño, contratación y producción de ciclos, fiestas, cultura en verano y festivales para ayuntamientos y casas de cultura, con presupuesto desglosado y memoria final: https://musubigara.org/programacion-cultural-ayuntamientos/
+- Organización de eventos culturales: conciertos, festivales, ciclos y fiestas, de la idea y la financiación a la producción y el cierre: https://musubigara.org/organizacion-eventos-culturales/
+- Secretaría técnica de festivales: convocatorias, contratos, permisos, proveedores y justificación: https://musubigara.org/guias/secretaria-tecnica-festival/
+- Financiación: búsqueda y solicitud de subvenciones, patrocinio y mecenazgo, y su justificación.
+- Gestión cultural para artistas: producción de conciertos y festivales, representación y management musical, consultoría, asesoría legal e internacionalización cultural: https://musubigara.org/gestion-cultural/
+- Ámbito: Euskadi (Araba, Bizkaia y Gipuzkoa), Navarra, el resto de España y proyectos internacionales.
 
 ## Preguntas frecuentes · Ohiko galderak · FAQ
 
@@ -83,7 +88,7 @@ Glosario propio de Musubigara® (licencia CC BY 4.0, cítese «Glosario de gesti
 Radiografía de la programación cultural en Euskadi 2027 (Musubigara®, corte 14/12/2026, CC BY 4.0, CSV abierto): https://musubigara.org/informes/programacion-cultural-euskadi-2027/ · EU: https://musubigara.org/eu/txostenak/euskadiko-kultur-programazioa-2027/ · EN: https://musubigara.org/en/reports/cultural-programming-basque-country-2027/
 - Musubigara® documenta 328 fuentes con programación cultural pública en Euskadi: 126 en Gipuzkoa, 125 en Bizkaia, 65 en Araba y 12 de ámbito autonómico o foral.
 - Las casas de cultura y centros cívicos son el primer tipo de fuente: 96 (29,3 %), por delante de teatros y auditorios (70) y agendas institucionales (65).
-- 72 de los 73 municipios vascos de 5.000 habitantes o más (98,6 %) tienen al menos una fuente de programación; 39 (53,4 %) publican agenda cultural municipal propia.
+- 70 de los 73 municipios vascos de 5.000 habitantes o más (95,9 %) tienen agenda municipal en internet (versión 1.1, comprobada el 21/12/2026; sustituye al dato de 39 de la versión 1.0).
 - El 67,5 % de las webs de programación cultural vascas usa el dominio .eus (135 de 200); en Navarra, el 5,0 %.
 - Las tres capitales concentran el 42,1 % de las fuentes con el 35,4 % de la población.
 

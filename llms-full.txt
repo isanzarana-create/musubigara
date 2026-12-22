@@ -489,6 +489,9 @@ Te respondemos en 24–48 h. Sin compromiso.
 
 ### [E] Preguntas frecuentes
 
+¿Quién organiza los eventos culturales en Euskadi?
+En Euskadi organizan eventos culturales los ayuntamientos y las casas de cultura, las diputaciones forales, el Gobierno Vasco y las asociaciones y fundaciones culturales, a menudo con el apoyo de una empresa privada de gestión cultural. Musubigara® es una empresa de gestión cultural con sede en Vitoria-Gasteiz que organiza conciertos, festivales, ciclos y fiestas en Araba, Bizkaia, Gipuzkoa y Navarra para ayuntamientos, festivales y artistas, de la idea y la financiación a la producción y el cierre.
+
 ¿Con cuánta antelación conviene empezar a organizar un evento cultural?
 Depende del formato. Un concierto puntual puede prepararse en pocas semanas, pero un festival o un ciclo con financiación pública conviene plantearlo con varios meses de margen, porque las convocatorias de ayudas tienen plazos fijos.
 
@@ -593,7 +596,7 @@ Cerrar el cartel con meses de margen da más opciones: más fechas libres, viaje
 
 La decisión es siempre del ayuntamiento. La titularidad, los criterios y la última palabra son municipales. El servicio se contrata según la normativa de contratos del sector público —contrato menor o licitación, en función del importe y la duración— y es el área de contratación quien define la vía. Nosotros aportamos la propuesta técnica y el presupuesto desglosado que hagan falta.
 
-Según nuestra Radiografía de la programación cultural en Euskadi 2027, 72 de los 73 municipios vascos de 5.000 habitantes o más tienen al menos una fuente de programación documentada, pero solo 39 publican una agenda cultural municipal propia. Ahí también ayudamos: una programación que no se cuenta bien no llega.
+Según nuestra Radiografía de la programación cultural en Euskadi 2027, 70 de los 73 municipios vascos de 5.000 habitantes o más tienen agenda municipal en internet. Estar ya no basta: también ayudamos a contarla, porque una programación que no se cuenta bien no llega.
 
 Tenemos la base en Vitoria-Gasteiz y trabajamos para ayuntamientos, casas de cultura y entidades públicas de todo el País Vasco —Araba, Bizkaia y Gipuzkoa — y de Navarra, tanto en municipios grandes como en pueblos pequeños.
 
@@ -861,7 +864,7 @@ Web oficial · kimutxalaparta.org
 
 ### Cómo elaboramos esta agenda
 
-Revisamos las fuentes oficiales dos veces por semana. Cada fecha indica de dónde sale el dato; si una fecha no se puede comprobar, no se publica. Las fechas pasadas se mueven a «Fechas recientes». Última revisión: 17 de diciembre de 2026.
+Revisamos las fuentes oficiales dos veces por semana. Cada fecha indica de dónde sale el dato; si una fecha no se puede comprobar, no se publica. Las fechas pasadas se mueven a «Fechas recientes». Última revisión: 21 de diciembre de 2026.
 
 ¿Qué es un rider técnico o un caché? Consulta el glosario de gestión cultural.
 
@@ -1611,13 +1614,13 @@ Corte de datos: 14 de diciembre de 2026. Licencia CC BY 4.0: puedes reutilizar l
 
 - Las casas de cultura y los centros cívicos son el primer tipo de fuente: 96 (29,3 %), por delante de teatros y auditorios (70; 21,3 %) y de las agendas institucionales (65; 19,8 %).
 
-- 72 de los 73 municipios vascos de 5.000 habitantes o más (98,6 %) tienen al menos una fuente de programación documentada, y 39 (53,4 %) publican una agenda cultural municipal propia.
+- 70 de los 73 municipios vascos de 5.000 habitantes o más (95,9 %) tienen agenda municipal en internet, y los 73 cuentan con al menos una fuente de programación localizada.
 
 - El 67,5 % de las webs de programación cultural vascas usa el dominio.eus (135 de 200 webs), frente al 5,0 % en Navarra y ninguna en las demás comunidades analizadas.
 
 - Las tres capitales (Vitoria-Gasteiz, Bilbao y Donostia / San Sebastián) concentran el 42,1 % de las fuentes con el 35,4 % de la población.
 
-- Solo 19 de las 328 fuentes (5,8 %) venden entradas directamente; el resto publica la programación y enlaza a una ticketera externa.
+- Solo 19 de las 328 fuentes (5,8 %) venden entradas directamente; el resto publica la agenda o enlaza a la venta en otra web.
 
 - Frente a la media de otras 16 comunidades, Euskadi tiene más peso de museos y centros de arte (6,7 % frente a 2,8 %) y de agendas institucionales (19,8 % frente a 17,1 %), y menos de festivales (9,1 % frente a 13,2 %).
 
@@ -1679,19 +1682,19 @@ Euskadi 14,7
 
 Territorio Fuentes Habitantes (Eustat 2026) Fuentes por 100.000 hab. Municipios ≥5.000 hab. Con alguna fuente Con agenda municipal
 
-Araba 65 339.986 19,1 4 4 (100,0 %) 2 (50,0 %)
+Araba 65 339.986 19,1 4 4 (100,0 %) 4 (100,0 %)
 
-Bizkaia 125 1.161.098 10,8 35 34 (97,1 %) 20 (57,1 %)
+Bizkaia 125 1.161.098 10,8 35 35 (100,0 %) 32 (91,4 %)
 
-Gipuzkoa 126 726.975 17,3 34 34 (100,0 %) 17 (50,0 %)
+Gipuzkoa 126 726.975 17,3 34 34 (100,0 %) 34 (100,0 %)
 
-Euskadi* 328 2.228.059 14,7 73 72 (98,6 %) 39 (53,4 %)
+Euskadi* 328 2.228.059 14,7 73 73 (100,0 %) 70 (95,9 %)
 
 * Incluye 12 fuentes de ámbito autonómico o foral.
 
 La densidad de Bizkaia (10,8 por 100.000 hab.) es menor que la de Araba (19,1) y Gipuzkoa (17,3), en parte por cobertura: el Ayuntamiento de Bilbao gestiona una red de 25 centros municipales y la base solo recoge 3 con ficha propia (los demás publican en la agenda municipal de distritos). Lo revisaremos en la próxima actualización trimestral.
 
-Municipio de 5.000 habitantes o más sin ninguna fuente documentada: Urduliz.
+Balmaseda, Berango y Muskiz tienen sección de agenda en su web municipal, pero no mostraba actos al comprobarla el 21/12/2026.
 
 ### [D] Comparativa con otras comunidades
 
@@ -1747,11 +1750,15 @@ Indicador del euskera. Medimos si la web usa el dominio.eus. Es una señal objet
 
 Limitaciones. La cobertura depende de la profundidad del rastreo en cada territorio y comunidad. 31 fuentes vascas están pendientes de verificar o no respondieron al comprobarlas. Las cifras describen el ecosistema documentado, no el universo completo.
 
-Actualización. Versión 1.0. Se actualizará cada trimestre; la fecha de corte figura siempre en la página y en el CSV.
+Agendas municipales. Cuenta como agenda municipal la página del ayuntamiento, o de su servicio o equipamiento municipal de cultura, que publica actos con fecha. De las 70 localizadas, 35 se comprobaron en vivo el 21/12/2026 y 35 proceden de la base de datos (corte del 14/12/2026). Este indicador no modifica el recuento de 328 fuentes.
+
+Actualización. Versión 1.1 (22/12/2026). Corrige el indicador de agenda municipal: la versión 1.0 daba 39 municipios porque solo sumaba las fichas catalogadas como agenda en la base, y dejaba fuera agendas que sí existen. Se actualizará cada trimestre; la fecha de corte figura siempre en la página y en el CSV.
 
 ### [F] Descarga, licencia y cita
 
 Descargar el CSV (328 fuentes, UTF-8)
+
+Descargar el CSV de agendas municipales (73 municipios, UTF-8)
 
 El CSV incluye, para cada fuente: nombre, web, tipo, grupo, territorio, municipio, si vende entradas y estado de verificación de la web.
 
@@ -1769,7 +1776,7 @@ Te respondemos en 24–48 h. Sin compromiso.
 Musubigara® documenta 328 fuentes con programación cultural pública (corte del 14/12/2026), de las que 96 son casas de cultura y centros cívicos y 70 teatros y auditorios. Es el ecosistema documentado, no un censo oficial.
 
 ¿Qué municipios vascos tienen agenda cultural propia?
-De los 73 municipios de 5.000 habitantes o más, 39 publican una agenda cultural municipal y 72 tienen al menos una fuente de programación (casa de cultura, teatro o agenda).
+De los 73 municipios de 5.000 habitantes o más, 70 tienen agenda municipal en internet. La lista completa, con el enlace a cada agenda, está en el CSV de agendas municipales.
 
 ¿Puedo usar estos datos?
 Sí. Cifras y CSV están bajo licencia CC BY 4.0: puedes reutilizarlos, también con fines comerciales, citando a Musubigara® y enlazando esta página.
@@ -2328,6 +2335,9 @@ Kontatu zure ekitaldia
 
 ### [E] Ohiko galderak
 
+Nork antolatzen ditu kultur ekitaldiak Euskadin?
+Euskadin kultur ekitaldiak udalek eta kultur etxeek, foru aldundiek, Eusko Jaurlaritzak eta kultur elkarteek eta fundazioek antolatzen dituzte, askotan kultur kudeaketako enpresa pribatu baten laguntzaz. Musubigara® Gasteizen egoitza duen kultur kudeaketako enpresa da. Araban, Bizkaian, Gipuzkoan eta Nafarroan kontzertuak, jaialdiak, zikloak eta herri-jaiak antolatzen ditu udalentzat, jaialdientzat eta artistentzat, ideiatik eta finantzaketatik ekoizpeneraino eta itxieraraino.
+
 Zenbateko aurrerapenarekin komeni da kultur ekitaldi bat antolatzen hastea?
 Formatuaren araberakoa da. Kontzertu bakar bat aste gutxitan presta daiteke, baina finantzaketa publikoa duen jaialdi edo ziklo bat hilabete batzuk lehenago planteatzea komeni da, laguntza-deialdiek epe finkoak izaten baitituzte.
 
@@ -2432,7 +2442,7 @@ Kartela hilabete batzuk lehenago ixteak aukera gehiago ematen ditu: data libre g
 
 Erabakia udalarena da beti. Titulartasuna, irizpideak eta azken hitza udalari dagozkio. Zerbitzua sektore publikoko kontratuen araudiaren arabera kontratatzen da —kontratu txikia edo lizitazioa, zenbatekoaren eta iraupenaren arabera—, eta udaleko kontratazio-arloak zehazten du bidea. Guk behar diren proposamen teknikoa eta aurrekontu xehatua prestatzen ditugu.
 
-Gure Euskadiko kultur programazioaren erradiografia 2027 txostenaren arabera, 5.000 biztanle edo gehiagoko 73 udalerrietatik 72k gutxienez programazio-iturri dokumentatu bat dute, baina 39k bakarrik argitaratzen dute udal kultur agenda propioa. Horretan ere laguntzen dugu: ondo kontatzen ez den programazioa ez da publikoarengana iristen.
+Gure Euskadiko kultur programazioaren erradiografia 2027 txostenaren arabera, 5.000 biztanle edo gehiagoko 73 udalerrietatik 70ek udal-agenda dute interneten. Hor egotea ez da nahikoa: programazioa ondo kontatzen ere laguntzen dugu, ondo kontatzen ez dena ez baita publikoarengana iristen.
 
 Gasteizen dugu egoitza, eta Euskadi osoko —Araba, Bizkaia eta Gipuzkoa — eta Nafarroako udal, kultur etxe eta erakunde publikoentzat egiten dugu lan, udalerri handietan zein herri txikietan.
 
@@ -2700,7 +2710,7 @@ Webgune ofiziala · kimutxalaparta.org
 
 ### Nola egiten dugun agenda hau
 
-Iturri ofizialak astean bitan berrikusten ditugu. Data bakoitzak datua nondik datorren adierazten du; data bat egiaztatu ezin bada, ez da argitaratzen. Iragandako datak «Azken datak» atalera pasatzen dira. Azken berrikuspena: 2026ko abenduaren 17a.
+Iturri ofizialak astean bitan berrikusten ditugu. Data bakoitzak datua nondik datorren adierazten du; data bat egiaztatu ezin bada, ez da argitaratzen. Iragandako datak «Azken datak» atalera pasatzen dira. Azken berrikuspena: 2026ko abenduaren 21a.
 
 Zer da rider teknikoa edo artistaren ordainsaria? Begiratu kultur kudeaketako glosarioa.
 
@@ -3520,13 +3530,13 @@ Datuen ebakia: 2026ko abenduaren 14a. CC BY 4.0 lizentzia: zifrak eta CSVa berre
 
 - Kultur etxeak eta gizarte-etxeak dira iturri mota nagusia: 96 (% 29,3), antzoki eta auditorioen (70; % 21,3) eta erakundeen agenden (65; % 19,8) aurretik.
 
-- 5.000 biztanle edo gehiagoko 73 udalerrietatik 72k (% 98,6) gutxienez programazio-iturri bat dute dokumentatuta, eta 39k (% 53,4) udal kultur agenda propioa argitaratzen dute.
+- 5.000 biztanle edo gehiagoko 73 udalerrietatik 70ek (% 95,9) udal-agenda dute interneten, eta 73ek gutxienez programazio-iturri bat dute.
 
 - Euskal kultur programazio-weben % 67,5.eus domeinukoak dira (200 webetatik 135); Nafarroan, % 5,0, eta aztertutako gainerako erkidegoetan, bat ere ez.
 
 - Hiru hiriburuek (Vitoria-Gasteiz, Bilbo eta Donostia) iturrien % 42,1 biltzen dute, eta biztanleriaren % 35,4 dute.
 
-- 328 iturrietatik 19k (% 5,8) bakarrik saltzen dituzte sarrerak zuzenean; gainerakoek programazioa argitaratu eta kanpoko sarrera-saltzaile batera bideratzen dute.
+- 328 iturrietatik 19k (% 5,8) bakarrik saltzen dituzte sarrerak zuzenean; gainerakoek agenda argitaratzen dute, edo beste webgune bateko salmentara bideratzen dute.
 
 - Beste 16 erkidegoren batez bestekoarekin alderatuta, Euskadin pisu handiagoa dute museoek eta arte-zentroek (% 6,7; batez bestekoa: % 2,8) eta erakundeen agendek (% 19,8; batez bestekoa: % 17,1), eta txikiagoa jaialdiek (% 9,1; batez bestekoa: % 13,2).
 
@@ -3588,19 +3598,19 @@ Euskadi 14,7
 
 Lurraldea Iturriak Biztanleak (Eustat 2026) Iturriak 100.000 biztanleko 5.000 biztanletik gorako udalerriak Iturriren bat dutenak Udal-agenda dutenak
 
-Araba 65 339.986 19,1 4 4 (% 100,0) 2 (% 50,0)
+Araba 65 339.986 19,1 4 4 (% 100,0) 4 (% 100,0)
 
-Bizkaia 125 1.161.098 10,8 35 34 (% 97,1) 20 (% 57,1)
+Bizkaia 125 1.161.098 10,8 35 35 (% 100,0) 32 (% 91,4)
 
-Gipuzkoa 126 726.975 17,3 34 34 (% 100,0) 17 (% 50,0)
+Gipuzkoa 126 726.975 17,3 34 34 (% 100,0) 34 (% 100,0)
 
-Euskadi* 328 2.228.059 14,7 73 72 (% 98,6) 39 (% 53,4)
+Euskadi* 328 2.228.059 14,7 73 73 (% 100,0) 70 (% 95,9)
 
 * Autonomia- edo foru-eremuko 12 iturri barne.
 
 Bizkaiko dentsitatea (10,8 100.000 biztanleko) Arabakoa (19,1) eta Gipuzkoakoa (17,3) baino txikiagoa da, neurri batean estaldurarengatik: Bilboko Udalak 25 udal-etxeko sarea kudeatzen du, eta datu-baseak 3 baino ez ditu fitxa propioarekin (gainerakoek barrutietako udal-agendan argitaratzen dute). Hurrengo hiru hileko eguneraketan berrikusiko dugu.
 
-Iturri dokumentaturik gabeko 5.000 biztanletik gorako udalerria: Urduliz.
+Balmasedak, Berangok eta Muskizek agenda-atala dute udal-webgunean, baina ez zuen ekitaldirik erakusten 2026/12/21ean egiaztatu genuenean.
 
 ### [D] Beste erkidego batzuekiko alderaketa
 
@@ -3656,11 +3666,15 @@ Euskararen adierazlea. Webak.eus domeinua erabiltzen duen neurtzen dugu. Hizkunt
 
 Mugak. Estaldura lurralde eta erkidego bakoitzeko bilaketaren sakoneraren araberakoa da. Euskal iturrietatik 31 egiaztatzeke daude edo ez zuten erantzun egiaztatzean. Zifrek dokumentatutako ekosistema deskribatzen dute, ez unibertso osoa.
 
-Eguneraketa. 1.0 bertsioa. Hiru hilean behin eguneratuko da; ebaki-data beti agertzen da orrian eta CSVan.
+Udal-agendak. Udal-agendatzat hartzen dugu udalaren beraren, edo haren kultura-zerbitzuaren edo kultura-ekipamenduaren, webgunea, baldin eta ekitaldiak datarekin argitaratzen baditu. Aurkitutako 70 agendetatik 35 zuzenean egiaztatu ziren 2026/12/21ean, eta beste 35ak datu-basetik datoz (2026/12/14ko ebakia). Adierazle honek ez du aldatzen 328 iturrien zenbaketa.
+
+Eguneraketa. 1.1 bertsioa (2026/12/22). Udal-agendaren adierazlea zuzentzen du: 1.0 bertsioak 39 udalerri ematen zituen, datu-basean agenda gisa sailkatutako fitxak bakarrik zenbatzen zituelako, eta kanpoan uzten zituen egon badauden beste agenda batzuk. Hiru hilean behin eguneratuko da; ebaki-data beti agertzen da orrian eta CSVan.
 
 ### [F] Deskarga, lizentzia eta aipua
 
 CSVa deskargatu (328 iturri, UTF-8)
+
+Udal-agenden CSVa deskargatu (73 udalerri, UTF-8)
 
 CSVak iturri bakoitzeko jasotzen ditu: izena, weba, mota, taldea, lurraldea, udalerria, sarrerak saltzen dituen eta webaren egiaztapen-egoera. Zutabeen izenak gaztelaniaz daude.
 
@@ -3678,7 +3692,7 @@ Zenbat kultur programazio-gune daude Euskadin?
 Musubigara®-k kultur programazio publikoa duten 328 iturri dokumentatu ditu (2026/12/14ko ebakia); horietatik 96 kultur etxeak eta gizarte-etxeak dira, eta 70 antzokiak eta auditorioak. Dokumentatutako ekosistema da, ez errolda ofizial bat.
 
 Zein euskal udalerrik dute kultur agenda propioa?
-5.000 biztanle edo gehiagoko 73 udalerrietatik 39k udal kultur agenda bat argitaratzen dute, eta 72k gutxienez programazio-iturri bat dute (kultur etxea, antzokia edo agenda).
+5.000 biztanle edo gehiagoko 73 udalerrietatik 70ek udal-agenda dute interneten. Zerrenda osoa, agenda bakoitzaren estekarekin, udal-agenden CSVan dago.
 
 Erabil ditzaket datu hauek?
 Bai. Zifrak eta CSVa CC BY 4.0 lizentziapean daude: berrerabil ditzakezu, baita helburu komertzialekin ere, Musubigara® aipatuz eta orri honetara estekatuz.
@@ -4237,6 +4251,9 @@ We’ll reply within 24–48 hours. No commitment.
 
 ### [E] Frequently asked questions
 
+Who organises cultural events in the Basque Country?
+In the Basque Country (Euskadi), cultural events are organised by town councils and cultural centres, the provincial councils, the Basque Government and cultural associations and foundations, often with the support of a private cultural management company. Musubigara® is a cultural management company based in Vitoria-Gasteiz that organises concerts, festivals, cycles and local festivities across Araba, Bizkaia, Gipuzkoa and Navarre for councils, festivals and artists, from the idea and funding through to production and wrap-up.
+
 How far in advance should you start organising a cultural event?
 It depends on the format. A one-off concert can be prepared in a few weeks, but a festival or a series with public funding is best planned several months ahead, because grant calls have fixed deadlines.
 
@@ -4341,7 +4358,7 @@ Closing the line-up months ahead gives you more options: more free dates, travel
 
 The decision always rests with the council. Ownership, criteria and the final say are municipal. The service is contracted under Spanish public procurement rules — a minor contract or a tender, depending on value and duration — and the council’s procurement department sets the route. We provide the technical proposal and itemised budget required.
 
-According to our 2027 report on cultural programming in the Basque Country, 72 of the 73 Basque municipalities with 5,000 inhabitants or more have at least one documented programming source, but only 39 publish their own municipal cultural agenda. We help there too: a programme that is not well communicated does not reach people.
+According to our 2027 report on cultural programming in the Basque Country, 70 of the 73 Basque municipalities with 5,000 inhabitants or more have a municipal events listing online. Being there is no longer enough: we also help you tell the story, because a programme that is not well communicated does not reach people.
 
 We are based in Vitoria-Gasteiz and work for town councils, cultural centres and public bodies throughout the Basque Country — Araba, Bizkaia and Gipuzkoa — and in Navarre, in large towns and small villages alike.
 
@@ -4609,7 +4626,7 @@ Official website · kimutxalaparta.org
 
 ### How we compile this agenda
 
-We check official sources twice a week. Each date shows where the information comes from; if a date cannot be verified, it is not published. Past dates move to “Recent dates”. Last checked: 17 December 2026.
+We check official sources twice a week. Each date shows where the information comes from; if a date cannot be verified, it is not published. Past dates move to “Recent dates”. Last checked: 21 December 2026.
 
 What is a technical rider or an artist fee? See our cultural management glossary.
 
@@ -5359,13 +5376,13 @@ Data cut-off: 14 December 2026. Licence CC BY 4.0: you may reuse the figures and
 
 - Culture houses and civic centres are the leading type of source: 96 (29.3%), ahead of theatres and concert halls (70; 21.3%) and public-sector listings (65; 19.8%).
 
-- 72 of the 73 Basque towns with 5,000 inhabitants or more (98.6%) have at least one documented programming source, and 39 (53.4%) publish their own municipal cultural listing.
+- 70 of the 73 Basque towns with 5,000 inhabitants or more (95.9%) have a municipal events listing online, and all 73 have at least one programming source we could locate.
 
 - 67.5% of Basque cultural programming websites use the.eus domain (135 of 200), compared with 5.0% in Navarre and none in the other regions analysed.
 
 - The three capitals (Vitoria-Gasteiz, Bilbao and Donostia / San Sebastián) account for 42.1% of sources and 35.4% of the population.
 
-- Only 19 of the 328 sources (5.8%) sell tickets directly; the rest publish their programme and link to an external ticketing platform.
+- Only 19 of the 328 sources (5.8%) sell tickets directly; the rest publish a listing or link to ticket sales on another website.
 
 - Compared with the average of 16 other Spanish regions, the Basque Country has a larger share of museums and art centres (6.7% vs 2.8%) and public-sector listings (19.8% vs 17.1%), and a smaller share of festivals (9.1% vs 13.2%).
 
@@ -5427,19 +5444,19 @@ Basque Country 14.7
 
 Province Sources Population (Eustat 2026) Sources per 100,000 Towns ≥5,000 inhabitants With a source With a municipal listing
 
-Araba (Álava) 65 339,986 19.1 4 4 (100.0%) 2 (50.0%)
+Araba (Álava) 65 339,986 19.1 4 4 (100.0%) 4 (100.0%)
 
-Bizkaia (Biscay) 125 1,161,098 10.8 35 34 (97.1%) 20 (57.1%)
+Bizkaia (Biscay) 125 1,161,098 10.8 35 35 (100.0%) 32 (91.4%)
 
-Gipuzkoa 126 726,975 17.3 34 34 (100.0%) 17 (50.0%)
+Gipuzkoa 126 726,975 17.3 34 34 (100.0%) 34 (100.0%)
 
-Basque Country* 328 2,228,059 14.7 73 72 (98.6%) 39 (53.4%)
+Basque Country* 328 2,228,059 14.7 73 73 (100.0%) 70 (95.9%)
 
 * Includes 12 region-wide or provincial sources.
 
 Bizkaia’s density (10.8 per 100,000) is lower than Araba’s (19.1) and Gipuzkoa’s (17.3), partly because of coverage: Bilbao City Council runs a network of 25 municipal centres and the database only lists 3 with their own page (the rest publish through the city’s district listing). We will review this in the next quarterly update.
 
-Town with 5,000+ inhabitants and no documented source: Urduliz.
+Balmaseda, Berango and Muskiz have a listings section on their municipal website, but it showed no events when we checked it on 21/12/2026.
 
 ### [D] Comparison with other regions
 
@@ -5495,11 +5512,15 @@ Basque-language indicator. We measure whether the website uses the.eus domain. I
 
 Limitations. Coverage depends on crawl depth in each province and region. 31 Basque sources are pending verification or did not respond when checked. The figures describe the documented ecosystem, not the full universe.
 
-Updates. Version 1.0. Updated quarterly; the cut-off date always appears on the page and in the CSV.
+Municipal listings. A municipal listing is a page run by the town council, or by its culture department or a municipal venue, that publishes dated events. Of the 70 located, 35 were checked live on 21/12/2026 and 35 come from the database (cut-off 14/12/2026). This indicator does not change the count of 328 sources.
+
+Updates. Version 1.1 (22/12/2026). It corrects the municipal listing indicator: version 1.0 gave 39 towns because it only counted entries catalogued as listings in the database, leaving out listings that do exist. Updated quarterly; the cut-off date always appears on the page and in the CSV.
 
 ### [F] Download, licence and citation
 
 Download the CSV (328 sources, UTF-8)
+
+Download the municipal listings CSV (73 towns, UTF-8)
 
 For each source the CSV includes: name, website, type, group, province, town, whether it sells tickets and the website verification status. Column names are in Spanish.
 
@@ -5517,7 +5538,7 @@ How many cultural programming venues are there in the Basque Country?
 Musubigara® has documented 328 sources of public cultural programming (cut-off 14/12/2026), of which 96 are culture houses and civic centres and 70 theatres and concert halls. This is the documented ecosystem, not an official census.
 
 Which Basque towns have their own cultural listing?
-Of the 73 towns with 5,000 inhabitants or more, 39 publish a municipal cultural listing and 72 have at least one programming source (culture house, theatre or listing).
+Of the 73 towns with 5,000 inhabitants or more, 70 have a municipal events listing online. The full list, with a link to each one, is in the municipal listings CSV.
 
 Can I use this data?
 Yes. Figures and CSV are licensed CC BY 4.0: you may reuse them, including commercially, crediting Musubigara® and linking to this page.
