@@ -137,5 +137,28 @@ html body h2.sec-head .sec-title,html body div.sec-head .sec-title{font-size:cla
   html body .index-row .c-arrow svg{width:22px}
   html body .index-row .c-note{grid-column:2 / -1;grid-row:2;padding:0 var(--pad) 14px 0}
 }
+/* Acordeón vivo (23 dic 2026). Al tocar un título responde al instante en granate (en iPhone no hay
+   «hover»), el apartado abierto queda marcado en granate y su contenido entra en cascada, de arriba
+   abajo. Solo CSS; el texto está siempre en el HTML (Google e IA lo leen igual). Sin JS o con
+   «reducir movimiento», el contenido aparece entero y quieto, como hasta ahora. */
+html body .acc-btn{-webkit-tap-highlight-color:transparent}
+html body .acc:not(.band--ink) .acc-btn:active .sec-title,html body .acc:not(.band--ink) .acc-btn:active .c-icon,
+html body .acc.is-open:not(.band--ink)>.acc-h .sec-title,html body .acc.is-open:not(.band--ink)>.acc-h .c-icon{color:#C21838}
+@media (prefers-reduced-motion:no-preference){
+  html body.js .acc>.acc-panel>.acc-inner>:is(.g,.es-body)>:not(.rv){opacity:0;transform:translate3d(0,14px,0);transition:opacity .2s,transform .2s}
+  html body.js .acc.is-open>.acc-panel>.acc-inner>:is(.g,.es-body)>:not(.rv){opacity:1;transform:none;transition:opacity .55s cubic-bezier(.2,.7,.1,1) var(--acc-d,.12s),transform .75s cubic-bezier(.2,.7,.1,1) var(--acc-d,.12s)}
+  html body.js .acc>.acc-panel>.acc-inner>:is(.g,.es-body)>:nth-child(2){--acc-d:.2s}
+  html body.js .acc>.acc-panel>.acc-inner>:is(.g,.es-body)>:nth-child(3){--acc-d:.28s}
+  html body.js .acc>.acc-panel>.acc-inner>:is(.g,.es-body)>:nth-child(4){--acc-d:.36s}
+  html body.js .acc>.acc-panel>.acc-inner>:is(.g,.es-body)>:nth-child(n+5){--acc-d:.44s}
+  html body.js .acc>.acc-panel>.acc-inner>.g+.g>*{--acc-d:.34s}
+}
+
 /* Con tres accesos la barra cabe también en portátiles pequeños; en tableta táctil sigue el menú */
 @media (min-width:1024px) and (max-width:1365px) and (hover:hover) and (pointer:fine){html body .nav{display:flex}html body .menu-toggle{display:none}html body .topbar-tools{margin-left:0}}
+
+/* Accesibilidad (23 dic 2026, WCAG 2.1 AA): la nota de [03] Cifras quedó con el gris pensado para fondo negro
+   al pasar la portada a fondo arena (contraste 2,4:1); vuelve al gris del texto de secciones (5,4:1).
+   Las tablas del informe que se desplazan en horizontal se pueden recorrer con el teclado. */
+html body .band:not(.band--ink) .note-text{color:#6B655B}
+html body .rp-scroll:focus-visible{outline:2px solid #C21838;outline-offset:3px}

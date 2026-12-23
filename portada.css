@@ -92,3 +92,10 @@ html body .fig-grid li { min-height: 0; gap: 10px; justify-content: flex-start; 
 /* En la portada sobra el botón flotante: tapaba textos o los «+», y [09] Contacto está siempre a un toque */
 html body .float-cta { display: none; }
 html body .hero-cta .btn-block{white-space:nowrap;width:max-content;margin-left:auto}
+
+/* iPhone (23 dic 2026): Safari amplía la página al tocar un campo con letra de menos de 16 px.
+   Solo en iOS (-webkit-touch-callout), los campos del formulario de contacto van a 16 px:
+   al escribir ya no salta el zoom ni hay que pellizcar para volver. Escritorio y Android, igual. */
+@supports (-webkit-touch-callout: none) {
+  html body #contacto .form-row input, html body #contacto .form-row select, html body #contacto .form-row textarea { font-size: 16px; line-height: 1.4; }
+}

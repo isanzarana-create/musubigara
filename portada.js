@@ -165,4 +165,27 @@
       place();
     }
   }
+
+  /* ---------- Contacto: el formulario sabe de qué página viene la visita (23 dic 2026) ----------
+     Quien llega a #contacto desde una página de la web encuentra ya elegido su perfil
+     (ayuntamiento, festival o artista) y el correo de Netlify trae la página de origen en
+     «origen». Solo se lee la dirección de la propia web (nada personal, sin cookies). */
+  const form = document.querySelector('form[name="contacto"]');
+  if (form) {
+    let from = '';
+    try { const r = new URL(document.referrer); if (r.origin === location.origin) from = r.pathname; } catch (e) { /* sin origen */ }
+    const here = location.pathname;
+    if (from && from !== here) {
+      const o = form.querySelector('input[name="origen"]'); if (o) o.value = from;
+      const sel = form.querySelector('select[name="perfil"]');
+      const map = [
+        [/programacion-cultural-ayuntamientos|kultur-programazioa-udalentzat|cultural-programming-for-councils|contratar-artistas-fiestas|herri-jaietarako-artistak|booking-artists-local|informes\/|txostenak\/|reports\//, 'Ayuntamiento o institución'],
+        [/organizacion-eventos-culturales|kultur-ekitaldien-antolaketa|cultural-event-organisation|secretaria-tecnica-festival|jaialdi-idazkaritza-teknikoa|festival-technical-secretariat/, 'Festival u organizador'],
+        [/dossier-artistico|dosier-artistikoa|\/artistas\/|\/artistak\/|\/artists\//, 'Artista o grupo'],
+      ];
+      const hit = map.find(([re]) => re.test(from));
+      if (sel && hit && !sel.dataset.touched && [...sel.options].some((op) => op.value === hit[1])) sel.value = hit[1];
+      sel && sel.addEventListener('change', () => { sel.dataset.touched = '1'; }, { once: true });
+    }
+  }
 })();

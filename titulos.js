@@ -47,3 +47,5 @@
   g.addEventListener('pointerleave', () => g.classList.remove('is-shut'));
   g.addEventListener('focusout', (e) => { if (!g.contains(e.relatedTarget)) g.classList.remove('is-shut'); });
 })();
+/* iPhone: Safari solo pinta el estado «pulsado» (:active) si la página escucha los toques (23 dic 2026). */
+document.addEventListener('touchstart', () => {}, { passive: true });
