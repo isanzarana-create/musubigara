@@ -1,0 +1,95 @@
+name: Comprobar token GH_PAT
+
+# Comprueba, sin mostrarlo nunca, que el secreto GH_PAT de este repositorio está bien hecho
+# (paso 7/8 y 8/8 del plan de seguridad de Ignacio, 28 dic 2026):
+#   · tipo: fine-grained (github_pat_…) y no clásico (ghp_…, que abre todos los repositorios);
+#   · que funciona y cuándo caduca (cabecera GitHub-Authentication-Token-Expiration);
+#   · que puede guardar secretos en ESTE repositorio, que es lo único que necesita la
+#     «Galería de Instagram» para renovar IG_TOKEN (permiso «Secrets: Read and write»);
+#     se prueba creando y borrando al momento un secreto de usar y tirar (GH_PAT_COMPROBACION);
+#   · mínimo privilegio: que no vea los repositorios privados (crm, cod-efest).
+# Sale en rojo solo si la galería se va a romper (no existe, no funciona, no puede guardar
+# secretos o caduca en menos de 14 días). Lo mejorable sale como aviso, sin correo de fallo.
+# La tarea «Ciberseguridad · webs de Netlify» lee el resultado. No hace commits.
+on:
+  schedule:
+    - cron: '37 5 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/token-gh-pat.yml'
+
+# El GITHUB_TOKEN no se usa para nada: todo va con GH_PAT.
+permissions: {}
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_PAT: ${{ secrets.GH_PAT }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Comprobar GH_PAT
+        run: |
+          set -u
+          avisos=0; fallos=0
+          resumen() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          ok()    { resumen "✓ $1"; }
+          aviso() { echo "::warning::$1"; resumen "⚠ $1"; avisos=$((avisos+1)); }
+          fallo() { echo "::error::$1"; resumen "✗ $1"; fallos=$((fallos+1)); }
+          resumen "## Token GH_PAT de $REPO"
+
+          if [ -z "$GH_PAT" ]; then
+            fallo "No existe el secreto GH_PAT: la clave de Instagram no se renovará sola."
+            exit 1
+          fi
+
+          case "$GH_PAT" in
+            github_pat_*) ok "Tipo: fine-grained (limitado por repositorio y permiso)." ;;
+            ghp_*)        aviso "Tipo: clásico (abre todos los repositorios). Sustitúyelo por uno fine-grained." ;;
+            *)            aviso "Tipo de token no reconocido." ;;
+          esac
+
+          cab=$(mktemp)
+          codigo=$(curl -sS -o /dev/null -D "$cab" -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_PAT" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO")
+          if [ "$codigo" != "200" ]; then
+            fallo "El token no funciona contra $REPO (HTTP $codigo): caducado, revocado o sin acceso a este repositorio."
+            exit 1
+          fi
+          ok "Funciona contra $REPO."
+
+          cad=$(grep -i '^github-authentication-token-expiration:' "$cab" | cut -d' ' -f2- | tr -d '\r')
+          if [ -z "$cad" ]; then
+            aviso "No tiene fecha de caducidad: lo recomendable es que caduque (máximo 1 año) y se renueve."
+          else
+            dias=$(( ( $(date -d "$cad" +%s) - $(date +%s) ) / 86400 ))
+            if   [ "$dias" -lt 14 ]; then fallo "Caduca en $dias días ($cad): renuévalo ya."
+            elif [ "$dias" -lt 30 ]; then aviso "Caduca en $dias días ($cad)."
+            else ok "Caduca en $dias días ($cad)."
+            fi
+          fi
+
+          export GH_TOKEN="$GH_PAT"
+          if gh secret set GH_PAT_COMPROBACION --body "prueba-$(date +%s)" --repo "$REPO" >/dev/null 2>&1; then
+            gh secret delete GH_PAT_COMPROBACION --repo "$REPO" >/dev/null 2>&1 \
+              || aviso "No se pudo borrar el secreto de prueba GH_PAT_COMPROBACION (se puede borrar a mano)."
+            ok "Puede guardar secretos en $REPO (lo que necesita para renovar IG_TOKEN)."
+          else
+            fallo "No puede guardar secretos en $REPO: la clave de Instagram no se renovará y la galería dejará de funcionar. Al token le falta «Secrets: Read and write»."
+          fi
+
+          for privado in isanzarana-create/crm isanzarana-create/cod-efest; do
+            c=$(curl -sS -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_PAT" \
+              "https://api.github.com/repos/$privado")
+            if [ "$c" = "200" ]; then aviso "Ve también el repositorio privado $privado: debería limitarse solo a $REPO."
+            else ok "No ve $privado."
+            fi
+          done
+
+          resumen ""
+          resumen "Resultado: $fallos fallos, $avisos avisos."
+          [ "$fallos" -eq 0 ]
