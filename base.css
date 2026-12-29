@@ -82,20 +82,20 @@ html body .footer-giant{color:#15120F;-webkit-text-stroke-width:2px;paint-order:
 @media (prefers-reduced-motion:reduce){html body .nav-sub{transition:none;transform:none}}
 
 /* Barra de escritorio con tres accesos (22 dic 2026): Gestión Cultural, Proyectos y Contacto.
-   Los nueve apartados están en el índice de la portada y en el menú de móvil. */
+   Los ocho apartados están en el índice de la portada y en el menú de móvil. */
 html body .nav{gap:clamp(26px,2.6vw,44px)}
 
 /* Sin cuadrícula (22 dic 2026, Ignacio): fuera las líneas grises verticales de toda la web,
    también las que separaban tarjetas. Quedan las horizontales que separan apartados. */
 html body .band,html body .band--ink{background-image:none}
-html body .svc-card,html body .who-card,html body .proj,html body .proj:last-child,html body .track-figs li{border-left:0;border-right:0}
+html body .svc-card,html body .who-card,html body .proj,html body .proj:last-child{border-left:0;border-right:0}
 html body .hero-meta.rule,html body .hero-foot.rule{border-top:0}
 
 /* =========================================================
    Índice compacto y fondo único (22 dic 2026, Ignacio)
    Todos los títulos con el fondo arena de [01]; el negro queda solo en el pie.
    Una línea por apartado: número, título y «+» a la misma altura, para que los
-   nueve quepan en una pantalla (64 px en escritorio, 54 px en móvil).
+   ocho quepan en una pantalla (64 px en escritorio, 54 px en móvil).
    ========================================================= */
 html body .acc:not(.acc--faq) .acc-btn{align-items:center;min-height:64px}
 html body .acc:not(.acc--faq) .acc-btn .c-num{align-self:center;padding-block:0;grid-row:1}
@@ -116,7 +116,6 @@ html body .who-card .label,html body .who-card .prose p{color:var(--mute)}
 html body .who-card .prose a:hover{color:var(--brand)}
 html body .who-num{-webkit-text-stroke-color:rgba(21,18,15,.45)}
 html body .who-card:hover .who-num{-webkit-text-stroke-color:var(--brand);color:var(--brand)}
-html body .track-figs li:last-child{border-left:0}
 /* Franjas con flecha: mismo fondo y misma altura que el resto de títulos */
 html body .index-row .sec-title{font-size:clamp(1.6rem,2.7vw,2.5rem);line-height:1.1;padding-block:8px}
 html body .index-row{align-items:center}

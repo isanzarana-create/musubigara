@@ -1,7 +1,7 @@
 /* =========================================================
    MUSUBIGARA® · Portada en movimiento (22 dic 2026)
    1) Portada «Cartel»   2) Subapartados de [02]
-   3) Lámina de fotos [07] 4) Detalles del índice
+   3) Lámina de fotos [06] 4) Detalles del índice
    Los selectores llevan «html body» para ganar al <style> de la página.
    ========================================================= */
 
@@ -68,7 +68,7 @@ html body .fig-grid .t { color: var(--mute); }
 html body .who-link:hover, html body .who-link:focus-visible, html body .who-link:active,
 html body .who-link:hover .who-d, html body .who-link:focus-visible .who-d, html body .who-link:active .who-d { color: var(--paper); }
 
-/* ---------- 3) Lámina de fotos [07] ---------- */
+/* ---------- 3) Lámina de fotos [06] ---------- */
 .sheet { position: relative; height: clamp(460px, 74vh, 760px); overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .sheet.is-drag { cursor: grabbing; }
 .sheet-t { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--ink-2); will-change: transform; }
@@ -87,9 +87,8 @@ html body .who-link:hover .who-d, html body .who-link:focus-visible .who-d, html
 @media (hover: hover) { html body .acc-btn:hover .c-num .label { color: var(--brand); } }
 
 /* ---------- 5) Ajustes de alto ---------- */
-html body .track-figs li { min-height: 0; padding-block: calc(var(--pad) * 1.2); gap: 14px; justify-content: flex-start; }
 html body .fig-grid li { min-height: 0; gap: 10px; justify-content: flex-start; }
-/* En la portada sobra el botón flotante: tapaba textos o los «+», y [09] Contacto está siempre a un toque */
+/* En la portada sobra el botón flotante: tapaba textos o los «+», y [08] Contacto está siempre a un toque */
 html body .float-cta { display: none; }
 html body .hero-cta .btn-block{white-space:nowrap;width:max-content;margin-left:auto}
 

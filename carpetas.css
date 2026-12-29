@@ -1,0 +1,59 @@
+/* MUSUBIGARA® · Proyectos en carpetas (29 dic 2026).
+   Fila de carpetas en perspectiva: se arrastra, la del centro se levanta y enseña
+   su foto, y debajo aparece la ficha del proyecto. Lógica en carpetas.js.
+   Sin JS se ven las tarjetas de siempre: el texto está siempre en el HTML. */
+.fila{position:relative;clip-path:inset(-64px 0 0 0)}   /* recorta a los lados y abajo; por arriba la fila puede asomar */
+.pasillo{position:relative;height:clamp(450px,57svh,580px);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.pasillo.coge{cursor:grabbing}
+.pasillo:focus{outline:0}.pasillo:focus-visible{outline:2px solid #C21838;outline-offset:-4px}
+.carp{--f:#DCCFB3;--b:#C7B893;--t:#15120F;position:absolute;left:46%;top:58%;width:320px;height:226px;color:var(--t);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.carp.k1{--f:#15120F;--b:#3A342D;--t:#F4EEE1}
+.carp.k2{--f:#C21838;--b:#8E1029;--t:#fff}
+.carp.k3{--f:#A39B8C;--b:#857D6E;--t:#15120F}
+.carp.k4{--f:#FBF8F1;--b:#DCCFB3;--t:#15120F}
+.carp-b{position:absolute;inset:0;border-radius:10px;background:var(--b)}
+.carp-f{position:absolute;left:7%;right:7%;top:8px;height:200px;overflow:hidden;border-radius:4px;background:#EDE5D4;transform:translateY(calc(var(--g,0)*-132px))}
+.carp-f img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.carp-d{position:absolute;inset:22px 0 0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:18px 20px;border-radius:0 10px 10px;background:var(--f);box-shadow:inset 0 0 0 1px rgb(21 18 15/.12)}
+/* la pestaña cambia de sitio en cada carpeta, como en un archivador */
+.carp-p{position:absolute;left:0;bottom:calc(100% - 1px);height:27px;display:flex;align-items:center;padding:0 16px;border-radius:9px 9px 0 0;background:var(--f);font:400 .74rem/1 var(--mono);letter-spacing:.08em}
+.carp-n{font:400 2.35rem/.98 var(--sans);letter-spacing:-.045em}
+.carp-n sup{font-size:.4em;vertical-align:.9em;letter-spacing:0}
+.carp.centro{cursor:pointer}.carp.centro .carp-d{box-shadow:inset 0 0 0 1px rgb(21 18 15/.12),0 34px 44px -20px rgb(21 18 15/.45)}
+.fila-b{position:absolute;z-index:200;left:var(--pad);top:18px;display:flex;gap:8px}
+.fila-b button{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
+.fila-b svg{width:20px;height:20px}
+.fila-b button:active{background:#C21838;border-color:#C21838;color:#fff}
+@media (hover:hover){.fila-b button:hover{background:#C21838;border-color:#C21838;color:#fff}}
+.fila-b button:focus-visible,.fila-i button:focus-visible{outline:2px solid #C21838;outline-offset:3px}
+.fila-i{position:absolute;z-index:200;right:var(--pad);bottom:22px;width:min(300px,26vw);list-style:none;background:var(--paper)}
+.fila-i button{display:flex;gap:14px;align-items:baseline;width:100%;min-height:44px;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--mute);font:400 1rem/1.2 var(--sans);letter-spacing:-.01em;text-align:left;cursor:pointer;transition:color .25s}
+.fila-i small{font:400 .7rem/1 var(--mono);letter-spacing:.06em}
+.fila-i button:hover{color:var(--ink)}.fila-i [aria-current=true]{color:#C21838}
+/* ficha del proyecto que está delante */
+html body #proyectos .en-carpetas{display:block;overflow:visible;border-top:1px solid var(--line)}
+html body #proyectos .en-carpetas>.proj{display:none}
+html body #proyectos .en-carpetas>.proj.es-esta{display:block;opacity:1;transform:none;border:0}
+html body #proyectos .en-carpetas .proj-link{display:block;padding:0}
+html body #proyectos .en-carpetas .proj-link::before,html body #proyectos .en-carpetas .proj-media{display:none}
+html body #proyectos .en-carpetas .proj-body{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:0;padding:0;min-height:176px;align-content:start}
+html body #proyectos .en-carpetas .proj-body>*{grid-column:5/-1;margin:0;padding:0 var(--pad)}
+html body #proyectos .en-carpetas .proj-meta{grid-column:2/5;grid-row:1;padding-top:26px}
+html body #proyectos .en-carpetas .proj-name{grid-column:2/5;grid-row:2/4;padding-top:12px}
+html body #proyectos .en-carpetas .proj-text{grid-row:1/3;padding-top:26px;max-width:62ch}
+html body #proyectos .en-carpetas .proj-body>:last-child{grid-row:3;padding-block:20px 26px}
+@media (max-width:1023px){.fila-i{display:none}.carp{left:47%}}
+@media (max-width:759px){
+  .pasillo{height:430px}
+  .fila-b{left:auto;right:var(--pad);top:auto;bottom:10px}
+  .carp{left:50%;top:57%;width:250px;height:178px}
+  .carp-f{height:156px;transform:translateY(calc(var(--g,0)*-104px))}
+  .carp-d{padding:14px 16px;gap:8px}.carp-n{font-size:1.85rem}
+  html body #proyectos .en-carpetas .proj-body{display:flex;flex-direction:column;gap:12px;padding:20px var(--pad) 26px;min-height:276px}
+  html body #proyectos .en-carpetas .proj-body>*{padding:0}
+  html body #proyectos .en-carpetas .proj-body>:last-child{padding:6px 0 0}
+}
+@keyframes ficha{from{opacity:0;transform:translateY(12px)}}
+.es-esta.cambia .proj-body>*{animation:ficha .45s cubic-bezier(.2,.7,.1,1) both}
+.es-esta.cambia .proj-body>:nth-child(3){animation-delay:.05s}.es-esta.cambia .proj-body>:nth-child(4){animation-delay:.1s}
+@media (prefers-reduced-motion:reduce){.es-esta.cambia .proj-body>*{animation:none}}

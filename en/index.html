@@ -219,6 +219,7 @@
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/base.css">
   <link rel="stylesheet" href="/portada.css">
+  <link rel="stylesheet" href="/carpetas.css">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Musubigara®">
@@ -550,28 +551,6 @@
     .collab-names .inst-link { border-bottom: 1px solid var(--line); transition: color .25s, border-color .25s; }
     .collab-names .inst-link:hover { color: var(--brand); border-color: var(--brand); }
 
-    /* Trayectoria */
-    .track-row { align-items: start; }
-    .track-row .c-k { grid-column: 2 / 4; }
-    .track-row .c-v { grid-column: 4 / 9; }
-    .track-items { list-style: none; }
-    .track-items li {
-      display: flex; gap: 14px; align-items: baseline;
-      font-family: var(--verdana); font-size: var(--fs-text); line-height: 1.5; letter-spacing: 0;
-      padding-block: 10px; border-bottom: 1px solid var(--line);
-    }
-    .track-items li:last-child { border-bottom: 0; }
-    .track-items li::before { content: "—"; color: var(--brand); flex: none; font-family: var(--mono); font-size: .8em; }
-    .track-items strong { font-weight: 700; }
-    .track-items a { transition: color .25s; }
-    .track-items a:hover { color: var(--brand); }
-    .track-figs { list-style: none; display: grid; grid-template-columns: repeat(var(--cols), minmax(0,1fr)); }
-    .track-figs li { padding: var(--pad); display: flex; flex-direction: column; gap: 14px; min-height: clamp(180px, 18vw, 260px); justify-content: space-between; }
-    .track-figs li:first-child { grid-column: 2 / 5; }
-    .track-figs li:last-child { grid-column: 5 / 9; border-left: 1px solid var(--line); }
-    .track-figs .n { font: 400 clamp(4rem, 11vw, 10.5rem)/.82 var(--sans); letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
-    .track-figs .n small { font-size: .38em; letter-spacing: -.02em; margin-left: .08em; }
-    .track-figs .t { font: 400 .8rem/1.45 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--mute); max-width: 26em; }
 
     /* Imágenes */
     .photo-strip { display: grid; grid-template-columns: repeat(var(--cols), minmax(0,1fr)); }
@@ -850,8 +829,6 @@
       .fig-big { grid-column: 2 / 9; }
       .fig-hero .c-unit { grid-column: 2 / 9; }
       .fig-grid li, .fig-grid li:nth-child(4n+1) { grid-column: span 4; }
-      .track-row .c-k { grid-column: 2 / 9; padding-bottom: 0; }
-      .track-row .c-v { grid-column: 2 / 9; }
       .photo-strip a { grid-column: span 4; }
       .footer-row .c-legal { grid-column: 1 / 8; }
       .c-contact-l, .c-contact-r { grid-column: 2 / 9; }
@@ -875,9 +852,6 @@
       .fig-hero .c-year { grid-column: 1 / 5; padding-bottom: 0; }
       .fig-big, .fig-hero .c-unit { grid-column: 1 / 5; }
       .fig-grid li, .fig-grid li:nth-child(4n+1) { grid-column: span 2; min-height: 120px; }
-      .track-row .c-k, .track-row .c-v { grid-column: 1 / 5; }
-      .track-figs li:first-child, .track-figs li:last-child { grid-column: 1 / 5; border-left: 0; }
-      .track-figs li:last-child { border-top: 1px solid var(--line); }
       .photo-strip a { grid-column: span 2; padding: calc(var(--pad) * .5); }
       .contact-form { grid-template-columns: 1fr; }
       .c-contact-l, .c-contact-r { grid-column: 1 / 5; }
@@ -1069,7 +1043,7 @@
     @media (prefers-reduced-motion: reduce) { .who-link::before, .who-link svg, .who-d { transition: none; } }
 
     /* =========================================================
-       14 dic 2026 · [07] Imágenes en móvil: cinta deslizable
+       14 dic 2026 · [06] Imágenes en móvil: cinta deslizable
        Una foto grande cada vez y la siguiente asomando; se pasa con
        el dedo y encaja sola (scroll-snap). Solo CSS, 0 KB de JS.
        Escritorio y tableta, sin cambios.
@@ -1153,11 +1127,10 @@
       </ul></li>
     <li><a href="#cifras"><span class="menu-num">03</span><span class="menu-title">Figures</span></a></li>
     <li><a href="#colaboraciones"><span class="menu-num">04</span><span class="menu-title">Trusted by</span></a></li>
-    <li><a href="#trayectoria"><span class="menu-num">05</span><span class="menu-title">Track record</span></a></li>
-    <li><a href="#proyectos"><span class="menu-num">06</span><span class="menu-title">Projects</span></a></li>
-    <li><a href="/en/gallery/"><span class="menu-num">07</span><span class="menu-title">Images</span></a></li>
-    <li><a href="#equipo"><span class="menu-num">08</span><span class="menu-title">Team</span></a></li>
-    <li><a href="#contacto"><span class="menu-num">09</span><span class="menu-title">Contact</span></a></li>
+    <li><a href="#proyectos"><span class="menu-num">05</span><span class="menu-title">Projects</span></a></li>
+    <li><a href="/en/gallery/"><span class="menu-num">06</span><span class="menu-title">Images</span></a></li>
+    <li><a href="#equipo"><span class="menu-num">07</span><span class="menu-title">Team</span></a></li>
+    <li><a href="#contacto"><span class="menu-num">08</span><span class="menu-title">Contact</span></a></li>
   </ul>
   <div class="menu-extra">
     <div class="socials"><a aria-label="Instagram" href="https://www.instagram.com/musubi.gara/" rel="noopener" target="_blank" title="Instagram"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" viewbox="0 0 24 24"><rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a>
@@ -1320,33 +1293,11 @@
     </div>
   </section>
 
-  <!-- 05 · TRAYECTORIA -->
-  <section class="band acc sec" id="trayectoria" data-spy-target="trayectoria">
-    <h2 class="acc-h">
-      <button class="g sec-head acc-btn" type="button" aria-expanded="false" aria-controls="p-trayectoria" id="b-trayectoria">
-        <span class="cell c-num"><span class="label">[05]</span></span>
-        <span class="sec-title"><span>Track record</span></span>
-        <span class="c-icon" aria-hidden="true"><i></i><i></i></span>
-      </button>
-    </h2>
-    <div class="acc-panel" id="p-trayectoria" role="region" aria-labelledby="b-trayectoria">
-      <div class="acc-inner">
-    <div class="es-body">
-      <ul class="track-figs rule">
-        <li class="rv"><span class="n"><span data-count="1" data-prefix="+">+1</span><small> M€</small></span><span class="t">+1 million euros in funding secured</span></li>
-        <li class="rv" style="--i:1"><span class="n" data-count="14000" data-prefix="+">+14,000</span><span class="t">audience members</span></li>
-      </ul>
-      <div class="g rule"><p class="cell c-wide label aggregate">Aggregate figures across our whole track record, not from a single project.</p></div>
-    </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 · PROYECTOS -->
+  <!-- 05 · PROYECTOS -->
   <section class="band acc sec" id="proyectos" data-spy-target="proyectos">
     <h2 class="acc-h">
       <button class="g sec-head acc-btn" type="button" aria-expanded="false" aria-controls="p-proyectos" id="b-proyectos">
-        <span class="cell c-num"><span class="label">[06]</span></span>
+        <span class="cell c-num"><span class="label">[05]</span></span>
         <span class="sec-title"><span>Projects</span></span>
         <span class="c-icon" aria-hidden="true"><i></i><i></i></span>
       </button>
@@ -1410,11 +1361,11 @@
     </div>
   </section>
 
-  <!-- 07 · IMÁGENES -->
+  <!-- 06 · IMÁGENES -->
   <section class="band acc sec" id="imagenes" data-spy-target="imagenes">
     <h2 class="acc-h">
       <button class="g sec-head acc-btn" type="button" aria-expanded="false" aria-controls="p-imagenes" id="b-imagenes">
-        <span class="cell c-num"><span class="label">[07]</span></span>
+        <span class="cell c-num"><span class="label">[06]</span></span>
         <span class="sec-title"><span>Images</span></span>
         <span class="c-icon" aria-hidden="true"><i></i><i></i></span>
       </button>
@@ -1440,11 +1391,11 @@
     </div>
   </section>
 
-  <!-- 08 · EQUIPO -->
+  <!-- 07 · EQUIPO -->
   <section class="band acc sec" id="equipo" data-spy-target="equipo">
     <h2 class="acc-h">
       <button class="g sec-head acc-btn" type="button" aria-expanded="false" aria-controls="p-equipo" id="b-equipo">
-        <span class="cell c-num"><span class="label">[08]</span></span>
+        <span class="cell c-num"><span class="label">[07]</span></span>
         <span class="sec-title"><span>Team</span></span>
         <span class="c-icon" aria-hidden="true"><i></i><i></i></span>
       </button>
@@ -1477,11 +1428,11 @@
     </div>
   </section>
 
-  <!-- 09 · CONTACTO -->
+  <!-- 08 · CONTACTO -->
   <section class="band acc sec" id="contacto" data-spy-target="contacto">
     <h2 class="acc-h">
       <button class="g sec-head acc-btn" type="button" aria-expanded="false" aria-controls="p-contacto" id="b-contacto">
-        <span class="cell c-num"><span class="label">[09]</span></span>
+        <span class="cell c-num"><span class="label">[08]</span></span>
         <span class="sec-title"><span>Contact</span></span>
         <span class="c-icon" aria-hidden="true"><i></i><i></i></span>
       </button>
@@ -1716,5 +1667,6 @@
 
 <script src="/titulos.js" defer></script>
 <script src="/portada.js" defer></script>
+<script src="/carpetas.js" defer></script>
 </body>
 </html>

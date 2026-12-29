@@ -80,15 +80,7 @@ Ayuntamiento de Vitoria-Gasteiz, Eusko Jaurlaritza – Gobierno Vasco, Euskadi B
 
 Más allá de los nombres, lo que más valoramos son los vínculos que se construyen cuando distintas personas trabajan para que la cultura llegue más lejos.
 
-### [05] Trayectoria
-
-- +1 M€ +1 millón de € en financiación obtenida
-
-- +14.000 personas de público
-
-Cifras agregadas de toda nuestra trayectoria, no de un proyecto concreto.
-
-### [06] Proyectos
+### [05] Proyectos
 
 Proyectos que impulsamos y acompañamos, cada uno hecho a medida.
 
@@ -140,11 +132,11 @@ Ir a contacto
 
 Próximas fechas de nuestros artistas en la agenda · Las palabras del oficio, en el glosario de gestión cultural · Datos propios: la radiografía de la programación cultural en Euskadi 2027.
 
-### [07] Imágenes
+### [06] Imágenes
 
 @musubi.gara Ver galería
 
-### [08] Equipo
+### [07] Equipo
 
 Detrás de Musubigara® hay personas que conocen la cultura desde dentro. Compartimos una forma de trabajar cercana y artesanal.
 
@@ -182,7 +174,7 @@ Producción de eventos culturales
 
 Diseño visual
 
-### [09] Contacto
+### [08] Contacto
 
 ¿Empezamos? Cuéntanos qué tienes entre manos —un concierto, una representación musical, un festival o una idea por definir— y te decimos cómo hacerla posible.
 
@@ -1976,15 +1968,7 @@ Vitoria-Gasteizko Udala, Eusko Jaurlaritza, Euskadi Basque Country, Arabako Foru
 
 Izenetatik haratago, gehien baloratzen ditugunak sortzen diren loturak dira, pertsona desberdinek kultura urrutiago irits dadin lan egiten dutenean.
 
-### [05] Ibilbidea
-
-- +1 M€ +1 milioi euro lortutako finantzaketan
-
-- +14.000 ikusle
-
-Gure ibilbide osoko zifra metatuak dira, ez proiektu jakin batenak.
-
-### [06] Proiektuak
+### [05] Proiektuak
 
 Bultzatzen eta laguntzen ditugun proiektuak, bakoitza neurrira egina.
 
@@ -2036,11 +2020,11 @@ Kontaktura joan
 
 Gure artisten hurrengo datak agendan · Lanbideko hitzak, kultur kudeaketako glosarioan · Datu propioak: Euskadiko kultur programazioaren erradiografia 2027.
 
-### [07] Irudiak
+### [06] Irudiak
 
 @musubi.gara Ikusi galeria
 
-### [08] Taldea
+### [07] Taldea
 
 Musubigara® -ren atzean kultura barrutik ezagutzen duten pertsonak daude. Lan egiteko modu hurbila eta artisaua partekatzen dugu.
 
@@ -2078,7 +2062,7 @@ Kultur ekitaldien ekoizpena
 
 Diseinu bisuala
 
-### [09] Kontaktua
+### [08] Kontaktua
 
 Hasten gara? Kontatu zer daukazun esku artean —kontzertu bat, musika-ordezkaritza bat, jaialdi bat edo definitzeko dagoen ideia bat— eta esango dizugu nola egin daitekeen posible.
 
@@ -3872,15 +3856,7 @@ Vitoria-Gasteiz City Council, Eusko Jaurlaritza – Basque Government, Euskadi B
 
 Beyond the names, what we value most are the bonds that form when different people work to take culture further.
 
-### [05] Track record
-
-- +1 M€ +1 million euros in funding secured
-
-- +14,000 audience members
-
-Aggregate figures across our whole track record, not from a single project.
-
-### [06] Projects
+### [05] Projects
 
 Projects we drive and support, each one made to measure.
 
@@ -3932,11 +3908,11 @@ Go to contact
 
 Upcoming dates for our artists in the agenda · The words of the trade in our cultural management glossary · Original data: cultural programming in the Basque Country 2027.
 
-### [07] Images
+### [06] Images
 
 @musubi.gara View gallery
 
-### [08] Team
+### [07] Team
 
 Behind Musubigara® are people who know culture from the inside. We share a close, craft-made way of working.
 
@@ -3974,7 +3950,7 @@ Cultural event production
 
 Visual design
 
-### [09] Contact
+### [08] Contact
 
 Shall we start? Tell us what you have in hand —a concert, musical representation, a festival or an idea still to be defined— and we'll tell you how to make it possible.
 

@@ -99,9 +99,9 @@
     a.addEventListener('pointerenter', show); a.addEventListener('focus', show);
   });
 
-  /* ---------- 3) [07]: lámina infinita de fotos, se arrastra en cualquier dirección ----------
+  /* ---------- 3) [06]: lámina infinita de fotos, se arrastra en cualquier dirección ----------
      Solo escritorio con ratón; en móvil y tableta sigue la cinta deslizable.
-     Usa las fotos de la galería (gallery-data.js), que se piden al abrir [07]. */
+     Usa las fotos de la galería (gallery-data.js), que se piden al abrir [06]. */
   const sec = document.getElementById('imagenes');
   const sheet = sec && sec.querySelector('.sheet');
   if (sheet && matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) {
