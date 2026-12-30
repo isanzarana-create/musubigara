@@ -1,0 +1,92 @@
+/* =========================================================
+   Menú «Cartel» de la portada (prototipo 30 dic 2026)
+   - El índice de apartados deja de verse bajo la portada: se abre desde MENÚ.
+   - El menú ocupa la pantalla con los 8 títulos en filas gigantes que entran
+     cruzándose (como el Cartel de la portada). Al pasar o tocar, la fila se tiñe de
+     granate y las demás quedan en contorno.
+   - Cada apartado se abre a pantalla completa con su contenido de siempre; su
+     título viaja desde el menú (View Transitions donde el navegador lo admite).
+   - Todo depende de html.mc (lo pone menu-cartel.js). Sin JS la portada es la de
+     siempre, con el acordeón, y el texto sigue entero en el HTML.
+   ========================================================= */
+
+/* ---------- 1) El índice bajo la portada desaparece ---------- */
+html.mc main > .acc { position: fixed; inset: 0; z-index: 95; overflow-y: auto; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch; background: var(--paper); padding-top: var(--hd);
+  visibility: hidden; opacity: 0; transform: translate3d(0, 24px, 0);
+  transition: opacity .35s cubic-bezier(.2,.7,.1,1), transform .5s cubic-bezier(.2,.7,.1,1), visibility 0s linear .5s; }
+html.mc main > .acc.mc-on { visibility: visible; opacity: 1; transform: none; transition: opacity .45s cubic-bezier(.2,.7,.1,1), transform .6s cubic-bezier(.2,.7,.1,1), visibility 0s; }
+html.mc main > .acc > .acc-h { position: sticky; top: 0; z-index: 2; background: var(--paper); }
+html.mc main > .acc .acc-btn { border-top: 0; }
+html.mc main > .acc .acc-btn .sec-title { color: #C21838; }
+html.mc main > .acc.mc-on .sec-title { view-transition-name: mc-title; }
+html.mc-lock, html.mc-lock body { overflow: hidden; }
+html.mc-sheet .float-cta { opacity: 0; pointer-events: none; }
+html.mc-sheet body[data-page="home"] .logo-wordmark, html.mc-menu body[data-page="home"] .logo-wordmark { opacity: 1; transform: none; }
+
+/* «Siguiente» al pie de cada apartado */
+.mc-next { display: none; }
+html.mc .mc-next { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 18px;
+  margin-top: clamp(28px, 4vw, 56px); padding: clamp(22px, 3vw, 40px) var(--pad) calc(clamp(22px, 3vw, 40px) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.mc-next-k { grid-column: 1 / -1; font: 400 .7rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.mc-next-n { font: 400 .78rem/1 var(--mono); color: var(--mute); }
+.mc-next-t { font: 400 clamp(1.6rem, 5vw, 3.6rem)/.95 var(--sans); letter-spacing: -.045em; text-transform: uppercase; transition: color .3s; }
+.mc-next svg { width: clamp(22px, 2.4vw, 34px); height: auto; transition: transform .5s cubic-bezier(.2,.7,.1,1); }
+.mc-next:hover .mc-next-t, .mc-next:focus-visible .mc-next-t, .mc-next:active .mc-next-t { color: #C21838; }
+.mc-next:hover svg, .mc-next:focus-visible svg { transform: translateX(6px); }
+
+/* ---------- 2) Botón MENÚ también en escritorio ---------- */
+html.mc .menu-toggle { display: inline-flex; }
+html.mc .menu-panel { display: none; }
+
+/* ---------- 3) El menú a pantalla completa ---------- */
+.mc-menu-layer { position: fixed; inset: 0; z-index: 98; display: flex; flex-direction: column; padding-top: var(--hd);
+  background: var(--paper); overflow-y: auto; overscroll-behavior: contain; visibility: hidden;
+  clip-path: inset(0 0 100% 0); transition: clip-path .55s cubic-bezier(.7,0,.2,1), visibility 0s linear .55s; }
+html.mc-menu .mc-menu-layer { visibility: visible; clip-path: inset(0 0 0 0); transition: clip-path .6s cubic-bezier(.7,0,.2,1), visibility 0s; }
+.mc-list { list-style: none; margin: 0; padding: 0; flex: 1 0 auto; display: flex; flex-direction: column; }
+.mc-list li { flex: 1 0 auto; display: flex; border-bottom: 1px solid var(--line); overflow: hidden; }
+.mc-row { flex: 1; display: grid; grid-template-columns: clamp(44px, 9vw, 180px) minmax(0, 1fr) auto; align-items: center;
+  min-height: 56px; padding: 6px var(--pad); color: var(--ink); text-decoration: none; position: relative; }
+.mc-n { font: 400 .72rem/1 var(--mono); letter-spacing: .04em; color: var(--mute); transition: color .3s; }
+.mc-t { display: block; overflow: hidden; padding-block: .06em; min-width: 0; }
+.mc-t > span { display: inline-block; font: 400 clamp(1.9rem, 6.2vw, 6.4rem)/.92 var(--sans); letter-spacing: -.05em; text-transform: uppercase; white-space: nowrap;
+  transform: translate3d(var(--from, -14%), 0, 0); opacity: 0;
+  transition: transform .9s cubic-bezier(.2,.7,.1,1) calc(.12s + var(--k) * 55ms), opacity .6s ease calc(.12s + var(--k) * 55ms), color .3s; }
+.mc-list li:nth-child(even) .mc-t > span { --from: 14%; }
+html.mc-menu .mc-t > span { transform: none; opacity: 1; }
+.mc-go { width: clamp(20px, 2.2vw, 32px); height: auto; color: #C21838; opacity: 0; transform: translateX(-10px); transition: opacity .3s, transform .45s cubic-bezier(.2,.7,.1,1); }
+
+/* Pasar el ratón o tocar: la fila elegida en granate, el resto se apaga */
+@media (hover: hover) and (pointer: fine) {
+  .mc-list:hover .mc-t > span, .mc-list:focus-within .mc-t > span { color: rgba(21,18,15,.18); }
+}
+.mc-list .mc-row:hover .mc-t > span, .mc-list .mc-row:focus-visible .mc-t > span, .mc-row:active .mc-t > span { color: #C21838; }
+.mc-row:hover .mc-n, .mc-row:focus-visible .mc-n, .mc-row:active .mc-n { color: #C21838; }
+.mc-row:hover .mc-go, .mc-row:focus-visible .mc-go, .mc-row:active .mc-go { opacity: 1; transform: none; }
+.mc-row:focus-visible { outline: 2px solid #C21838; outline-offset: -4px; }
+.mc-row.is-picked .mc-t > span { color: #C21838; }
+
+.mc-foot { display: flex; justify-content: space-between; gap: 16px; padding: 14px var(--pad) calc(14px + env(safe-area-inset-bottom));
+  font: 400 .7rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute);
+  opacity: 0; transition: opacity .5s ease .5s; }
+html.mc-menu .mc-foot { opacity: 1; }
+.mc-foot strong { font-weight: 500; color: #C21838; }
+
+@media (max-width: 759px) {
+  .mc-row { grid-template-columns: 38px minmax(0, 1fr) auto; padding-block: 4px; }
+  .mc-t > span { font-size: clamp(1.55rem, 8.6vw, 2.6rem); }
+  .mc-go { opacity: 1; transform: none; width: 18px; color: var(--mute); }
+}
+@media (max-height: 560px) { .mc-t > span { font-size: clamp(1.4rem, 7vh, 2.4rem); } }
+
+/* El título viaja del menú al apartado (navegadores con View Transitions) */
+::view-transition-group(mc-title) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2,.7,.1,1); }
+
+/* Sin movimiento si el usuario lo pide: todo aparece de golpe */
+@media (prefers-reduced-motion: reduce) {
+  .mc-menu-layer, html.mc-menu .mc-menu-layer, html.mc main > .acc, html.mc main > .acc.mc-on, .mc-t > span, .mc-foot, .mc-go { transition: none; }
+  .mc-t > span { transform: none; }
+  html.mc main > .acc { transform: none; }
+}

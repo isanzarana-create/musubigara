@@ -13,6 +13,13 @@
 .skip-link:focus{left:0}
 main:focus,#contenido:focus{outline:none}
 
+/* Apartados cerrados sin trabajo de más (30 dic 2026): mientras un apartado está cerrado, el navegador no pinta su
+   contenido ni descarga sus fotos (se piden al abrirlo). El texto sigue entero en el HTML para buscadores e IA.
+   Al cerrar, el contenido se mantiene visible hasta que termina el pliegue (transition-behavior: allow-discrete).
+   Sin JS (.no-js) los apartados están abiertos y esta regla no se aplica. */
+html body.js .acc:not(.is-open)>.acc-panel>.acc-inner{content-visibility:hidden}
+html body.js .acc>.acc-panel>.acc-inner{transition:content-visibility .65s allow-discrete}
+
 /* Insignia de socio (pie de página): Red de Periscopios — mismo tratamiento que los iconos sociales */
 .socials a.footer-badge{display:inline-flex;align-items:center;width:auto;height:auto;line-height:0;transition:opacity .2s,transform .3s cubic-bezier(.2,.7,.1,1)}
 .footer-badge:hover{opacity:.72;transform:translateY(-2px)}
